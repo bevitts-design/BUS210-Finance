@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BUS210 Present Value Thursday Lab</title>
+<style>
+  :root {
+    color-scheme: light;
+    --navy: #132f46;
+    --ink: #193447;
+    --muted: #4a6171;
+    --teal: #086454;
+    --line: #cbdad9;
+    --wash: #edf6f3;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #f6f8f7;
+    color: var(--ink);
+    font: 1rem/1.55 system-ui, sans-serif;
+  }
+  h1, h2, h3, p { margin: 0; }
+  h2 { color: var(--navy); font-size: 1.48rem; line-height: 1.2; }
+  h3 { font-size: 1.05rem; }
+  p + p { margin-top: .65rem; }
+  button, input, textarea { font: inherit; }
+  :focus-visible { outline: 3px solid #176fb6; outline-offset: 3px; }
+  .masthead { background: var(--navy); color: white; padding: 2.25rem 1.25rem 2.5rem; }
+  .wrap { max-width: 68rem; margin: auto; }
+  .course { color: #b8ebda; font-size: .85rem; letter-spacing: .08em; font-weight: 700; text-transform: uppercase; }
+  h1 { font-size: clamp(2rem, 6vw, 3.5rem); line-height: 1.08; letter-spacing: -.04em; margin: .3rem 0 .9rem; }
+  .masthead p:last-child { max-width: 66ch; color: #e5f0f5; }
+  main { padding: 1.25rem 1.25rem 3rem; }
+  .card { margin: 0 0 1rem; padding: clamp(1rem, 3vw, 1.6rem); background: white; border: 1px solid var(--line); border-radius: 1rem; }
+  .intro { color: var(--muted); margin: .55rem 0 1.15rem; }
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+  .field label, .field-label { display: block; font-weight: 680; margin-bottom: .25rem; }
+  .field input, textarea {
+    width: 100%;
+    padding: .55rem .7rem;
+    background: white;
+    color: var(--ink);
+    border: 1px solid #698390;
+    border-radius: .4rem;
+  }
+  textarea { min-height: 8rem; resize: vertical; }
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; text-align: left; }
+  th, td { padding: .55rem .65rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+  thead th { background: var(--wash); color: var(--navy); }
+  .excel-fields { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-block: 1rem; }
+  .excel-note { margin-top: .85rem; }
+  .explorer { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 1.25rem; }
+  .slider + .slider { margin-top: .85rem; }
+  .slider label { display: flex; justify-content: space-between; gap: .5rem; align-items: baseline; font-weight: 640; }
+  .slider output { color: var(--teal); font-weight: 750; white-space: nowrap; }
+  input[type="range"], input[type="radio"] { accent-color: var(--teal); }
+  input[type="range"] { width: 100%; height: 1.65rem; margin: .25rem 0 0; cursor: pointer; }
+  .comparison { background: var(--wash); border: 1px solid var(--line); border-radius: .8rem; padding: 1rem; }
+  .bar-row { margin-top: .75rem; }
+  .bar-label { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0 .5rem; font-size: .94rem; }
+  .track { height: .9rem; background: #d9e7e4; border-radius: 1rem; overflow: hidden; margin-top: .2rem; }
+  .bar { height: 100%; border-radius: inherit; background: var(--navy); }
+  #later-bar { background: var(--teal); }
+  #difference { margin-top: .85rem; font-weight: 640; }
+  .actions { display: flex; gap: .65rem; flex-wrap: wrap; align-items: center; margin-top: .9rem; }
+  button { padding: .55rem .9rem; border: 1px solid var(--teal); border-radius: .45rem; cursor: pointer; font-weight: 700; }
+  .primary { background: var(--teal); color: white; }
+  .secondary { background: white; color: var(--teal); }
+  .status { margin-top: .7rem; color: var(--muted); }
+  fieldset { margin: 0 0 1.05rem; padding: 0; border: 0; min-width: 0; }
+  legend { padding: 0; font-weight: 700; margin-bottom: .4rem; }
+  .choice { display: flex; align-items: baseline; gap: .55rem; padding: .3rem .45rem; border-radius: .35rem; cursor: pointer; }
+  .choice:hover, .choice:has(input:checked) { background: var(--wash); }
+  .choice input { margin: 0; }
+  .screen-report { display: none; }
+  @media (max-width: 42rem) {
+    .grid, .explorer { grid-template-columns: 1fr; }
+    main { padding-inline: .75rem; }
+    th, td { padding: .4rem; }
+  }
+  @page { size: letter; margin: .55in .65in; }
+  @media print {
+    body { background: white; color: #161c21; font: 10pt/1.35 system-ui, sans-serif; }
+    body > :not(#report) { display: none !important; }
+    #report { display: block; }
+    #report h1 { font-size: 21pt; letter-spacing: -.02em; margin: 0 0 .1in; color: #132f46; }
+    #report h2 { font-size: 12pt; margin: .16in 0 .05in; break-after: avoid; }
+    #report table { font-size: 9.5pt; }
+    #report th, #report td { padding: .045in .08in; border-color: #adb8c0; overflow-wrap: anywhere; }
+    #report thead { display: table-header-group; }
+    #report tr, #report .answer-block { break-inside: avoid; }
+    #report .answer-block { margin: .065in 0; }
+    #report p { white-space: pre-wrap; overflow-wrap: anywhere; }
+    #report .answer { margin-top: .02in; }
+    .report-meta { border-bottom: 1px solid #adb8c0; padding-bottom: .08in; }
+  }
+</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap">
+    <p class="course">BUS210 Finance &middot; Thursday Lab</p>
+    <h1>Present value</h1>
+    <p>A consulting client offers your firm <strong>$8,000 today</strong> (Option A) or <strong>$10,000 in three years</strong> (Option B). Your firm requires an 8% annual return. Which offer should you take?</p>
+  </div>
+</header>
+<main class="wrap">
+  <noscript><p class="card">Open this file in a browser with JavaScript enabled to use the explorer and create your lab report.</p></noscript>
+  <form id="lab">
+    <section class="card" aria-labelledby="student-heading">
+      <h2 id="student-heading">Student information</h2>
+      <div class="grid" style="margin-top:.75rem">
+        <div class="field">
+          <label for="student-name">Student name</label>
+          <input id="student-name" type="text" autocomplete="name" maxlength="100" required>
+        </div>
+        <div class="field">
+          <label for="course-section">Course section</label>
+          <input id="course-section" type="text" maxlength="40" required>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="excel-heading">
+      <h2 id="excel-heading">Calculate in Excel</h2>
+      <p class="intro">Build one Excel model with cells for the future payment, annual discount rate, years, and periodic payment ($0). Use the <code>PV</code> function with cell references. Record the positive dollar value today, rounded to cents. Assume annual compounding and comparable payment risk.</p>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Excel scenario inputs">
+        <table id="scenarios">
+          <thead><tr><th scope="col">Scenario</th><th scope="col">Future payment</th><th scope="col">Annual rate</th><th scope="col">Years</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Original offer</th><td>$10,000</td><td>8%</td><td>3</td></tr>
+            <tr><th scope="row">Lower required return</th><td>$10,000</td><td>6%</td><td>3</td></tr>
+            <tr><th scope="row">Longer wait</th><td>$10,000</td><td>8%</td><td>5</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="grid excel-fields">
+        <div class="field">
+          <label for="pv-original">Original offer PV ($)</label>
+          <input id="pv-original" type="number" min="0" step=".01" inputmode="decimal" required>
+        </div>
+        <div class="field">
+          <label for="pv-lower">Lower required return PV ($)</label>
+          <input id="pv-lower" type="number" min="0" step=".01" inputmode="decimal" required>
+        </div>
+        <div class="field">
+          <label for="pv-longer">Longer wait PV ($)</label>
+          <input id="pv-longer" type="number" min="0" step=".01" inputmode="decimal" required>
+        </div>
+      </div>
+      <div class="field excel-note">
+        <label for="formula">Paste the PV formula you used in Excel</label>
+        <input id="formula" type="text" spellcheck="false" autocapitalize="off" maxlength="160" required>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="explore-heading">
+      <h2 id="explore-heading">Explore the decision</h2>
+      <p class="intro">Change one assumption at a time and watch the two values today. Find a case where the offer with the higher value changes. Save that set of assumptions for your report.</p>
+      <div class="explorer">
+        <div>
+          <div class="slider">
+            <label for="future">Future payment <output id="future-value" for="future"></output></label>
+            <input id="future" type="range" min="8000" max="15000" step="500" value="10000">
+          </div>
+          <div class="slider">
+            <label for="rate">Annual discount rate <output id="rate-value" for="rate"></output></label>
+            <input id="rate" type="range" min="0" max="20" step=".5" value="8">
+          </div>
+          <div class="slider">
+            <label for="years">Years until payment <output id="years-value" for="years"></output></label>
+            <input id="years" type="range" min="1" max="10" step="1" value="3">
+          </div>
+        </div>
+        <div class="comparison" role="group" aria-labelledby="comparison-heading">
+          <h3 id="comparison-heading">Compare both offers in today’s dollars</h3>
+          <div class="bar-row">
+            <div class="bar-label"><span>Option A &middot; Cash today</span><strong>$8,000.00</strong></div>
+            <div class="track" aria-hidden="true"><div class="bar" id="today-bar"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label"><span>Option B &middot; Present value</span><strong id="live-pv"></strong></div>
+            <div class="track" aria-hidden="true"><div class="bar" id="later-bar"></div></div>
+          </div>
+          <p id="difference" aria-live="polite"></p>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="primary" type="button" id="save-scenario">Record these assumptions</button>
+        <button class="secondary" type="button" id="reset">Reset sliders</button>
+      </div>
+      <p class="status" id="scenario-status" role="status" tabindex="-1">No exploration scenario recorded yet.</p>
+    </section>
+
+    <section class="card" aria-labelledby="respond-heading">
+      <h2 id="respond-heading">Explain your decision</h2>
+      <p class="intro">Use your Excel results and your recorded exploration to answer all three prompts.</p>
+      <fieldset data-response="rate-effect">
+        <legend>With the future payment and years fixed, why does a higher required return change the present value?</legend>
+        <label class="choice"><input type="radio" name="rate-effect" required><span>A. A higher required return makes each future dollar worth less today.</span></label>
+        <label class="choice"><input type="radio" name="rate-effect"><span>B. A higher required return makes each future dollar worth more today.</span></label>
+        <label class="choice"><input type="radio" name="rate-effect"><span>C. The required return changes the promised future payment.</span></label>
+      </fieldset>
+      <fieldset data-response="comparison-rule">
+        <legend>Which comparison gives the firm a fair basis for choosing between the two offers?</legend>
+        <label class="choice"><input type="radio" name="comparison-rule" required><span>A. Compare the $8,000 today with the face amount of the future payment.</span></label>
+        <label class="choice"><input type="radio" name="comparison-rule"><span>B. Choose the earlier payment whenever the two payments arrive at different times.</span></label>
+        <label class="choice"><input type="radio" name="comparison-rule"><span>C. Compare the $8,000 today with the present value of the future payment.</span></label>
+      </fieldset>
+      <label class="field-label" for="recommendation">Financial recommendation</label>
+      <p class="status" id="recommendation-help" style="margin:0 0 .4rem">In 3–4 sentences, recommend one of the original offers and cite your Excel result. Then explain what you changed in the recorded scenario and why it could change your choice.</p>
+      <textarea id="recommendation" aria-describedby="recommendation-help" maxlength="1200" required></textarea>
+    </section>
+
+    <section class="card" aria-labelledby="submit-heading">
+      <h2 id="submit-heading">Save your Canvas report</h2>
+      <p class="intro">Select <strong>Print / Save as PDF</strong>, choose <strong>Save as PDF</strong> in the print dialog, and upload the saved report to Canvas alongside your Excel workbook. Keep this page open until you’ve saved the PDF.</p>
+      <button class="primary" type="submit">Print / Save as PDF</button>
+    </section>
+  </form>
+</main>
+<article id="report" class="screen-report" aria-label="Printable lab report"></article>
+<script>
+  "use strict";
+
+  const lab = document.getElementById("lab");
+  const report = document.getElementById("report");
+  const future = document.getElementById("future");
+  const rate = document.getElementById("rate");
+  const years = document.getElementById("years");
+  const scenarioStatus = document.getElementById("scenario-status");
+  const cashToday = 8000;
+  const dollars = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
+  const wholeDollars = new Intl.NumberFormat("en-US", {
+    style: "currency", currency: "USD", maximumFractionDigits: 0
+  });
+  const reportDate = new Intl.DateTimeFormat("en-US", { dateStyle: "long" });
+  let recordedScenario = null;
+
+  function readSliders() {
+    return { amount: Number(future.value), rate: Number(rate.value), years: Number(years.value) };
+  }
+
+  function showExplorer() {
+    const scenario = readSliders();
+    const pv = scenario.amount / (1 + scenario.rate / 100) ** scenario.years;
+    const difference = Math.round((pv - cashToday) * 100) / 100;
+    document.getElementById("future-value").value = wholeDollars.format(scenario.amount);
+    document.getElementById("rate-value").value = scenario.rate + "%";
+    document.getElementById("years-value").value = scenario.years;
+    future.setAttribute("aria-valuetext", wholeDollars.format(scenario.amount));
+    rate.setAttribute("aria-valuetext", scenario.rate + " percent");
+    years.setAttribute("aria-valuetext", scenario.years + (scenario.years === 1 ? " year" : " years"));
+    document.getElementById("live-pv").textContent = dollars.format(pv);
+    // Both bars use the same fixed $0–$15,000 scale across slider settings.
+    const scale = Number(future.max);
+    document.getElementById("today-bar").style.width = 100 * cashToday / scale + "%";
+    document.getElementById("later-bar").style.width = 100 * pv / scale + "%";
+    const higher = difference > 0 ? "Option B" : "Option A";
+    document.getElementById("difference").textContent = difference === 0
+      ? "The offers have the same value to the nearest cent."
+      : higher + " is worth " + dollars.format(Math.abs(difference)) + " more today.";
+  }
+
+  function describeScenario(scenario) {
+    const unit = scenario.years === 1 ? " year" : " years";
+    return wholeDollars.format(scenario.amount) + " future payment · " +
+      scenario.rate + "% annual rate · " + scenario.years + unit;
+  }
+
+  function addText(parent, tag, text, className) {
+    const node = document.createElement(tag);
+    node.textContent = text;
+    if (className) node.className = className;
+    parent.append(node);
+    return node;
+  }
+
+  function addAnswer(question, value) {
+    const block = document.createElement("div");
+    block.className = "answer-block";
+    addText(block, "h3", question);
+    addText(block, "p", value || "No response entered", "answer");
+    report.append(block);
+  }
+
+  function response(id) {
+    return document.getElementById(id).value.trim();
+  }
+
+  function buildReport() {
+    report.replaceChildren();
+    addText(report, "h1", "BUS210 Present Value Lab Report");
+    addText(report, "p",
+      "Student: " + (response("student-name") || "Missing") +
+      "  ·  Section: " + (response("course-section") || "Missing") +
+      "  ·  Report date: " + reportDate.format(new Date()), "report-meta");
+
+    addText(report, "h2", "Scenario inputs and Excel responses");
+    addText(report, "p", "Option A: $8,000 today. Option B: one future payment, with annual compounding and $0 in periodic payments.");
+    const table = document.getElementById("scenarios").cloneNode(true);
+    table.removeAttribute("id");
+    const resultHeading = table.tHead.rows[0].appendChild(document.createElement("th"));
+    resultHeading.scope = "col";
+    resultHeading.textContent = "Student PV";
+    ["pv-original", "pv-lower", "pv-longer"].forEach((id, index) => {
+      const value = response(id);
+      table.tBodies[0].rows[index].insertCell().textContent = value
+        ? dollars.format(Number(value))
+        : "No response";
+    });
+    report.append(table);
+    addAnswer("Excel PV formula used", response("formula"));
+
+    addText(report, "h2", "Recorded exploration");
+    addText(report, "p", recordedScenario
+      ? describeScenario(recordedScenario)
+      : "No exploration scenario recorded.");
+
+    addText(report, "h2", "Multiple-choice responses");
+    for (const question of lab.querySelectorAll("fieldset[data-response]")) {
+      const selected = question.querySelector("input:checked");
+      addAnswer(question.querySelector("legend").textContent,
+        selected ? selected.labels[0].innerText.trim() : "");
+    }
+    addText(report, "h2", "Financial recommendation");
+    addText(report, "p", response("recommendation") || "No response entered");
+  }
+
+  for (const slider of [future, rate, years]) {
+    slider.defaultValue = slider.value;
+    slider.addEventListener("input", showExplorer);
+  }
+  document.getElementById("reset").addEventListener("click", () => {
+    for (const slider of [future, rate, years]) slider.value = slider.defaultValue;
+    showExplorer();
+  });
+  document.getElementById("save-scenario").addEventListener("click", () => {
+    recordedScenario = readSliders();
+    scenarioStatus.textContent = "Recorded for your report: " + describeScenario(recordedScenario) + ".";
+  });
+  for (const id of ["student-name", "course-section", "formula", "recommendation"]) {
+    const field = document.getElementById(id);
+    field.addEventListener("input", () => {
+      field.setCustomValidity(field.value.trim() || !field.value ? "" : "Enter a response before printing.");
+    });
+  }
+  lab.addEventListener("submit", (event) => {
+    event.preventDefault();
+    if (!recordedScenario) {
+      scenarioStatus.textContent = "Move the sliders and select Record these assumptions before printing.";
+      scenarioStatus.focus();
+      return;
+    }
+    buildReport();
+    window.print();
+  });
+  window.addEventListener("beforeprint", buildReport);
+  showExplorer();
+</script>
+</body>
+</html>
