@@ -1,0 +1,2326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="charter">
+  <title>BUS210 · Weighted Average Cost of Capital (WACC) &amp; Firm Valuation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Endicott coastal wash & clean white containers) */
+      --background: #F4F7FA;
+      --surface-container-low: #FFFFFF;
+      --surface-container: #EBF1F6;
+      --surface-container-high: #E0E8F0;
+
+      /* Ink */
+      --on-surface: #0F172A;
+      --on-surface-variant: #475569;
+
+      /* Rules & borders */
+      --outline: #0F766E;
+      --outline-variant: #CBD5E1;
+
+      /* Primary & Brand Accents (Endicott Look: Midnight Navy, Coastal Green, Cobalt) */
+      --primary: #0A2540;
+      --on-primary: #FFFFFF;
+      --primary-container: #DBEAFE;
+      --on-primary-container: #1E3A8A;
+
+      --interactive: #1D4ED8;
+      --interactive-hover: #1E40AF;
+      --on-interactive: #FFFFFF;
+
+      --secondary: #0F766E;
+      --secondary-dark: #0B5C56;
+      --secondary-tint: #E6F4F1;
+      --on-secondary: #FFFFFF;
+
+      --tertiary: #8A6A35;
+      --error: #B91C1C;
+      --error-tint: #FEF2F2;
+      --on-error: #FFFFFF;
+
+      /* Semantic tokens */
+      --positive: #0F766E;
+      --positive-text: #0B5C56;
+      --positive-tint: #E6F4F1;
+      --warning: #92400E;
+      --warning-tint: #FFFBEB;
+      --warning-border: #D97706;
+      --focus: #1D4ED8;
+
+      /* Data series */
+      --data-1: #0A2540;
+      --data-2: #0F766E;
+      --data-3: #1D4ED8;
+      --data-4: #64748B;
+      --data-context: #CBD5E1;
+
+      /* Fonts */
+      --font-headline: 'Libre Caslon Text', Georgia, serif;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-label: 'Inter', sans-serif;
+      --font-mono: 'IBM Plex Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --navy-rule: 3px solid var(--primary);
+      --coastal-rule: 3px solid var(--secondary);
+      --hairline: 1px solid var(--outline-variant);
+      --card-shadow: 0 1px 3px rgba(10, 37, 64, 0.06), 0 1px 2px rgba(10, 37, 64, 0.04);
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.125rem, 1.4rem + 2.4vw, 3.25rem);
+      --headline-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.05rem);
+      --subhead-size: clamp(1.125rem, 1.05rem + 0.4vw, 1.35rem);
+      --body-size: clamp(1rem, 0.96rem + 0.18vw, 1.0625rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 3.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    h1, h2, h3, h4 {
+      margin: 0;
+      color: var(--primary);
+      font-family: var(--font-headline);
+      font-weight: 400;
+      line-height: 1.15;
+    }
+    h2 {
+      font-size: var(--headline-size);
+      letter-spacing: -0.01em;
+    }
+    h3 {
+      font-size: var(--subhead-size);
+      font-weight: 700;
+    }
+    p {
+      margin: 0 0 var(--space-md);
+      max-width: 68ch;
+    }
+    p:last-child { margin-bottom: 0; }
+
+    button, input, select {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Title Band */
+    .title-band {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-bottom: 4px solid var(--secondary);
+      padding: var(--space-xl) var(--space-lg) var(--space-xl);
+    }
+    .title-band-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      display: grid;
+      gap: var(--space-md);
+    }
+    .course-eyebrow {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--on-primary);
+    }
+    .eyebrow-badge {
+      display: inline-block;
+      background-color: var(--secondary);
+      color: var(--on-secondary);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      font-weight: 700;
+    }
+    .title-band h1 {
+      font-size: var(--display-size);
+      color: var(--on-primary);
+      letter-spacing: -0.015em;
+      max-width: 24ch;
+    }
+    .title-lede {
+      color: var(--surface-container);
+      font-size: clamp(1.02rem, 1rem + 0.3vw, 1.18rem);
+      max-width: 64ch;
+      line-height: 1.55;
+    }
+    .jump-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: 1px solid var(--secondary);
+    }
+    .jump-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background-color: transparent;
+      color: var(--on-primary);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      font-size: 0.85rem;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .jump-link:hover {
+      background-color: var(--secondary);
+      border-color: var(--secondary);
+    }
+
+    /* Main Container */
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-2xl);
+      max-width: 1160px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Section Header */
+    .section-block {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .section-head {
+      border-top: var(--navy-rule);
+      padding-top: var(--space-md);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .section-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--secondary-dark);
+    }
+    .section-summary {
+      color: var(--on-surface-variant);
+      max-width: 68ch;
+      margin: 0;
+    }
+
+    /* Cards & Figures */
+    .card {
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--card-shadow);
+    }
+    .figure-card {
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: var(--coastal-rule);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      box-shadow: var(--card-shadow);
+    }
+    .figure-card-navy {
+      border-top: var(--navy-rule);
+    }
+    .figure-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .figure-value {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: clamp(1.65rem, 1.4rem + 1vw, 2.35rem);
+      font-variant-numeric: tabular-nums lining-nums;
+      color: var(--primary);
+      line-height: 1.1;
+    }
+    .figure-sub {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+    }
+
+    /* Explicit Status Badges */
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .badge-positive {
+      background-color: var(--positive-tint);
+      color: var(--positive-text);
+      border: 1px solid var(--secondary);
+    }
+    .badge-warning {
+      background-color: var(--warning-tint);
+      color: var(--warning);
+      border: 1px solid var(--warning-border);
+    }
+    .badge-error {
+      background-color: var(--error-tint);
+      color: var(--error);
+      border: 1px solid var(--error);
+    }
+    .badge-neutral {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      border: 1px solid var(--interactive);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background-color: var(--interactive);
+      color: var(--on-interactive);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--interactive-hover);
+    }
+    .btn-primary:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+    .btn-secondary {
+      background-color: var(--surface-container-low);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background-color: var(--surface-container);
+    }
+    .btn-coastal {
+      background-color: var(--secondary);
+      color: var(--on-secondary);
+    }
+    .btn-coastal:hover:not(:disabled) {
+      background-color: var(--secondary-dark);
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Section 1: Predict & Reveal */
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .comparison-pair {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .option-list {
+      display: grid;
+      gap: var(--space-sm);
+      margin: var(--space-md) 0;
+    }
+    .choice-card {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      width: 100%;
+      min-height: 48px;
+      text-align: left;
+      padding: var(--space-md);
+      background-color: var(--surface-container-low);
+      border: 2px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      color: var(--on-surface);
+      font-size: 0.95rem;
+      line-height: 1.45;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .choice-card:hover {
+      background-color: var(--surface-container);
+      border-color: var(--interactive);
+    }
+    .choice-card.selected {
+      background-color: var(--primary-container);
+      border-color: var(--interactive);
+      color: var(--primary);
+      font-weight: 500;
+    }
+    .choice-card.correct-choice {
+      background-color: var(--positive-tint);
+      border-color: var(--secondary);
+    }
+    .choice-card.incorrect-choice {
+      background-color: var(--error-tint);
+      border-color: var(--error);
+    }
+    .choice-letter {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--rounded);
+      background-color: var(--surface-container);
+      color: var(--primary);
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: 0.85rem;
+    }
+    .choice-card.selected .choice-letter {
+      background-color: var(--interactive);
+      color: var(--on-interactive);
+    }
+    .reveal-panel {
+      margin-top: var(--space-md);
+      padding: var(--space-lg);
+      background-color: var(--surface-container);
+      border-left: 4px solid var(--secondary);
+      border-radius: var(--rounded);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .hidden { display: none !important; }
+
+    /* Section 2: Step-by-Step Guided Calculation */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .step-card {
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: 3px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+      box-shadow: var(--card-shadow);
+    }
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--secondary-dark);
+    }
+    .formula-box {
+      background-color: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-mono);
+      font-size: 0.86rem;
+      color: var(--primary);
+      line-height: 1.5;
+      overflow-x: auto;
+    }
+    .formula-result {
+      font-weight: 600;
+      color: var(--secondary-dark);
+    }
+
+    /* Section 3: Live Simulator */
+    .sim-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.15fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .controls-stack {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .control-group {
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      box-shadow: var(--card-shadow);
+    }
+    .control-group-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--primary);
+      padding-bottom: var(--space-xs);
+      border-bottom: var(--hairline);
+    }
+    .slider-field {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .slider-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+    .slider-label {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .slider-readout {
+      font-family: var(--font-mono);
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--interactive);
+      font-variant-numeric: tabular-nums;
+    }
+    .slider-state-note {
+      font-size: 0.78rem;
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+    }
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 8px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      accent-color: var(--interactive);
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: var(--rounded);
+      background: var(--interactive);
+      border: 2px solid var(--on-interactive);
+      box-shadow: 0 1px 3px rgba(10, 37, 64, 0.25);
+      cursor: pointer;
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 22px;
+      height: 22px;
+      border-radius: var(--rounded);
+      background: var(--interactive);
+      border: 2px solid var(--on-interactive);
+      box-shadow: 0 1px 3px rgba(10, 37, 64, 0.25);
+      cursor: pointer;
+    }
+
+    .preset-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .preset-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--primary);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .preset-btn:hover {
+      background-color: var(--primary-container);
+      border-color: var(--interactive);
+    }
+    .preset-btn.active-preset {
+      background-color: var(--interactive);
+      color: var(--on-interactive);
+      border-color: var(--interactive);
+    }
+
+    .output-stack {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .wacc-hero-card {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-top: 4px solid var(--secondary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+      box-shadow: var(--card-shadow);
+    }
+    .wacc-hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .wacc-hero-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--surface-container);
+    }
+    .wacc-hero-value {
+      font-family: var(--font-headline);
+      font-size: clamp(2.4rem, 2rem + 1.5vw, 3.25rem);
+      font-variant-numeric: tabular-nums lining-nums;
+      color: var(--on-primary);
+      line-height: 1.05;
+    }
+    .wacc-hero-formula {
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      color: var(--surface-container);
+      padding-top: var(--space-xs);
+      border-top: 1px solid var(--secondary);
+    }
+
+    .intermediates-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .chart-card {
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      box-shadow: var(--card-shadow);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .chart-wrap {
+      position: relative;
+      min-height: 240px;
+      height: 240px;
+      width: 100%;
+    }
+    .chart-wrap-tall {
+      position: relative;
+      min-height: 260px;
+      height: 260px;
+      width: 100%;
+    }
+
+    /* Section 4: Valuation & Decision Lab */
+    .valuation-top-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .valuation-main-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .table-wrap {
+      overflow-x: auto;
+    }
+    table.finance-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+    }
+    .finance-table th {
+      background-color: var(--surface-container-high);
+      color: var(--primary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      text-align: right;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 2px solid var(--primary);
+    }
+    .finance-table th:first-child {
+      text-align: left;
+    }
+    .finance-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--hairline);
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      font-family: var(--font-mono);
+      color: var(--on-surface);
+    }
+    .finance-table td:first-child {
+      text-align: left;
+      font-family: var(--font-body);
+      font-weight: 600;
+      color: var(--primary);
+    }
+    .finance-table tr.total-row td {
+      border-top: 2px solid var(--secondary);
+      border-bottom: 2px solid var(--primary);
+      background-color: var(--surface-container);
+      font-weight: 700;
+    }
+
+    .callout-note {
+      background-color: var(--surface-container);
+      border-left: 4px solid var(--primary);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .callout-warning {
+      background-color: var(--warning-tint);
+      border-left: 4px solid var(--warning-border);
+      color: var(--on-surface);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* Section 5: Quiz */
+    .quiz-header-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      padding: var(--space-md) var(--space-lg);
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+    }
+    .quiz-list {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .quiz-card {
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      box-shadow: var(--card-shadow);
+    }
+    .quiz-rationale {
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.92rem;
+      line-height: 1.5;
+    }
+    .quiz-rationale.is-correct {
+      background-color: var(--positive-tint);
+      border-left: 4px solid var(--secondary);
+      color: var(--on-surface);
+    }
+    .quiz-rationale.is-wrong {
+      background-color: var(--error-tint);
+      border-left: 4px solid var(--error);
+      color: var(--on-surface);
+    }
+
+    /* Section 6: Sources & Assumptions Collapsible */
+    details.sources-drawer {
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: var(--navy-rule);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    details.sources-drawer summary {
+      cursor: pointer;
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      color: var(--primary);
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      min-height: 44px;
+    }
+    details.sources-drawer summary::-webkit-details-marker { display: none; }
+    .drawer-body {
+      padding-top: var(--space-md);
+      border-top: var(--hairline);
+      margin-top: var(--space-sm);
+      display: grid;
+      gap: var(--space-md);
+      font-size: 0.92rem;
+      color: var(--on-surface-variant);
+    }
+    .sources-list {
+      margin: 0;
+      padding-left: var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* Container Queries & Mobile Breakpoints */
+    .card-wrapper { container-type: inline-size; }
+    @container (max-width: 440px) {
+      .intermediates-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .split-grid,
+      .sim-layout,
+      .valuation-main-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .title-band {
+        padding: var(--space-lg) var(--space-md);
+      }
+      .page-grid {
+        padding: var(--space-lg) var(--space-md);
+        gap: var(--space-xl);
+      }
+      .intermediates-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="title-band">
+    <div class="title-band-inner">
+      <div class="course-eyebrow">
+        <span class="eyebrow-badge">Endicott College · BUS210</span>
+        <span>Introductory Finance · Interactive Cost of Capital &amp; Valuation Lab</span>
+      </div>
+      <h1>Weighted Average Cost of Capital (WACC) &amp; Firm Valuation</h1>
+      <p class="title-lede">
+        Every dollar a business invests carries an opportunity cost. Master how debt tax shields, equity risk models (CAPM and DDM), and capital structure combine into a firm’s hurdle rate—and see how small shifts in WACC swing enterprise value and capital budgeting decisions.
+      </p>
+      <nav class="jump-nav" aria-label="Module sections">
+        <a class="jump-link" href="#sec-predict">1. Predict &amp; Reveal</a>
+        <a class="jump-link" href="#sec-guided">2. Step-by-Step Guide</a>
+        <a class="jump-link" href="#sec-simulator">3. Live WACC Simulator</a>
+        <a class="jump-link" href="#sec-valuation">4. Valuation Lab</a>
+        <a class="jump-link" href="#sec-practice">5. Practice Check</a>
+        <a class="jump-link" href="#sec-sources">6. Sources</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-grid">
+
+    <!-- SECTION 1: OPENING HOOK & PREDICT AND REVEAL -->
+    <section id="sec-predict" class="section-block" aria-labelledby="heading-predict">
+      <div class="section-head">
+        <span class="section-kicker">Module 1 · Opening Hook &amp; Intuition Check</span>
+        <h2 id="heading-predict">Why Debt and Equity Carry Different Price Tags</h2>
+        <p class="section-summary">
+          Before plugging numbers into formulas, commit to a prediction on how shifting a firm’s capital mix changes its overall financing cost.
+        </p>
+      </div>
+
+      <div class="split-grid">
+        <div class="card">
+          <h3>Case Brief: North Shore Specialty Goods</h3>
+          <p style="margin-top: var(--space-sm);">
+            <strong>North Shore Specialty Goods</strong> needs <strong>$1,000,000</strong> to modernize its coastal fulfillment facility. Management compares its two primary capital sources:
+          </p>
+          <div class="comparison-pair">
+            <div class="figure-card figure-card-navy">
+              <div class="figure-label">Bank Term Debt (Senior Claim)</div>
+              <div class="figure-value">6.0%</div>
+              <div class="figure-sub">Pre-tax yield · 25% corporate tax rate</div>
+              <p style="font-size: 0.86rem; color: var(--on-surface-variant); margin-top: var(--space-sm);">
+                Lenders hold a contractual, senior claim on cash flows and interest is tax-deductible, lowering the net cost to the firm.
+              </p>
+            </div>
+            <div class="figure-card">
+              <div class="figure-label">Common Equity (Residual Claim)</div>
+              <div class="figure-value">11.0%</div>
+              <div class="figure-sub">Required investor return</div>
+              <p style="font-size: 0.86rem; color: var(--on-surface-variant); margin-top: var(--space-sm);">
+                Shareholders bear residual risk—paid only after debt obligations—and dividends are paid from after-tax earnings.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-sm);">
+            <h3>Predict &amp; Reveal</h3>
+            <span id="predict-status-badge" class="status-badge badge-neutral">Awaiting Prediction</span>
+          </div>
+          <p style="margin-top: var(--space-sm);">
+            Suppose North Shore shifts its financing from <strong>80% Equity / 20% Debt</strong> toward <strong>50% Equity / 50% Debt</strong> (holding equity cost at 11.0%, pre-tax debt at 6.0%, and the tax rate at 25%). What happens to the firm’s WACC?
+          </p>
+
+          <div class="option-list" role="radiogroup" aria-label="WACC Shift Prediction">
+            <button type="button" class="choice-card" id="pred-opt-A" onclick="selectPrediction('A')">
+              <span class="choice-letter">A</span>
+              <span><strong>WACC increases</strong> because taking on more debt creates larger mandatory interest payments.</span>
+            </button>
+            <button type="button" class="choice-card" id="pred-opt-B" onclick="selectPrediction('B')">
+              <span class="choice-letter">B</span>
+              <span><strong>WACC decreases</strong> because after-tax debt (4.5%) is much cheaper than common equity (11.0%).</span>
+            </button>
+            <button type="button" class="choice-card" id="pred-opt-C" onclick="selectPrediction('C')">
+              <span class="choice-letter">C</span>
+              <span><strong>WACC stays unchanged</strong> because raising debt weight offsets lowering equity weight.</span>
+            </button>
+          </div>
+
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" id="btn-reveal-prediction" onclick="revealPrediction()" disabled>Commit Prediction &amp; Reveal</button>
+            <button type="button" class="btn btn-secondary hidden" id="btn-reset-prediction" onclick="resetPrediction()">Try Another Prediction</button>
+          </div>
+
+          <div id="predict-reveal-box" class="reveal-panel hidden" aria-live="polite">
+            <div id="predict-feedback-headline" style="font-weight: 700; color: var(--primary);"></div>
+            <div class="formula-box">
+              At 80% Equity / 20% Debt: (0.80 × 11.0%) + (0.20 × 6.0% × 0.75) = 8.80% + 0.90% = <strong>9.70%</strong><br>
+              At 50% Equity / 50% Debt: (0.50 × 11.0%) + (0.50 × 6.0% × 0.75) = 5.50% + 2.25% = <span class="formula-result">7.75%</span>
+            </div>
+            <p style="font-size: 0.92rem;">
+              <strong>Economic Insight:</strong> Shifting weight toward lower-cost, tax-deductible debt pulls the blended WACC down by <strong>1.95 percentage points</strong>. However, Trade-Off Theory reminds managers that debt cannot be increased indefinitely: higher leverage eventually raises financial distress risk, pushing up both borrowing yields and equity beta.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: STEP-BY-STEP GUIDED CALCULATION -->
+    <section id="sec-guided" class="section-block" aria-labelledby="heading-guided">
+      <div class="section-head">
+        <span class="section-kicker">Module 2 · Step-by-Step Methodology</span>
+        <h2 id="heading-guided">Building WACC from the Ground Up</h2>
+        <p class="section-summary">
+          Walk through the four sequential building blocks using North Shore Specialty Goods’ baseline assumptions before taking control of the live simulator.
+        </p>
+      </div>
+
+      <div class="steps-grid">
+        <article class="step-card">
+          <div class="step-num">Step 1 · Cost of Equity (R<sub>e</sub>)</div>
+          <h3>Blend CAPM and DDM</h3>
+          <p style="font-size: 0.92rem; color: var(--on-surface-variant);">
+            Unlike bonds, common stock has no contractual yield. Analysts triangulate equity cost using two models and combine them with a weighted blend:
+          </p>
+          <div class="formula-box">
+            <strong>CAPM:</strong> r<sub>f</sub> + β × ERP<br>
+            = 4.0% + (1.20 × 5.5%) = <strong>10.60%</strong><br><br>
+            <strong>DDM:</strong> (D<sub>1</sub> / P<sub>0</sub>) + g<br>
+            = 3.0% + 6.4% = <strong>9.40%</strong><br><br>
+            <strong>60/40 Blend:</strong> (0.60 × 10.60%) + (0.40 × 9.40%)<br>
+            = <span class="formula-result">10.12%</span>
+          </div>
+        </article>
+
+        <article class="step-card">
+          <div class="step-num">Step 2 · After-Tax Cost of Debt</div>
+          <h3>Capture the Tax Shield</h3>
+          <p style="font-size: 0.92rem; color: var(--on-surface-variant);">
+            Interest payments reduce taxable income, creating a valuable corporate tax shield. Multiply pre-tax debt yield by (1 − T) using the marginal tax rate:
+          </p>
+          <div class="formula-box">
+            <strong>Pre-tax Debt (R<sub>d</sub>):</strong> 6.00%<br>
+            <strong>Corporate Tax Rate (T):</strong> 25%<br><br>
+            <strong>After-Tax R<sub>d</sub></strong> = R<sub>d</sub> × (1 − T)<br>
+            = 6.00% × (1 − 0.25)<br>
+            = <span class="formula-result">4.50%</span>
+          </div>
+          <p style="font-size: 0.85rem; color: var(--on-surface-variant);">
+            Tax deductibility trims 1.50 percentage points off North Shore’s borrowing cost.
+          </p>
+        </article>
+
+        <article class="step-card">
+          <div class="step-num">Step 3 · Capital Structure</div>
+          <h3>Use Market-Value Weights</h3>
+          <p style="font-size: 0.92rem; color: var(--on-surface-variant);">
+            Because WACC measures today’s opportunity cost of capital, weights must reflect <strong>market values</strong> (or target weights) rather than historical book values, and must sum to 100%:
+          </p>
+          <div class="formula-box">
+            <strong>Equity Market Value (E):</strong> $7.0M<br>
+            <strong>Debt Market Value (D):</strong> $3.0M<br>
+            <strong>Total Value (V = E + D):</strong> $10.0M<br><br>
+            W<sub>e</sub> = 7.0 / 10.0 = <strong>70.0%</strong><br>
+            W<sub>d</sub> = 3.0 / 10.0 = <strong>30.0%</strong><br>
+            Check: 70.0% + 30.0% = <span class="formula-result">100.0%</span>
+          </div>
+        </article>
+
+        <article class="step-card">
+          <div class="step-num">Step 4 · Combined WACC</div>
+          <h3>Compute the Hurdle Rate</h3>
+          <p style="font-size: 0.92rem; color: var(--on-surface-variant);">
+            Weight each component cost by its share of total firm value to obtain the minimum return required on average-risk investments:
+          </p>
+          <div class="formula-box">
+            <strong>WACC</strong> = (W<sub>e</sub> × R<sub>e</sub>) + [W<sub>d</sub> × R<sub>d</sub> × (1 − T)]<br><br>
+            Equity Slice: 0.70 × 10.12% = <strong>7.084%</strong><br>
+            Debt Slice: 0.30 × 4.50% = <strong>1.350%</strong><br><br>
+            <strong>Baseline WACC</strong> = <span class="formula-result">8.43%</span>
+          </div>
+          <p style="font-size: 0.85rem; color: var(--on-surface-variant);">
+            Any average-risk project must earn more than 8.43% to create shareholder value.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 3: INTERACTIVE LIVE WACC SIMULATOR -->
+    <section id="sec-simulator" class="section-block" aria-labelledby="heading-simulator">
+      <div class="section-head">
+        <span class="section-kicker">Module 3 · Interactive Live Simulator</span>
+        <h2 id="heading-simulator">Test How Market Rates &amp; Capital Structure Drive WACC</h2>
+        <p class="section-summary">
+          Adjust any driver below or load a market scenario. All intermediate metrics, the WACC formula, and the valuation model in Module 4 update instantaneously.
+        </p>
+      </div>
+
+      <div class="preset-strip" role="group" aria-label="Market scenario presets">
+        <span class="figure-label" style="margin: 0 var(--space-xs) 0 0;">Load Scenario:</span>
+        <button type="button" class="preset-btn active-preset" id="preset-baseline" onclick="applyPreset('baseline')">Baseline (8.43%)</button>
+        <button type="button" class="preset-btn" id="preset-rateshock" onclick="applyPreset('rateshock')">Rising Rate Shock</button>
+        <button type="button" class="preset-btn" id="preset-highdebt" onclick="applyPreset('highdebt')">High-Leverage Expansion</button>
+        <button type="button" class="preset-btn" id="preset-allequity" onclick="applyPreset('allequity')">Conservative All-Equity</button>
+        <button type="button" class="btn btn-secondary" onclick="resetToBaseline()" style="margin-left: auto;">Reset to Baseline</button>
+      </div>
+
+      <div class="sim-layout">
+        <!-- Sliders Column -->
+        <div class="controls-stack">
+          <div class="control-group">
+            <div class="control-group-title">1. Cost of Equity Drivers (CAPM &amp; DDM)</div>
+
+            <div class="slider-field">
+              <div class="slider-header">
+                <label class="slider-label" for="slider-rf">Risk-Free Rate (r<sub>f</sub>)</label>
+                <span class="slider-readout" id="val-rf">4.0%</span>
+              </div>
+              <input type="range" id="slider-rf" min="1.0" max="8.0" step="0.1" value="4.0" oninput="onSliderChange()">
+              <div class="slider-state-note" id="state-rf">State: 4.0% · Moderate 10-year Treasury baseline</div>
+            </div>
+
+            <div class="slider-field">
+              <div class="slider-header">
+                <label class="slider-label" for="slider-beta">Equity Beta (β)</label>
+                <span class="slider-readout" id="val-beta">1.20</span>
+              </div>
+              <input type="range" id="slider-beta" min="0.40" max="2.20" step="0.05" value="1.20" oninput="onSliderChange()">
+              <div class="slider-state-note" id="state-beta">State: 1.20 · Above-market systematic risk</div>
+            </div>
+
+            <div class="slider-field">
+              <div class="slider-header">
+                <label class="slider-label" for="slider-erp">Market Risk Premium (ERP)</label>
+                <span class="slider-readout" id="val-erp">5.5%</span>
+              </div>
+              <input type="range" id="slider-erp" min="2.5" max="9.0" step="0.1" value="5.5" oninput="onSliderChange()">
+              <div class="slider-state-note" id="state-erp">State: 5.5% · Historical equity spread over Treasuries</div>
+            </div>
+
+            <div class="slider-field">
+              <div class="slider-header">
+                <label class="slider-label" for="slider-divyield">DDM Forward Dividend Yield (D<sub>1</sub> / P<sub>0</sub>)</label>
+                <span class="slider-readout" id="val-divyield">3.0%</span>
+              </div>
+              <input type="range" id="slider-divyield" min="0.0" max="7.0" step="0.1" value="3.0" oninput="onSliderChange()">
+              <div class="slider-state-note" id="state-divyield">State: 3.0% · Steady cash payout yield</div>
+            </div>
+
+            <div class="slider-field">
+              <div class="slider-header">
+                <label class="slider-label" for="slider-divgrowth">DDM Dividend Growth Rate (g)</label>
+                <span class="slider-readout" id="val-divgrowth">6.4%</span>
+              </div>
+              <input type="range" id="slider-divgrowth" min="1.0" max="10.0" step="0.1" value="6.4" oninput="onSliderChange()">
+              <div class="slider-state-note" id="state-divgrowth">State: 6.4% · Moderate long-term dividend growth</div>
+            </div>
+
+            <div class="slider-field">
+              <div class="slider-header">
+                <label class="slider-label" for="slider-capmweight">Equity Model Blend (% CAPM vs. % DDM)</label>
+                <span class="slider-readout" id="val-capmweight">60% CAPM / 40% DDM</span>
+              </div>
+              <input type="range" id="slider-capmweight" min="0" max="100" step="5" value="60" oninput="onSliderChange()">
+              <div class="slider-state-note" id="state-capmweight">State: Weighted toward CAPM (60% CAPM, 40% DDM)</div>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-group-title">2. Cost of Debt &amp; Tax Shield</div>
+
+            <div class="slider-field">
+              <div class="slider-header">
+                <label class="slider-label" for="slider-rd">Pre-Tax Cost of Debt (r<sub>d</sub>)</label>
+                <span class="slider-readout" id="val-rd">6.0%</span>
+              </div>
+              <input type="range" id="slider-rd" min="2.0" max="12.0" step="0.1" value="6.0" oninput="onSliderChange()">
+              <div class="slider-state-note" id="state-rd">State: 6.0% · Investment-grade corporate borrowing rate</div>
+            </div>
+
+            <div class="slider-field">
+              <div class="slider-header">
+                <label class="slider-label" for="slider-tax">Corporate Tax Rate (T)</label>
+                <span class="slider-readout" id="val-tax">25%</span>
+              </div>
+              <input type="range" id="slider-tax" min="0" max="40" step="1" value="25" oninput="onSliderChange()">
+              <div class="slider-state-note" id="state-tax">State: 25% · Interest tax shield reduces debt cost by 25%</div>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-group-title">3. Target Capital Structure (Sums to 100%)</div>
+
+            <div class="slider-field">
+              <div class="slider-header">
+                <label class="slider-label" for="slider-wd">Debt Weight (W<sub>d</sub>) vs. Equity Weight (W<sub>e</sub>)</label>
+                <span class="slider-readout" id="val-wd">30% Debt / 70% Equity</span>
+              </div>
+              <input type="range" id="slider-wd" min="0" max="80" step="1" value="30" oninput="onSliderChange()">
+              <div class="slider-state-note" id="state-wd">State: 30% Debt + 70% Equity = 100% · Balanced capital mix</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Outputs Column -->
+        <div class="output-stack card-wrapper">
+          <div class="wacc-hero-card" aria-live="polite">
+            <div class="wacc-hero-top">
+              <span class="wacc-hero-label">Weighted Average Cost of Capital (WACC)</span>
+              <span id="wacc-regime-badge" class="status-badge badge-positive">Baseline Hurdle Rate</span>
+            </div>
+            <div class="wacc-hero-value" id="out-wacc">8.43%</div>
+            <div id="out-wacc-delta" style="font-size: 0.9rem; color: var(--surface-container);">
+              Matches baseline (0.00 percentage points difference)
+            </div>
+            <div class="wacc-hero-formula" id="out-wacc-formula">
+              WACC = (0.70 × 10.12%) + (0.30 × 4.50%) = 7.08% + 1.35% = 8.43%
+            </div>
+          </div>
+
+          <div class="intermediates-grid">
+            <div class="figure-card figure-card-navy">
+              <div class="figure-label">CAPM Cost of Equity</div>
+              <div class="figure-value" id="out-re-capm">10.60%</div>
+              <div class="figure-sub" id="out-re-capm-sub">4.0% + 1.20 × 5.5%</div>
+            </div>
+            <div class="figure-card figure-card-navy">
+              <div class="figure-label">DDM Cost of Equity</div>
+              <div class="figure-value" id="out-re-ddm">9.40%</div>
+              <div class="figure-sub" id="out-re-ddm-sub">3.0% + 6.4%</div>
+            </div>
+            <div class="figure-card">
+              <div class="figure-label">Blended Cost of Equity (R<sub>e</sub>)</div>
+              <div class="figure-value" id="out-re-blend">10.12%</div>
+              <div class="figure-sub" id="out-re-blend-sub">60% CAPM + 40% DDM</div>
+            </div>
+            <div class="figure-card">
+              <div class="figure-label">After-Tax Cost of Debt</div>
+              <div class="figure-value" id="out-rd-after">4.50%</div>
+              <div class="figure-sub" id="out-rd-after-sub">6.0% × (1 − 0.25) · Saves 1.50%</div>
+            </div>
+          </div>
+
+          <div class="chart-card">
+            <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: var(--space-sm);">
+              <h3 style="font-size: 1.05rem;">WACC Contribution &amp; Tax Shield Breakdown</h3>
+              <span class="figure-sub" style="margin: 0;">Percentage points contributed to total WACC</span>
+            </div>
+            <div class="chart-wrap">
+              <canvas id="waccChart" aria-label="Bar chart of weighted equity cost, after-tax debt cost, and tax shield savings"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: VALUATION & DECISION APPLICATION -->
+    <section id="sec-valuation" class="section-block" aria-labelledby="heading-valuation">
+      <div class="section-head">
+        <span class="section-kicker">Module 4 · Small Company Valuation Lab</span>
+        <h2 id="heading-valuation">Applying WACC to Enterprise Value &amp; Capital Projects</h2>
+        <p class="section-summary">
+          Discounting North Shore Specialty Goods’ expected unlevered free cash flows (FCFF) by your live WACC from Module 3 reveals how sensitive firm value and project acceptance are to the discount rate.
+        </p>
+      </div>
+
+      <!-- Part A: Firm Valuation & Sensitivity -->
+      <div class="card" style="display: grid; gap: var(--space-lg);">
+        <div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: var(--space-md);">
+          <div>
+            <h3>Part A · Discounted Cash Flow (DCF) Valuation of North Shore Specialty Goods</h3>
+            <p style="font-size: 0.92rem; color: var(--on-surface-variant); margin-top: var(--space-xs);">
+              Enterprise Value equals the present value of 5-year explicit free cash flows plus the present value of the Terminal Value (perpetuity growth model).
+            </p>
+          </div>
+          <div class="slider-field" style="min-width: 260px;">
+            <div class="slider-header">
+              <label class="slider-label" for="slider-gterm">Terminal Perpetuity Growth (g<sub>term</sub>)</label>
+              <span class="slider-readout" id="val-gterm">2.50%</span>
+            </div>
+            <input type="range" id="slider-gterm" min="1.00" max="4.00" step="0.25" value="2.50" oninput="onSliderChange()">
+            <div class="slider-state-note" id="state-gterm">State: 2.50% · Long-run nominal GDP pace</div>
+          </div>
+        </div>
+
+        <div id="valuation-guard-alert" class="callout-warning hidden" role="alert">
+          <strong>Model Constraint Triggered: WACC Must Exceed Terminal Growth Rate</strong>
+          <span>Because perpetuity value divides by (WACC − g<sub>term</sub>), a discount rate at or below the perpetual growth rate implies infinite value. Raise WACC or lower terminal growth to restore a valid enterprise value.</span>
+        </div>
+
+        <div class="valuation-top-grid" aria-live="polite">
+          <div class="figure-card figure-card-navy">
+            <div class="figure-label">Implied Enterprise Value (Current WACC)</div>
+            <div class="figure-value" id="out-ev">$8.73M</div>
+            <div class="figure-sub" id="out-ev-sub">Discounted at 8.43% WACC</div>
+          </div>
+          <div class="figure-card">
+            <div class="figure-label">If WACC Drops by 1.0% (−100 bps)</div>
+            <div class="figure-value" id="out-ev-minus">$10.52M</div>
+            <div class="figure-sub" id="out-ev-minus-sub">+20.5% higher valuation</div>
+          </div>
+          <div class="figure-card">
+            <div class="figure-label">If WACC Rises by 1.0% (+100 bps)</div>
+            <div class="figure-value" id="out-ev-plus">$7.43M</div>
+            <div class="figure-sub" id="out-ev-plus-sub">−14.9% lower valuation</div>
+          </div>
+          <div class="figure-card">
+            <div class="figure-label">Terminal Value Share of EV</div>
+            <div class="figure-value" id="out-tv-share">76.5%</div>
+            <div class="figure-sub" id="out-tv-share-sub">PV(TV) vs. 5-Year Explicit PV</div>
+          </div>
+        </div>
+
+        <div class="valuation-main-grid">
+          <div class="table-wrap">
+            <table class="finance-table" aria-label="North Shore Specialty Goods 5-Year DCF Schedule">
+              <thead>
+                <tr>
+                  <th>Forecast Period</th>
+                  <th>Projected FCFF</th>
+                  <th>Discount Factor</th>
+                  <th>Present Value</th>
+                </tr>
+              </thead>
+              <tbody id="dcf-table-body">
+                <!-- Populated dynamically -->
+              </tbody>
+            </table>
+          </div>
+
+          <div class="chart-card" style="padding: var(--space-md);">
+            <h3 style="font-size: 1.02rem;">Enterprise Value Swing (±1.0% WACC Sensitivity)</h3>
+            <p style="font-size: 0.84rem; color: var(--on-surface-variant); margin: 0;">
+              Notice how a single 1% WACC change moves firm value by millions because terminal cash flows sit far in the future.
+            </p>
+            <div class="chart-wrap-tall">
+              <canvas id="sensitivityChart" aria-label="Bar chart showing Enterprise Value at WACC minus 1%, current WACC, and WACC plus 1%"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Part B: Capital Expansion NPV Decision Lab -->
+      <div class="card" style="display: grid; gap: var(--space-md);">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-sm);">
+          <div>
+            <h3>Part B · Capital Budgeting Lab: Automated Packaging Line</h3>
+            <p style="font-size: 0.92rem; color: var(--on-surface-variant); margin-top: var(--space-xs);">
+              Management can invest <strong>$1,000,000 today (Year 0)</strong> to install an automated packaging line generating <strong>$265,000 per year for Years 1–5</strong> (Internal Rate of Return = <strong>10.18%</strong>). Should North Shore undertake this expansion at your current WACC?
+            </p>
+          </div>
+          <span id="project-badge" class="status-badge badge-positive">NPV Positive · Accept Rule Met</span>
+        </div>
+
+        <div class="comparison-pair" style="margin-top: 0;">
+          <div class="figure-card">
+            <div class="figure-label">Active Discount Rate (Live WACC)</div>
+            <div class="figure-value" id="proj-wacc">8.43%</div>
+            <div class="figure-sub">Project IRR: 10.18%</div>
+          </div>
+          <div class="figure-card figure-card-navy">
+            <div class="figure-label">Project Net Present Value (NPV)</div>
+            <div class="figure-value" id="proj-npv">+$46,246</div>
+            <div class="figure-sub" id="proj-pv-inflows">PV of Inflows: $1,046,246 − $1,000,000</div>
+          </div>
+        </div>
+
+        <div style="padding: var(--space-md); background-color: var(--surface-container); border-radius: var(--rounded); display: grid; gap: var(--space-sm);">
+          <div style="font-weight: 600; color: var(--primary);">Make Your Managerial Recommendation at the Current WACC:</div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-coastal" id="btn-decide-accept" onclick="submitProjectDecision('accept')">Accept Packaging Line (NPV &gt; 0)</button>
+            <button type="button" class="btn btn-secondary" id="btn-decide-reject" onclick="submitProjectDecision('reject')">Reject Packaging Line (NPV &lt; 0)</button>
+            <button type="button" class="btn btn-secondary hidden" id="btn-decide-retry" onclick="retryProjectDecision()">Test Another WACC &amp; Retry</button>
+          </div>
+          <div id="project-feedback" class="hidden" aria-live="polite" style="font-size: 0.94rem; padding-top: var(--space-xs);"></div>
+        </div>
+
+        <div class="callout-note">
+          <strong>BUS210 Critical Caveat: When NOT to Use Firm-Wide WACC</strong>
+          <p style="font-size: 0.9rem; margin: 0;">
+            Per management accounting principles, a firm’s WACC is only the right discount rate when a new project carries the <strong>same business risk</strong> and <strong>same financial risk (capital structure)</strong> as the company overall. If North Shore enters a volatile new software venture—or finances a huge expansion solely with floating-rate debt—applying the existing company WACC would misprice risk and accept value-destroying projects.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: PRACTICE / SELF-ASSESSMENT -->
+    <section id="sec-practice" class="section-block" aria-labelledby="heading-practice">
+      <div class="section-head">
+        <span class="section-kicker">Module 5 · Check for Understanding</span>
+        <h2 id="heading-practice">BUS210 Mastery Self-Assessment</h2>
+        <p class="section-summary">
+          Verify your grasp of tax shields, blended equity costs, market-value weights, and valuation sensitivity with instant explanatory feedback.
+        </p>
+      </div>
+
+      <div class="quiz-header-bar">
+        <div style="display: flex; align-items: center; gap: var(--space-md); flex-wrap: wrap;">
+          <span style="font-weight: 700; color: var(--primary);">Progress:</span>
+          <span id="quiz-score-badge" class="status-badge badge-neutral">0 / 5 Answered</span>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-secondary" id="btn-reset-quiz" onclick="resetQuiz(this)">Reset All Answers</button>
+        </div>
+      </div>
+
+      <div id="quiz-container" class="quiz-list">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- SECTION 6: SOURCES & ASSUMPTIONS -->
+    <section id="sec-sources" class="section-block" aria-labelledby="heading-sources">
+      <details class="sources-drawer">
+        <summary>
+          <span id="heading-sources">Sources, Frameworks &amp; Illustrative BUS210 Assumptions</span>
+          <span class="status-badge badge-neutral">Expand Details</span>
+        </summary>
+        <div class="drawer-body">
+          <p>
+            <strong>Core Corporate Finance Frameworks Referenced:</strong>
+          </p>
+          <ul class="sources-list">
+            <li><strong>Morgan Stanley — Counterpoint Global Insights</strong> (<em>Cost of Capital: A Practical Guide to Measuring Opportunity Cost</em>, Michael J. Mauboussin &amp; Dan Callahan): Opportunity cost foundation, senior contractual debt claims vs. residual equity claims, after-tax debt shield mechanics (including U.S. TCJA 30% EBIT interest deduction caps), Trade-Off Theory of optimal leverage, and DCF sensitivity to WACC and continuing value.</li>
+            <li><strong>Corporate Finance Institute (CFI)</strong> (<em>WACC Formula, Definition and Uses</em>): Standard WACC specification using market-value capital weights, CAPM cost of equity, yield-to-maturity debt proxy, and NPV/IRR hurdle-rate application.</li>
+            <li><strong>Financial Edge</strong> (<em>WACC Analysis</em>) &amp; <strong>The Open University / OpenLearn</strong> (<em>Challenges in Advanced Management Accounting, Section 3.5</em>): Time-value discounting mechanics and the strict business-risk, financial-risk, and floating-finance conditions required before applying firm-wide WACC to an individual project.</li>
+            <li><strong>Wisdify &amp; Academic Empirical Cost-of-Capital Research</strong>: Practical project acceptance/rejection benchmarks and empirical sensitivity across alternative cost-of-equity proxies (CAPM vs. dividend-based implied models).</li>
+          </ul>
+          <p>
+            <strong>Illustrative Case Assumptions:</strong> <em>North Shore Specialty Goods</em>, its $10.0M baseline market capitalization ($7.0M equity / $3.0M debt), 5-year unlevered free cash flow projections ($420k to $640k), and the $1.0M Automated Packaging Line capital budgeting case are stylized pedagogical examples designed for Endicott College BUS210 students.
+          </p>
+        </div>
+      </details>
+    </section>
+
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    // --- Baseline & Scenario Definitions ---
+    const BASELINE = {
+      rf: 4.0,
+      beta: 1.20,
+      erp: 5.5,
+      divYield: 3.0,
+      divGrowth: 6.4,
+      capmWeight: 60,
+      rd: 6.0,
+      tax: 25,
+      wd: 30,
+      gTerm: 2.50
+    };
+
+    const PRESETS = {
+      baseline: Object.assign({}, BASELINE),
+      rateshock: {
+        rf: 5.5,
+        beta: 1.20,
+        erp: 6.0,
+        divYield: 3.2,
+        divGrowth: 6.0,
+        capmWeight: 60,
+        rd: 8.2,
+        tax: 25,
+        wd: 30,
+        gTerm: 2.50
+      },
+      highdebt: {
+        rf: 4.0,
+        beta: 1.65,
+        erp: 5.5,
+        divYield: 2.5,
+        divGrowth: 7.0,
+        capmWeight: 70,
+        rd: 8.5,
+        tax: 25,
+        wd: 65,
+        gTerm: 2.50
+      },
+      allequity: {
+        rf: 4.0,
+        beta: 0.90,
+        erp: 5.2,
+        divYield: 3.5,
+        divGrowth: 5.5,
+        capmWeight: 50,
+        rd: 5.0,
+        tax: 25,
+        wd: 0,
+        gTerm: 2.50
+      }
+    };
+
+    const FCFF_SERIES = [420000, 475000, 530000, 585000, 640000];
+    const PROJECT_OUTLAY = 1000000;
+    const PROJECT_INFLOW = 265000;
+    const PROJECT_YEARS = 5;
+
+    const QUIZ_DATA = [
+      {
+        id: 'q1',
+        prompt: `1. A firm issues bonds with a 7.0% pre-tax yield to maturity and faces a 30% marginal corporate tax rate. What is its after-tax cost of debt?`,
+        options: [
+          { key: 'A', text: `7.00%` },
+          { key: 'B', text: `4.90%` },
+          { key: 'C', text: `2.10%` },
+          { key: 'D', text: `9.10%` }
+        ],
+        correct: 'B',
+        rationale: `Interest expense is tax-deductible, creating a tax shield. After-tax R_d = 7.0% × (1 − 0.30) = 4.90% (saving 2.10% in taxes).`
+      },
+      {
+        id: 'q2',
+        prompt: `2. Using CAPM (r_f = 3.5%, β = 1.40, ERP = 5.0%) and DDM (D_1/P_0 + g = 9.5%), what is the blended cost of equity if the analyst weights CAPM 50% and DDM 50%?`,
+        options: [
+          { key: 'A', text: `10.50%` },
+          { key: 'B', text: `9.50%` },
+          { key: 'C', text: `10.00%` },
+          { key: 'D', text: `10.25%` }
+        ],
+        correct: 'C',
+        rationale: `CAPM = 3.5% + (1.40 × 5.0%) = 10.50%. Blending 50% CAPM (10.50%) and 50% DDM (9.50%) gives (0.50 × 10.50%) + (0.50 × 9.50%) = 10.00%.`
+      },
+      {
+        id: 'q3',
+        prompt: `3. When determining W_e and W_d for the WACC formula, why do corporate finance practitioners prefer market values over historical balance-sheet book values?`,
+        options: [
+          { key: 'A', text: `Book values violate GAAP accounting rules for interest expense.` },
+          { key: 'B', text: `Market values reflect the current opportunity cost investors demand to hold the firm’s securities today.` },
+          { key: 'C', text: `Book values always understate the firm’s debt tax shield.` },
+          { key: 'D', text: `Market values guarantee that W_e and W_d will sum to more than 100%.` }
+        ],
+        correct: 'B',
+        rationale: `WACC is a forward-looking opportunity cost. Current market values of debt and equity reflect what it actually costs to raise capital in today’s markets, whereas book values reflect past historical transactions.`
+      },
+      {
+        id: 'q4',
+        prompt: `4. Suppose a low-risk regional utility (WACC = 6.5%) evaluates a high-risk biotech software startup with an expected IRR of 9.0%. Why might using the utility’s 6.5% WACC lead to a bad decision?`,
+        options: [
+          { key: 'A', text: `Because the startup has higher business risk than the utility’s core operations, so 6.5% understates the true risk-adjusted hurdle rate.` },
+          { key: 'B', text: `Because WACC can never be used for projects with an IRR above 8%.` },
+          { key: 'C', text: `Because biotech startups receive double the corporate tax shield on interest.` },
+          { key: 'D', text: `Because WACC only applies to 1-year working capital loans.` }
+        ],
+        correct: 'A',
+        rationale: `As OpenLearn Section 3.5 explains, firm-wide WACC is valid only when a project shares the company’s business and financial risk. Using a low-risk firm’s WACC for a risky venture can cause management to accept projects that destroy value.`
+      },
+      {
+        id: 'q5',
+        prompt: `5. In a 5-year DCF valuation where 75% of Enterprise Value sits in the Terminal Value, what happens when WACC increases by 1.0 percentage point?`,
+        options: [
+          { key: 'A', text: `Enterprise Value rises modestly because higher discount rates raise terminal growth.` },
+          { key: 'B', text: `Enterprise Value is unaffected because Terminal Value is outside the 5-year forecast.` },
+          { key: 'C', text: `Enterprise Value falls sharply because a higher WACC both shrinks the perpetuity denominator (WACC − g) and compounds across 5 years of discounting.` },
+          { key: 'D', text: `Only Year 1 cash flow changes; Years 2–5 stay constant.` }
+        ],
+        correct: 'C',
+        rationale: `Terminal Value depends on 1 / (WACC − g) and is discounted back by (1 + WACC)^5. Both effects compound, making valuation highly sensitive to even a 1% shift in WACC.`
+      }
+    ];
+
+    // --- Application State ---
+    let appState = {
+      predictionChoice: null,
+      predictionRevealed: false,
+      activePreset: 'baseline',
+      inputs: Object.assign({}, BASELINE),
+      projectDecision: null,
+      quizAnswers: {}
+    };
+
+    let waccChartInstance = null;
+    let sensitivityChartInstance = null;
+
+    // --- Helper: Read CSS Tokens for Chart.js ---
+    function cssToken(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    function fmtPct(val, decimals) {
+      const d = typeof decimals === 'number' ? decimals : 2;
+      return `${Number(val).toFixed(d)}%`;
+    }
+
+    function fmtCurrency(val) {
+      const abs = Math.abs(val);
+      const sign = val < 0 ? '−' : '';
+      return `${sign}$${Math.round(abs).toLocaleString('en-US')}`;
+    }
+
+    function fmtMillions(val) {
+      return `$${(val / 1000000).toFixed(2)}M`;
+    }
+
+    // --- Persistence ---
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          // Ignore persistence errors silently in non-hosted fallback
+        }
+      }
+    }
+
+    // --- Section 1: Predict & Reveal ---
+    function selectPrediction(choice) {
+      if (appState.predictionRevealed) return;
+      appState.predictionChoice = choice;
+      ['A', 'B', 'C'].forEach(function(k) {
+        const el = document.getElementById(`pred-opt-${k}`);
+        if (el) {
+          el.classList.toggle('selected', k === choice);
+        }
+      });
+      const btn = document.getElementById('btn-reveal-prediction');
+      if (btn) btn.disabled = false;
+      const badge = document.getElementById('predict-status-badge');
+      if (badge) {
+        badge.textContent = `Option ${choice} Selected`;
+        badge.className = 'status-badge badge-neutral';
+      }
+      persistState();
+    }
+
+    function revealPrediction() {
+      if (!appState.predictionChoice) return;
+      appState.predictionRevealed = true;
+      renderPredictionUI();
+      persistState();
+    }
+
+    function resetPrediction() {
+      appState.predictionChoice = null;
+      appState.predictionRevealed = false;
+      renderPredictionUI();
+      persistState();
+    }
+
+    function renderPredictionUI() {
+      const revealBox = document.getElementById('predict-reveal-box');
+      const revealBtn = document.getElementById('btn-reveal-prediction');
+      const resetBtn = document.getElementById('btn-reset-prediction');
+      const badge = document.getElementById('predict-status-badge');
+      const headline = document.getElementById('predict-feedback-headline');
+
+      ['A', 'B', 'C'].forEach(function(k) {
+        const el = document.getElementById(`pred-opt-${k}`);
+        if (!el) return;
+        el.classList.remove('selected', 'correct-choice', 'incorrect-choice');
+        if (appState.predictionRevealed) {
+          if (k === 'B') {
+            el.classList.add('correct-choice');
+          } else if (k === appState.predictionChoice && k !== 'B') {
+            el.classList.add('incorrect-choice');
+          }
+        } else if (k === appState.predictionChoice) {
+          el.classList.add('selected');
+        }
+      });
+
+      if (appState.predictionRevealed) {
+        if (revealBox) revealBox.classList.remove('hidden');
+        if (revealBtn) revealBtn.classList.add('hidden');
+        if (resetBtn) resetBtn.classList.remove('hidden');
+        const isRight = appState.predictionChoice === 'B';
+        if (badge) {
+          badge.textContent = isRight ? 'Correct Intuition' : 'Revealed · Option B';
+          badge.className = isRight ? 'status-badge badge-positive' : 'status-badge badge-warning';
+        }
+        if (headline) {
+          headline.textContent = isRight
+            ? `Spot on (Option B): Increasing lower-cost, tax-deductible debt lowers WACC.`
+            : `You selected Option ${appState.predictionChoice} — Option B is correct: WACC decreases from 9.70% to 7.75%.`;
+        }
+      } else {
+        if (revealBox) revealBox.classList.add('hidden');
+        if (revealBtn) {
+          revealBtn.classList.remove('hidden');
+          revealBtn.disabled = !appState.predictionChoice;
+        }
+        if (resetBtn) resetBtn.classList.add('hidden');
+        if (badge) {
+          badge.textContent = appState.predictionChoice ? `Option ${appState.predictionChoice} Selected` : 'Awaiting Prediction';
+          badge.className = 'status-badge badge-neutral';
+        }
+      }
+    }
+
+    // --- Core WACC & Valuation Calculations ---
+    function computeMetrics(inp) {
+      const reCapm = inp.rf + inp.beta * inp.erp;
+      const reDdm = inp.divYield + inp.divGrowth;
+      const wCapm = inp.capmWeight / 100;
+      const wDdm = 1 - wCapm;
+      const reBlended = wCapm * reCapm + wDdm * reDdm;
+
+      const taxDecimal = inp.tax / 100;
+      const rdAfter = inp.rd * (1 - taxDecimal);
+      const taxSavingsRate = inp.rd * taxDecimal;
+
+      const wDebt = inp.wd / 100;
+      const wEquity = 1 - wDebt;
+
+      const equityContrib = wEquity * reBlended;
+      const debtContrib = wDebt * rdAfter;
+      const taxShieldContrib = wDebt * taxSavingsRate;
+      const wacc = equityContrib + debtContrib;
+
+      return {
+        reCapm,
+        reDdm,
+        wCapm,
+        wDdm,
+        reBlended,
+        rdAfter,
+        taxSavingsRate,
+        wDebt,
+        wEquity,
+        equityContrib,
+        debtContrib,
+        taxShieldContrib,
+        wacc
+      };
+    }
+
+    function computeDCF(waccPct, gTermPct) {
+      const r = waccPct / 100;
+      const g = gTermPct / 100;
+      const rows = [];
+      let pvExplicit = 0;
+
+      for (let i = 0; i < FCFF_SERIES.length; i++) {
+        const yr = i + 1;
+        const cf = FCFF_SERIES[i];
+        const df = 1 / Math.pow(1 + r, yr);
+        const pv = cf * df;
+        pvExplicit += pv;
+        rows.push({ year: yr, cf, df, pv });
+      }
+
+      if (r <= g + 0.0025) {
+        return {
+          valid: false,
+          rows,
+          pvExplicit,
+          tv5: null,
+          pvTv: null,
+          ev: null,
+          tvShare: null
+        };
+      }
+
+      const tv5 = (FCFF_SERIES[FCFF_SERIES.length - 1] * (1 + g)) / (r - g);
+      const pvTv = tv5 / Math.pow(1 + r, FCFF_SERIES.length);
+      const ev = pvExplicit + pvTv;
+      const tvShare = (pvTv / ev) * 100;
+
+      return {
+        valid: true,
+        rows,
+        pvExplicit,
+        tv5,
+        pvTv,
+        ev,
+        tvShare
+      };
+    }
+
+    function computeProjectNPV(waccPct) {
+      const r = waccPct / 100;
+      let pvInflows = 0;
+      for (let t = 1; t <= PROJECT_YEARS; t++) {
+        pvInflows += PROJECT_INFLOW / Math.pow(1 + r, t);
+      }
+      const npv = pvInflows - PROJECT_OUTLAY;
+      return { pvInflows, npv };
+    }
+
+    // --- Slider Sync & State Labels ---
+    function writeInputsToDOM() {
+      const inp = appState.inputs;
+      const map = [
+        ['slider-rf', inp.rf],
+        ['slider-beta', inp.beta],
+        ['slider-erp', inp.erp],
+        ['slider-divyield', inp.divYield],
+        ['slider-divgrowth', inp.divGrowth],
+        ['slider-capmweight', inp.capmWeight],
+        ['slider-rd', inp.rd],
+        ['slider-tax', inp.tax],
+        ['slider-wd', inp.wd],
+        ['slider-gterm', inp.gTerm]
+      ];
+      map.forEach(function(pair) {
+        const el = document.getElementById(pair[0]);
+        if (el) el.value = pair[1];
+      });
+    }
+
+    function readInputsFromDOM() {
+      function num(id, fallback) {
+        const el = document.getElementById(id);
+        return el ? parseFloat(el.value) : fallback;
+      }
+      appState.inputs = {
+        rf: num('slider-rf', BASELINE.rf),
+        beta: num('slider-beta', BASELINE.beta),
+        erp: num('slider-erp', BASELINE.erp),
+        divYield: num('slider-divyield', BASELINE.divYield),
+        divGrowth: num('slider-divgrowth', BASELINE.divGrowth),
+        capmWeight: num('slider-capmweight', BASELINE.capmWeight),
+        rd: num('slider-rd', BASELINE.rd),
+        tax: num('slider-tax', BASELINE.tax),
+        wd: num('slider-wd', BASELINE.wd),
+        gTerm: num('slider-gterm', BASELINE.gTerm)
+      };
+    }
+
+    function updateSliderLabels() {
+      const inp = appState.inputs;
+      const setTxt = function(id, txt) {
+        const el = document.getElementById(id);
+        if (el) el.textContent = txt;
+      };
+
+      setTxt('val-rf', fmtPct(inp.rf, 1));
+      setTxt('state-rf', inp.rf < 3.0 ? `State: ${fmtPct(inp.rf, 1)} · Accommodative low-rate regime` : inp.rf <= 5.0 ? `State: ${fmtPct(inp.rf, 1)} · Moderate 10-year Treasury baseline` : `State: ${fmtPct(inp.rf, 1)} · Tight / elevated Treasury yield`);
+
+      setTxt('val-beta', inp.beta.toFixed(2));
+      setTxt('state-beta', inp.beta < 0.9 ? `State: ${inp.beta.toFixed(2)} · Defensive / lower volatility than market` : inp.beta <= 1.15 ? `State: ${inp.beta.toFixed(2)} · Near-market systematic volatility` : `State: ${inp.beta.toFixed(2)} · Above-market systematic risk`);
+
+      setTxt('val-erp', fmtPct(inp.erp, 1));
+      setTxt('state-erp', inp.erp < 4.5 ? `State: ${fmtPct(inp.erp, 1)} · Compressed equity risk appetite` : inp.erp <= 6.5 ? `State: ${fmtPct(inp.erp, 1)} · Historical equity spread over Treasuries` : `State: ${fmtPct(inp.erp, 1)} · Elevated market risk aversion`);
+
+      setTxt('val-divyield', fmtPct(inp.divYield, 1));
+      setTxt('state-divyield', inp.divYield === 0 ? `State: 0.0% · Non-dividend payer (all return from growth)` : `State: ${fmtPct(inp.divYield, 1)} · Cash dividend yield component`);
+
+      setTxt('val-divgrowth', fmtPct(inp.divGrowth, 1));
+      setTxt('state-divgrowth', inp.divGrowth < 4.0 ? `State: ${fmtPct(inp.divGrowth, 1)} · Mature / slow dividend expansion` : inp.divGrowth <= 7.5 ? `State: ${fmtPct(inp.divGrowth, 1)} · Moderate long-term dividend growth` : `State: ${fmtPct(inp.divGrowth, 1)} · High-growth reinvestment expectation`);
+
+      const ddmPct = 100 - inp.capmWeight;
+      setTxt('val-capmweight', `${inp.capmWeight}% CAPM / ${ddmPct}% DDM`);
+      setTxt('state-capmweight', inp.capmWeight === 100 ? `State: Pure CAPM (100% CAPM, 0% DDM)` : inp.capmWeight === 0 ? `State: Pure DDM (0% CAPM, 100% DDM)` : `State: Blended equity estimate (${inp.capmWeight}% CAPM, ${ddmPct}% DDM)`);
+
+      setTxt('val-rd', fmtPct(inp.rd, 1));
+      setTxt('state-rd', inp.rd < 4.5 ? `State: ${fmtPct(inp.rd, 1)} · Prime credit borrowing rate` : inp.rd <= 7.5 ? `State: ${fmtPct(inp.rd, 1)} · Investment-grade corporate borrowing rate` : `State: ${fmtPct(inp.rd, 1)} · High-yield / distressed credit spread`);
+
+      setTxt('val-tax', `${inp.tax}%`);
+      setTxt('state-tax', inp.tax === 0 ? `State: 0% · No interest tax shield benefit` : `State: ${inp.tax}% · Interest tax shield reduces debt cost by ${inp.tax}%`);
+
+      const wePct = 100 - inp.wd;
+      setTxt('val-wd', `${inp.wd}% Debt / ${wePct}% Equity`);
+      setTxt('state-wd', inp.wd === 0 ? `State: 0% Debt + 100% Equity = 100% · Unlevered all-equity firm` : inp.wd <= 40 ? `State: ${inp.wd}% Debt + ${wePct}% Equity = 100% · Balanced capital mix` : `State: ${inp.wd}% Debt + ${wePct}% Equity = 100% · Highly leveraged structure`);
+
+      setTxt('val-gterm', fmtPct(inp.gTerm, 2));
+      setTxt('state-gterm', `State: ${fmtPct(inp.gTerm, 2)} · Perpetual terminal growth assumption`);
+    }
+
+    function onSliderChange() {
+      readInputsFromDOM();
+      appState.activePreset = null;
+      updatePresetButtons();
+      renderAllModels();
+      persistState();
+    }
+
+    function applyPreset(key) {
+      if (!PRESETS[key]) return;
+      appState.inputs = Object.assign({}, PRESETS[key]);
+      appState.activePreset = key;
+      writeInputsToDOM();
+      updatePresetButtons();
+      renderAllModels();
+      persistState();
+    }
+
+    function resetToBaseline() {
+      applyPreset('baseline');
+    }
+
+    function updatePresetButtons() {
+      ['baseline', 'rateshock', 'highdebt', 'allequity'].forEach(function(k) {
+        const btn = document.getElementById(`preset-${k}`);
+        if (btn) {
+          btn.classList.toggle('active-preset', appState.activePreset === k);
+        }
+      });
+    }
+
+    // --- Render Simulator, Valuation, & Charts ---
+    function renderAllModels() {
+      updateSliderLabels();
+      const inp = appState.inputs;
+      const m = computeMetrics(inp);
+      const baseMetrics = computeMetrics(BASELINE);
+
+      const setTxt = function(id, txt) {
+        const el = document.getElementById(id);
+        if (el) el.textContent = txt;
+      };
+
+      // Simulator Headline & Intermediates
+      setTxt('out-wacc', fmtPct(m.wacc, 2));
+      const diff = m.wacc - baseMetrics.wacc;
+      const diffAbs = Math.abs(diff).toFixed(2);
+      const deltaEl = document.getElementById('out-wacc-delta');
+      if (deltaEl) {
+        if (Math.abs(diff) < 0.005) {
+          deltaEl.textContent = `Matches baseline (0.00 percentage points difference)`;
+        } else if (diff > 0) {
+          deltaEl.textContent = `+${diffAbs} percentage points higher than baseline (8.43%)`;
+        } else {
+          deltaEl.textContent = `−${diffAbs} percentage points lower than baseline (8.43%)`;
+        }
+      }
+
+      const regimeBadge = document.getElementById('wacc-regime-badge');
+      if (regimeBadge) {
+        if (m.wacc < 7.5) {
+          regimeBadge.textContent = 'Low Hurdle Rate';
+          regimeBadge.className = 'status-badge badge-positive';
+        } else if (m.wacc <= 9.5) {
+          regimeBadge.textContent = 'Moderate Hurdle Rate';
+          regimeBadge.className = 'status-badge badge-neutral';
+        } else {
+          regimeBadge.textContent = 'High Hurdle Rate';
+          regimeBadge.className = 'status-badge badge-warning';
+        }
+      }
+
+      setTxt('out-wacc-formula', `WACC = (${m.wEquity.toFixed(2)} × ${fmtPct(m.reBlended, 2)}) + (${m.wDebt.toFixed(2)} × ${fmtPct(m.rdAfter, 2)}) = ${fmtPct(m.equityContrib, 2)} + ${fmtPct(m.debtContrib, 2)} = ${fmtPct(m.wacc, 2)}`);
+
+      setTxt('out-re-capm', fmtPct(m.reCapm, 2));
+      setTxt('out-re-capm-sub', `${fmtPct(inp.rf, 1)} + ${inp.beta.toFixed(2)} × ${fmtPct(inp.erp, 1)}`);
+
+      setTxt('out-re-ddm', fmtPct(m.reDdm, 2));
+      setTxt('out-re-ddm-sub', `${fmtPct(inp.divYield, 1)} + ${fmtPct(inp.divGrowth, 1)}`);
+
+      setTxt('out-re-blend', fmtPct(m.reBlended, 2));
+      setTxt('out-re-blend-sub', `${inp.capmWeight}% CAPM + ${100 - inp.capmWeight}% DDM`);
+
+      setTxt('out-rd-after', fmtPct(m.rdAfter, 2));
+      setTxt('out-rd-after-sub', `${fmtPct(inp.rd, 1)} × (1 − ${(inp.tax / 100).toFixed(2)}) · Saves ${fmtPct(m.taxSavingsRate, 2)}`);
+
+      renderWaccChart(m);
+      renderValuationLab(m);
+    }
+
+    function renderWaccChart(m) {
+      const canvas = document.getElementById('waccChart');
+      if (!canvas || typeof Chart === 'undefined') return;
+
+      const navy = cssToken('--data-1');
+      const green = cssToken('--data-2');
+      const muted = cssToken('--data-4');
+      const labelInk = cssToken('--on-surface');
+      const gridColor = cssToken('--outline-variant');
+
+      const data = {
+        labels: ['Weighted Equity Cost', 'Weighted After-Tax Debt', 'Tax Shield Saved', 'Total WACC'],
+        datasets: [{
+          label: 'Percentage Points (%)',
+          data: [
+            Number(m.equityContrib.toFixed(2)),
+            Number(m.debtContrib.toFixed(2)),
+            Number(m.taxShieldContrib.toFixed(2)),
+            Number(m.wacc.toFixed(2))
+          ],
+          backgroundColor: [navy, green, muted, cssToken('--data-3')],
+          borderRadius: 3
+        }]
+      };
+
+      if (waccChartInstance) {
+        waccChartInstance.data = data;
+        waccChartInstance.update();
+        return;
+      }
+
+      waccChartInstance = new Chart(canvas.getContext('2d'), {
+        type: 'bar',
+        data: data,
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: function(ctx) {
+                  return `${ctx.parsed.x.toFixed(2)}%`;
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              beginAtZero: true,
+              grid: { color: gridColor },
+              ticks: {
+                color: labelInk,
+                callback: function(v) { return `${v}%`; }
+              }
+            },
+            y: {
+              grid: { display: false },
+              ticks: { color: labelInk, font: { weight: '600' } }
+            }
+          }
+        }
+      });
+    }
+
+    function renderValuationLab(m) {
+      const wacc = m.wacc;
+      const gTerm = appState.inputs.gTerm;
+      const dcfBase = computeDCF(wacc, gTerm);
+      const dcfMinus = computeDCF(Math.max(0.5, wacc - 1.0), gTerm);
+      const dcfPlus = computeDCF(wacc + 1.0, gTerm);
+
+      const guardEl = document.getElementById('valuation-guard-alert');
+      if (guardEl) guardEl.classList.toggle('hidden', dcfBase.valid);
+
+      const setTxt = function(id, txt) {
+        const el = document.getElementById(id);
+        if (el) el.textContent = txt;
+      };
+
+      if (dcfBase.valid) {
+        setTxt('out-ev', fmtMillions(dcfBase.ev));
+        setTxt('out-ev-sub', `Discounted at ${fmtPct(wacc, 2)} WACC`);
+        setTxt('out-tv-share', fmtPct(dcfBase.tvShare, 1));
+        setTxt('out-tv-share-sub', `PV(TV) ${fmtMillions(dcfBase.pvTv)} vs. 5-Yr ${fmtMillions(dcfBase.pvExplicit)}`);
+      } else {
+        setTxt('out-ev', 'Undefined');
+        setTxt('out-ev-sub', `WACC (${fmtPct(wacc, 2)}) ≤ g_term (${fmtPct(gTerm, 2)})`);
+        setTxt('out-tv-share', '—');
+        setTxt('out-tv-share-sub', 'Adjust WACC above g_term');
+      }
+
+      if (dcfMinus.valid && dcfBase.valid) {
+        const pctUp = ((dcfMinus.ev - dcfBase.ev) / dcfBase.ev) * 100;
+        setTxt('out-ev-minus', fmtMillions(dcfMinus.ev));
+        setTxt('out-ev-minus-sub', `+${pctUp.toFixed(1)}% at ${fmtPct(Math.max(0.5, wacc - 1.0), 2)} WACC`);
+      } else {
+        setTxt('out-ev-minus', 'Undefined');
+        setTxt('out-ev-minus-sub', 'WACC − 1% ≤ g_term');
+      }
+
+      if (dcfPlus.valid && dcfBase.valid) {
+        const pctDown = ((dcfPlus.ev - dcfBase.ev) / dcfBase.ev) * 100;
+        setTxt('out-ev-plus', fmtMillions(dcfPlus.ev));
+        setTxt('out-ev-plus-sub', `${pctDown.toFixed(1)}% at ${fmtPct(wacc + 1.0, 2)} WACC`);
+      } else {
+        setTxt('out-ev-plus', 'Undefined');
+        setTxt('out-ev-plus-sub', 'WACC + 1% ≤ g_term');
+      }
+
+      // Render DCF Table
+      const tbody = document.getElementById('dcf-table-body');
+      if (tbody) {
+        let html = '';
+        dcfBase.rows.forEach(function(row) {
+          html += `<tr>
+            <td>Year ${row.year}</td>
+            <td>${fmtCurrency(row.cf)}</td>
+            <td>${row.df.toFixed(4)}</td>
+            <td>${fmtCurrency(row.pv)}</td>
+          </tr>`;
+        });
+        if (dcfBase.valid) {
+          const tvDf = 1 / Math.pow(1 + wacc / 100, 5);
+          html += `<tr>
+            <td>Terminal Value (Year 5)</td>
+            <td>${fmtCurrency(dcfBase.tv5)}</td>
+            <td>${tvDf.toFixed(4)}</td>
+            <td>${fmtCurrency(dcfBase.pvTv)}</td>
+          </tr>`;
+          html += `<tr class="total-row">
+            <td>Total Enterprise Value</td>
+            <td>—</td>
+            <td>—</td>
+            <td>${fmtCurrency(dcfBase.ev)}</td>
+          </tr>`;
+        } else {
+          html += `<tr class="total-row">
+            <td>Terminal Value</td>
+            <td colspan="3">Undefined (WACC must exceed ${fmtPct(gTerm, 2)})</td>
+          </tr>`;
+        }
+        tbody.innerHTML = html;
+      }
+
+      renderSensitivityChart(wacc, dcfMinus, dcfBase, dcfPlus);
+
+      // Part B: Automated Packaging Line NPV
+      const proj = computeProjectNPV(wacc);
+      setTxt('proj-wacc', fmtPct(wacc, 2));
+      setTxt('proj-npv', `${proj.npv >= 0 ? '+' : ''}${fmtCurrency(proj.npv)}`);
+      setTxt('proj-pv-inflows', `PV of Inflows: ${fmtCurrency(proj.pvInflows)} − $1,000,000`);
+
+      const projBadge = document.getElementById('project-badge');
+      if (projBadge) {
+        if (proj.npv >= 0) {
+          projBadge.textContent = 'NPV Positive · Accept Rule Met';
+          projBadge.className = 'status-badge badge-positive';
+        } else {
+          projBadge.textContent = 'NPV Negative · Reject Rule Met';
+          projBadge.className = 'status-badge badge-error';
+        }
+      }
+
+      renderProjectDecisionFeedback();
+    }
+
+    function renderSensitivityChart(wacc, dcfMinus, dcfBase, dcfPlus) {
+      const canvas = document.getElementById('sensitivityChart');
+      if (!canvas || typeof Chart === 'undefined') return;
+
+      const vals = [
+        dcfMinus.valid ? Number((dcfMinus.ev / 1000000).toFixed(2)) : 0,
+        dcfBase.valid ? Number((dcfBase.ev / 1000000).toFixed(2)) : 0,
+        dcfPlus.valid ? Number((dcfPlus.ev / 1000000).toFixed(2)) : 0
+      ];
+
+      const labels = [
+        `WACC − 1% (${fmtPct(Math.max(0.5, wacc - 1), 2)})`,
+        `Current (${fmtPct(wacc, 2)})`,
+        `WACC + 1% (${fmtPct(wacc + 1, 2)})`
+      ];
+
+      const data = {
+        labels: labels,
+        datasets: [{
+          label: 'Enterprise Value ($M)',
+          data: vals,
+          backgroundColor: [cssToken('--data-2'), cssToken('--data-1'), cssToken('--data-4')],
+          borderRadius: 3
+        }]
+      };
+
+      if (sensitivityChartInstance) {
+        sensitivityChartInstance.data = data;
+        sensitivityChartInstance.update();
+        return;
+      }
+
+      sensitivityChartInstance = new Chart(canvas.getContext('2d'), {
+        type: 'bar',
+        data: data,
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: function(ctx) {
+                  return `$${ctx.parsed.y.toFixed(2)}M`;
+                }
+              }
+            }
+          },
+          scales: {
+            y: {
+              beginAtZero: true,
+              grid: { color: cssToken('--outline-variant') },
+              ticks: {
+                color: cssToken('--on-surface'),
+                callback: function(v) { return `$${v}M`; }
+              }
+            },
+            x: {
+              grid: { display: false },
+              ticks: { color: cssToken('--on-surface'), font: { weight: '600', size: 11 } }
+            }
+          }
+        }
+      });
+    }
+
+    // --- Part B: Project Decision Interaction ---
+    function submitProjectDecision(decision) {
+      appState.projectDecision = decision;
+      renderProjectDecisionFeedback();
+      persistState();
+    }
+
+    function retryProjectDecision() {
+      appState.projectDecision = null;
+      renderProjectDecisionFeedback();
+      persistState();
+    }
+
+    function renderProjectDecisionFeedback() {
+      const fb = document.getElementById('project-feedback');
+      const retryBtn = document.getElementById('btn-decide-retry');
+      if (!fb) return;
+
+      if (!appState.projectDecision) {
+        fb.classList.add('hidden');
+        if (retryBtn) retryBtn.classList.add('hidden');
+        return;
+      }
+
+      const m = computeMetrics(appState.inputs);
+      const proj = computeProjectNPV(m.wacc);
+      const shouldAccept = proj.npv >= 0;
+      const userAccepted = appState.projectDecision === 'accept';
+      const isRight = (shouldAccept && userAccepted) || (!shouldAccept && !userAccepted);
+
+      fb.classList.remove('hidden');
+      if (retryBtn) retryBtn.classList.remove('hidden');
+
+      if (isRight && shouldAccept) {
+        fb.innerHTML = `<strong style="color: var(--positive-text);">Correct Decision (Accept):</strong> At a ${fmtPct(m.wacc, 2)} WACC, the Automated Packaging Line delivers an NPV of <strong>+${fmtCurrency(proj.npv)}</strong> because its 10.18% IRR exceeds the firm’s cost of capital. Try raising the risk-free rate or beta in Module 3 until WACC crosses 10.18% to see the decision flip!`;
+      } else if (isRight && !shouldAccept) {
+        fb.innerHTML = `<strong style="color: var(--positive-text);">Correct Decision (Reject):</strong> At an elevated ${fmtPct(m.wacc, 2)} WACC, the project’s 10.18% IRR falls short of the hurdle rate, destroying <strong>${fmtCurrency(proj.npv)}</strong> in present value. Rejecting protects shareholder value.`;
+      } else if (!isRight && shouldAccept) {
+        fb.innerHTML = `<strong style="color: var(--error);">Re-evaluate Trade-Off:</strong> You recommended rejecting, but at ${fmtPct(m.wacc, 2)} WACC the project’s 10.18% IRR beats the hurdle rate and adds <strong>+${fmtCurrency(proj.npv)}</strong> in NPV. Projects yielding above WACC create firm value.`;
+      } else {
+        fb.innerHTML = `<strong style="color: var(--error);">Re-evaluate Trade-Off:</strong> You recommended accepting, but at ${fmtPct(m.wacc, 2)} WACC the project’s 10.18% IRR is below the required hurdle rate, yielding a negative NPV of <strong>${fmtCurrency(proj.npv)}</strong>.`;
+      }
+    }
+
+    // --- Section 5: Practice Quiz ---
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      if (!container) return;
+
+      let answeredCount = 0;
+      let correctCount = 0;
+      let html = '';
+
+      QUIZ_DATA.forEach(function(q) {
+        const chosen = appState.quizAnswers[q.id];
+        if (chosen) {
+          answeredCount++;
+          if (chosen === q.correct) correctCount++;
+        }
+
+        html += `<article class="quiz-card">
+          <div style="font-weight: 600; color: var(--primary); font-size: 1.02rem;">${q.prompt}</div>
+          <div class="option-list" style="margin: 0;" role="radiogroup" aria-label="Question ${q.id}">`;
+
+        q.options.forEach(function(opt) {
+          let cls = 'choice-card';
+          if (chosen) {
+            if (opt.key === q.correct) cls += ' correct-choice';
+            else if (opt.key === chosen) cls += ' incorrect-choice';
+          }
+          html += `<button type="button" class="${cls}" onclick="answerQuiz('${q.id}', '${opt.key}')">
+            <span class="choice-letter">${opt.key}</span>
+            <span>${opt.text}</span>
+          </button>`;
+        });
+
+        html += `</div>`;
+
+        if (chosen) {
+          const isRight = chosen === q.correct;
+          html += `<div class="quiz-rationale ${isRight ? 'is-correct' : 'is-wrong'}" aria-live="polite">
+            <strong>${isRight ? 'Correct:' : `Not quite (Option ${q.correct} is correct):`}</strong> ${q.rationale}
+          </div>`;
+        }
+
+        html += `</article>`;
+      });
+
+      container.innerHTML = html;
+
+      const badge = document.getElementById('quiz-score-badge');
+      if (badge) {
+        badge.textContent = `${correctCount} / ${QUIZ_DATA.length} Correct (${answeredCount} Answered)`;
+        if (answeredCount === QUIZ_DATA.length && correctCount >= 4) {
+          badge.className = 'status-badge badge-positive';
+        } else if (answeredCount > 0) {
+          badge.className = 'status-badge badge-neutral';
+        } else {
+          badge.className = 'status-badge badge-neutral';
+        }
+      }
+    }
+
+    function answerQuiz(qId, optKey) {
+      appState.quizAnswers[qId] = optKey;
+      renderQuiz();
+      persistState();
+    }
+
+    function resetQuiz(btn) {
+      if (btn && btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = 'Click Again to Confirm Reset';
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = 'false';
+        btn.textContent = 'Reset All Answers';
+      }
+      appState.quizAnswers = {};
+      renderQuiz();
+      persistState();
+    }
+
+    // --- Initialization ---
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (saved.inputs) {
+              appState.inputs = Object.assign({}, BASELINE, saved.inputs);
+            }
+            appState.predictionChoice = saved.predictionChoice || null;
+            appState.predictionRevealed = Boolean(saved.predictionRevealed);
+            appState.activePreset = saved.activePreset || null;
+            appState.projectDecision = saved.projectDecision || null;
+            appState.quizAnswers = saved.quizAnswers || {};
+          }
+        } catch (err) {
+          // Proceed with baseline defaults
+        }
+      }
+
+      writeInputsToDOM();
+      updatePresetButtons();
+      renderPredictionUI();
+      renderAllModels();
+      renderQuiz();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>

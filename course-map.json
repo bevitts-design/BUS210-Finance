@@ -199,13 +199,8 @@
           "style": "primary"
         },
         {
-          "label": "Open Bay State WACC lab",
-          "url": "activities/bay-state-wacc/",
-          "style": "reference"
-        },
-        {
-          "label": "Download Bay State workbook",
-          "url": "activities/bay-state-wacc/BUS210_Bay_State_Student.xlsx",
+          "label": "Open interactive WACC lab",
+          "url": "activities/bus210-interactive-wacc-valuation-lab.html",
           "style": "reference"
         }
       ]
