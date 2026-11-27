@@ -197,6 +197,16 @@
           "label": "Open lesson",
           "url": "https://canva.link/tto8fvgsdmbrghp",
           "style": "primary"
+        },
+        {
+          "label": "Open Bay State WACC lab",
+          "url": "activities/bay-state-wacc/",
+          "style": "reference"
+        },
+        {
+          "label": "Download Bay State workbook",
+          "url": "activities/bay-state-wacc/BUS210_Bay_State_Student.xlsx",
+          "style": "reference"
         }
       ]
     },

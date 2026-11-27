@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bay State WACC Lab | BUS210</title>
+<style>
+:root{--navy:#0a2540;--green:#0f665f;--paper:#f2f7f8;--white:#fff;--line:#c9dadd;--text:#122b3d;--muted:#3f5863;--red:#962f2a}
+*{box-sizing:border-box}
+body{margin:0;color:var(--text);background:var(--paper);font:1rem/1.55 system-ui,sans-serif}
+a{color:var(--green);text-underline-offset:.2em}
+:focus-visible{outline:3px solid #0966be;outline-offset:4px}
+header{background:var(--navy);color:white;border-bottom:5px solid #46ac9a}
+.wrap{max-width:1180px;margin:auto;padding:1.7rem clamp(1rem,4vw,2.7rem)}
+header p{margin:.25rem 0 .8rem;color:#e0eff2}
+h1,h2{font-family:Georgia,serif;line-height:1.12}
+h1{font-size:clamp(2.1rem,5.5vw,3.7rem);margin:.25rem 0 .65rem;max-width:25ch}
+h2{font-size:clamp(1.5rem,3vw,2.05rem);margin:0 0 .6rem}
+h3{font-size:1.05rem;margin:.95rem 0 .3rem}
+main .wrap{padding-top:1.4rem}
+.intro{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1rem;align-items:center;margin-bottom:1.25rem}
+.intro p,.panel p{margin:.25rem 0 .7rem}
+.download,button{border:1px solid var(--green);border-radius:.35rem;padding:.48rem .8rem;background:white;color:var(--green);font:inherit;font-weight:650;cursor:pointer}
+.download:hover,button:hover{background:#e0efec}
+.work{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.03fr);gap:1.25rem;align-items:start}
+.panel,.exercises{background:var(--white);border:1px solid var(--line);padding:clamp(1rem,3vw,1.45rem);border-radius:.55rem}
+.result-panel{position:sticky;top:.75rem}
+label{display:block;font-weight:650}
+fieldset{border:0;border-top:1px solid var(--line);margin:.75rem 0 0;padding:.35rem 0 .2rem;min-width:0}
+legend{padding-right:.6rem;font-weight:750;color:var(--green)}
+.control{display:grid;grid-template-columns:minmax(0,1fr) 8.2rem;align-items:center;gap:.8rem;margin:.5rem 0}
+input,select{width:100%;min-height:2.3rem;padding:.24rem .4rem;border:1px solid #708a94;background:white;color:var(--text);border-radius:.3rem;font:inherit}
+input:invalid{border-color:var(--red)}
+.select-control{display:grid;gap:.3rem;margin:.45rem 0 .8rem}
+.stat-pair{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+.stat{background:#eaf5f2;border-left:4px solid var(--green);border-radius:.3rem;padding:.55rem .65rem}
+.stat small{display:block;font-weight:650}
+.stat strong{display:block;font-size:clamp(1.15rem,3vw,1.9rem);font-variant-numeric:tabular-nums}
+.decision{font-size:1.06rem;font-weight:750;margin-top:.6rem!important;color:var(--green)}
+.decision[data-state="pass"]{color:var(--red)}
+.summary{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.94rem}
+.summary th,.summary td{text-align:right;padding:.43rem .15rem;border-bottom:1px solid var(--line)}
+.summary th:first-child{text-align:left}
+.summary thead{color:var(--muted)}
+.notes{font-size:.89rem;color:var(--muted)}
+.actions{display:flex;flex-wrap:wrap;gap:.45rem;margin:.7rem 0}
+.error{color:var(--red);font-weight:700}
+ol{padding-left:1.4rem;margin:.5rem 0}
+li{margin:.45rem 0}
+.exercises{margin-top:1.25rem}
+footer{color:var(--muted);font-size:.88rem}
+@media(max-width:740px){.intro,.work{grid-template-columns:1fr}.intro .download{justify-self:start}.result-panel{position:static}.control{grid-template-columns:minmax(0,1fr) 7.5rem}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <p>BUS210 Business Finance</p>
+  <h1>What changes the decision at Bay State?</h1>
+  <p>Use Bay State’s cost of capital to test whether the company should fund a five-year project.</p>
+</div></header>
+<main><div class="wrap">
+  <div class="intro">
+    <p>Finish the baseline calculations in <strong>Capital Structure</strong> first. Then predict, change one assumption, and record your evidence on <strong>Scenario Log</strong>.</p>
+    <a class="download" href="BUS210_Bay_State_Student.xlsx">Download the Excel workbook</a>
+  </div>
+  <div class="work">
+    <section class="panel result-panel" id="results" tabindex="-1" aria-labelledby="results-title">
+      <h2 id="results-title">Project results</h2>
+      <div class="select-control"><label for="project">Project to evaluate</label><select id="project"></select></div>
+      <p class="notes" id="cash"></p>
+      <div id="live-results" role="status" aria-live="polite" aria-atomic="true">
+        <p id="error" class="error" hidden></p>
+        <div id="project-outcomes">
+          <div class="stat-pair">
+            <div class="stat"><small>Current WACC</small><strong id="wacc"></strong></div>
+            <div class="stat"><small>NPV at current WACC</small><strong id="npv"></strong></div>
+          </div>
+          <p class="decision" id="decision"></p>
+        </div>
+      </div>
+      <div id="details">
+        <table class="summary">
+          <thead><tr><th scope="col">Source</th><th scope="col">Cost</th><th scope="col">Weight</th><th scope="col">Contribution</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Debt after tax</th><td id="debt-cost"></td><td id="debt-weight"></td><td id="debt-part"></td></tr>
+            <tr><th scope="row">Preferred</th><td id="pref-cost"></td><td id="pref-weight"></td><td id="pref-part"></td></tr>
+            <tr><th scope="row">Common equity</th><td id="common-cost"></td><td id="common-weight"></td><td id="common-part"></td></tr>
+          </tbody>
+        </table>
+        <p class="notes" id="equity-detail"></p>
+        <p class="notes" id="policy"></p>
+      </div>
+    </section>
+    <section class="panel" aria-labelledby="inputs-title">
+      <h2 id="inputs-title">Financing assumptions</h2>
+      <p class="notes">Enter percentages as numbers, for example 6 for 6%. Reset before each experiment.</p>
+      <div class="actions"><button type="button" id="reset">Reset financing</button><a href="#exercises">Jump to the experiments</a></div>
+      <form id="assumptions">
+        <fieldset><legend>Debt</legend>
+          <div class="control"><label for="ytm">Pre-tax YTM (%)</label><input type="number" id="ytm" min="0" max="30" step=".1" required></div>
+          <div class="control"><label for="tax">Marginal tax rate (%)</label><input type="number" id="tax" min="0" max="60" step=".1" required></div>
+        </fieldset>
+        <fieldset><legend>Preferred stock</legend>
+          <div class="control"><label for="prefDividend">Annual dividend ($)</label><input type="number" id="prefDividend" min="0" max="30" step=".01" required></div>
+          <div class="control"><label for="prefPrice">Market price ($)</label><input type="number" id="prefPrice" min="1" max="200" step=".01" required></div>
+        </fieldset>
+        <fieldset><legend>Common equity</legend>
+          <div class="control"><label for="riskFree">Risk-free rate (%)</label><input type="number" id="riskFree" min="0" max="15" step=".1" required></div>
+          <div class="control"><label for="beta">Equity beta</label><input type="number" id="beta" min="0" max="5" step=".05" required></div>
+          <div class="control"><label for="premium">Equity risk premium (%)</label><input type="number" id="premium" min="0" max="15" step=".1" required></div>
+          <div class="control"><label for="commonDividend">Expected next dividend ($)</label><input type="number" id="commonDividend" min="0" max="30" step=".01" required></div>
+          <div class="control"><label for="commonPrice">Market price ($)</label><input type="number" id="commonPrice" min="1" max="200" step=".01" required></div>
+          <div class="control"><label for="growth">Dividend growth (%)</label><input type="number" id="growth" min="0" max="20" step=".1" required></div>
+          <div class="control"><label for="capmWeight">CAPM share of blend (%)</label><input type="number" id="capmWeight" min="0" max="100" step="1" required></div>
+        </fieldset>
+        <fieldset><legend>Financing mix</legend>
+          <div class="control"><label for="debtWeight">Debt weight (%)</label><input type="number" id="debtWeight" min="0" max="100" step="1" required></div>
+          <div class="control"><label for="prefWeight">Preferred weight (%)</label><input type="number" id="prefWeight" min="0" max="100" step="1" required></div>
+          <p class="notes">Common equity fills the remaining share. The lab holds component costs fixed when you change the financing mix alone.</p>
+        </fieldset>
+      </form>
+      <div class="actions"><a href="#results">Review project results</a></div>
+    </section>
+  </div>
+  <section class="exercises" id="exercises" aria-labelledby="exercise-title">
+    <h2 id="exercise-title">Run the Project C experiments</h2>
+    <p>Select Project C and record its baseline WACC, NPV, and decision. For each test, predict the direction of NPV before changing the input. Reset financing between tests.</p>
+    <ol>
+      <li><strong>Debt.</strong> Set pre-tax YTM to 8%. Does the full change in YTM reach WACC?</li>
+      <li><strong>Preferred stock.</strong> Set the share price to $40. Why does a fixed dividend imply a different financing cost?</li>
+      <li><strong>Financing mix.</strong> Set the debt weight to 40%. Which financing source loses weight?</li>
+      <li><strong>Common equity.</strong> Raise beta until the recommendation changes. Record the beta that flipped it and explain how the same cash flows support a different decision.</li>
+    </ol>
+    <p>Return to <strong>Project Decisions</strong> in Excel to compare all four projects within the $1.5 million budget. Submit one completed workbook on Day 2, including your <strong>Scenario Log</strong> and <strong>Decision Memo</strong>.</p>
+  </section>
+</div></main>
+<footer><div class="wrap">Case inputs adapted from the BUS210 Bay State Capital Rationing Case. Projects have equal year-end inflows and zero salvage value.</div></footer>
+<script>
+'use strict';
+const caseData = {"company":"Bay State Precision Engineering","debt":{"marketValue":3000000,"ytm":0.06,"tax":0.25},"preferred":{"marketValue":1000000,"dividend":4,"price":50,"par":100},"common":{"marketValue":6000000,"riskFree":0.04,"beta":1.2,"premium":0.055,"dividend":2,"price":25,"growth":0.024,"capmWeight":0.5},"budget":1500000,"hurdle":0.12,"years":5,"projects":[{"id":"A","name":"Automated CNC Milling Line","outlay":600000,"inflow":165000},{"id":"B","name":"Clean Energy Heat Recovery","outlay":400000,"inflow":115000},{"id":"C","name":"Coastal Logistics Distribution Hub","outlay":500000,"inflow":138000},{"id":"D","name":"Digital Twin QA & Testing Rig","outlay":500000,"inflow":125000}]};
+const byId = id => document.getElementById(id);
+const form = byId('assumptions');
+const selector = byId('project');
+const totalMarket = caseData.debt.marketValue+caseData.preferred.marketValue+caseData.common.marketValue;
+const baseline = {
+  ytm: caseData.debt.ytm*100, tax: caseData.debt.tax*100,
+  prefDividend: caseData.preferred.dividend, prefPrice: caseData.preferred.price,
+  riskFree: caseData.common.riskFree*100, beta: caseData.common.beta, premium: caseData.common.premium*100,
+  commonDividend: caseData.common.dividend, commonPrice: caseData.common.price,
+  growth: caseData.common.growth*100, capmWeight: caseData.common.capmWeight*100,
+  debtWeight: caseData.debt.marketValue/totalMarket*100,
+  prefWeight: caseData.preferred.marketValue/totalMarket*100,
+};
+const input = id => byId(id).valueAsNumber;
+const rate = id => input(id)/100;
+const percent = (x, digits=2) => (x*100).toFixed(digits)+'%';
+const cashFormat = new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});
+const dollars = x => cashFormat.format(x);
+const show = (id,value) => { byId(id).textContent = value; };
+function projectNpv(project,discountRate) {
+  let pv=0;
+  for(let year=1;year<=caseData.years;year++) pv+=project.inflow/(1+discountRate)**year;
+  return pv-project.outlay;
+}
+function update() {
+  const project = caseData.projects.find(item=>item.id===selector.value);
+  show('cash',dollars(project.outlay)+' outlay today and '+dollars(project.inflow)+' per year for '+caseData.years+' years.');
+  const invalid = [...form.querySelectorAll('input')].find(field=>!field.validity.valid);
+  let message = '';
+  if(invalid) message = 'Enter a valid value for '+invalid.labels[0].textContent+' ('+invalid.min+' to '+invalid.max+').';
+  else if(input('debtWeight')+input('prefWeight')>100) message='Debt and preferred weights must total 100% or less.';
+  byId('error').hidden=!message;
+  show('error',message);
+  byId('project-outcomes').hidden=Boolean(message);
+  byId('details').hidden=Boolean(message);
+  if(message) return;
+  const debt = rate('ytm')*(1-rate('tax'));
+  const preferred = input('prefDividend')/input('prefPrice');
+  const capm = rate('riskFree')+input('beta')*rate('premium');
+  const ddm = input('commonDividend')/input('commonPrice')+rate('growth');
+  const equity = rate('capmWeight')*capm+(1-rate('capmWeight'))*ddm;
+  const debtWeight=rate('debtWeight');
+  const preferredWeight=rate('prefWeight');
+  const equityWeight=(100-input('debtWeight')-input('prefWeight'))/100;
+  const components=[['debt',debt,debtWeight],['pref',preferred,preferredWeight],['common',equity,equityWeight]];
+  const wacc=components.reduce((total,[,cost,weight])=>total+cost*weight,0);
+  const npv=projectNpv(project,wacc);
+  const policyNpv=projectNpv(project,caseData.hurdle);
+  const decision=npv>.005?'Fund':npv<-.005?'Pass':'Break even';
+  show('wacc',percent(wacc,4));
+  show('npv',dollars(npv));
+  show('decision',decision+' Project '+project.id+(decision==='Break even'?' at this discount rate.':'.'));
+  byId('decision').dataset.state=decision==='Pass'?'pass':'fund';
+  for(const [id,cost,weight] of components) {
+    show(id+'-cost',percent(cost));
+    show(id+'-weight',percent(weight));
+    show(id+'-part',percent(cost*weight,4));
+  }
+  show('equity-detail','Common equity estimates: '+percent(capm)+' CAPM and '+percent(ddm)+' dividend growth.');
+  show('policy','At the fixed '+percent(caseData.hurdle,0)+' policy hurdle, this project’s NPV is '+dollars(policyNpv)+'.');
+}
+function resetFinancing() {
+  for(const [id,value] of Object.entries(baseline)) byId(id).value=Number(value.toFixed(6));
+  update();
+}
+for(const project of caseData.projects) {
+  const option=document.createElement('option');
+  option.value=project.id;
+  option.textContent=project.id+' · '+project.name;
+  selector.append(option);
+}
+selector.value='C';
+form.addEventListener('submit',event=>event.preventDefault());
+form.addEventListener('input',update);
+selector.addEventListener('change',update);
+byId('reset').addEventListener('click',resetFinancing);
+resetFinancing();
+</script>
+</body>
+</html>
