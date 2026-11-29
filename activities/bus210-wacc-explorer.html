@@ -1,0 +1,2057 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="charter">
+  <title>BUS210 Interactive WACC &amp; Capital Structure Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces — pale coastal wash + crisp white cards */
+      --background: #F4F8FA;
+      --surface-container-low: #FFFFFF;
+      --surface-container: #E7F0F4;
+      --surface-container-high: #D8E6ED;
+
+      /* Ink */
+      --on-surface: #0F172A;
+      --on-surface-variant: #475569;
+
+      /* Rules */
+      --outline: #64748B;
+      --outline-variant: #CBD5E1;
+
+      /* Endicott-inspired brand palette */
+      --primary: #0A2540;               /* Midnight Navy */
+      --on-primary: #F8FAFC;
+      --primary-container: #E2E8F0;
+      --on-primary-container: #0A2540;
+      --secondary: #0F766E;             /* Coastal Green */
+      --secondary-container: #CCFBF1;
+      --on-secondary-container: #0F524C;
+      --tertiary: #1D4ED8;              /* Cobalt */
+      --tertiary-container: #DBEAFE;
+      --on-tertiary-container: #1E3A8A;
+      --error: #B91C1C;
+      --error-container: #FEE2E2;
+      --on-error: #FFFFFF;
+
+      /* Semantic */
+      --positive: #0F766E;
+      --warning: #B45309;
+      --warning-container: #FEF3C7;
+      --focus: #1D4ED8;
+
+      /* Data series */
+      --data-1: #0F766E;                /* Debt: Coastal Green */
+      --data-2: #1D4ED8;                /* Preferred: Cobalt */
+      --data-3: #0A2540;                /* Common Equity: Midnight Navy */
+      --data-4: #475569;
+      --data-context: #CBD5E1;
+
+      /* Typography */
+      --font-headline: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-label: 'IBM Plex Mono', monospace;
+
+      /* Tighter tool type scale */
+      --display-size: clamp(1.75rem, 1.35rem + 1.4vw, 2.35rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+
+      /* Charter-inspired structural rules */
+      --coastal-rule: 2px solid var(--secondary);
+      --navy-rule: 2px solid var(--primary);
+      --cobalt-rule: 2px solid var(--tertiary);
+      --hairline: 1px solid var(--outline-variant);
+      --card-shadow: 0 1px 2px color-mix(in srgb, var(--primary) 6%, transparent);
+    }
+
+    /* Base Reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    button, input, select {
+      font-family: inherit;
+    }
+
+    /* Navy Title Band (Charter Treatment #1) */
+    .title-band {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-bottom: 4px solid var(--secondary);
+      padding: var(--space-xl) var(--space-lg);
+    }
+    .title-band-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
+      gap: var(--space-lg);
+      align-items: end;
+    }
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: color-mix(in srgb, var(--secondary-container) 82%, var(--on-primary));
+      margin: 0 0 var(--space-xs) 0;
+    }
+    .title-band h1 {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.12;
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-primary);
+    }
+    .lede {
+      margin: 0;
+      max-width: 64ch;
+      font-size: var(--body-size);
+      line-height: 1.55;
+      color: color-mix(in srgb, var(--on-primary) 82%, var(--primary));
+    }
+
+    /* Header Action Toolbar */
+    .header-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: var(--space-sm);
+    }
+    .preset-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: color-mix(in srgb, var(--on-primary) 75%, var(--primary));
+      margin: 0;
+    }
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: var(--space-sm);
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+      white-space: nowrap;
+    }
+    .btn-preset {
+      background-color: color-mix(in srgb, var(--on-primary) 10%, var(--primary));
+      color: var(--on-primary);
+      border-color: color-mix(in srgb, var(--on-primary) 26%, var(--primary));
+    }
+    .btn-preset:hover {
+      background-color: color-mix(in srgb, var(--on-primary) 18%, var(--primary));
+    }
+    .btn-preset.is-active {
+      background-color: var(--secondary);
+      border-color: var(--secondary-container);
+      color: var(--on-primary);
+    }
+    .btn-reset {
+      background-color: var(--on-primary);
+      color: var(--primary);
+      border-color: var(--on-primary);
+    }
+    .btn-reset:hover {
+      background-color: var(--secondary-container);
+      border-color: var(--secondary-container);
+    }
+    .save-status {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: color-mix(in srgb, var(--secondary-container) 88%, var(--on-primary));
+      min-height: 1.25rem;
+    }
+
+    /* Main Page Grid */
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1240px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Primary Asymmetric Workspace */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .column-stack {
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    /* Figure & Control Cards (Charter Leaf Cards with 2px Top Rules) */
+    .panel-card {
+      container-type: inline-size;
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: var(--navy-rule);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--card-shadow);
+    }
+    @container (max-width: 440px) {
+      .sub-grid-two,
+      .viz-grid,
+      .blend-summary-grid,
+      .decision-metrics {
+        grid-template-columns: 1fr;
+      }
+    }
+    .panel-card.rule-green { border-top: var(--coastal-rule); }
+    .panel-card.rule-cobalt { border-top: var(--cobalt-rule); }
+    .panel-card.rule-navy { border-top: var(--navy-rule); }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-md);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .card-title-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .card-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+    .card-header h2 {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      line-height: 1.2;
+      margin: 0;
+      color: var(--primary);
+    }
+    .card-badge {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background-color: var(--surface-container);
+      color: var(--primary);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Capital Structure Stacked Bar */
+    .weight-bar-wrap {
+      margin-bottom: var(--space-md);
+    }
+    .weight-bar {
+      display: flex;
+      height: 22px;
+      width: 100%;
+      border-radius: var(--rounded);
+      overflow: hidden;
+      background-color: var(--surface-container-high);
+      border: var(--hairline);
+    }
+    .weight-seg {
+      height: 100%;
+      transition: width var(--dur-micro) var(--ease-out);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      font-weight: 600;
+      color: var(--on-primary);
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    .seg-debt { background-color: var(--data-1); }
+    .seg-pref { background-color: var(--data-2); }
+    .seg-eq { background-color: var(--data-3); }
+
+    .weight-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      margin-top: var(--space-sm);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-variant-numeric: tabular-nums;
+    }
+    .legend-swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    /* Slider + Numeric Input Control Rows */
+    .controls-list {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .control-row {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .control-label-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .control-label-line label {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .control-hint {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .control-inputs {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 104px;
+      gap: var(--space-md);
+      align-items: center;
+    }
+    input[type="range"] {
+      width: 100%;
+      min-height: 44px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      margin: 0;
+    }
+    input[type="range"].accent-green { accent-color: var(--secondary); }
+    input[type="range"].accent-cobalt { accent-color: var(--tertiary); }
+    input[type="range"].accent-navy { accent-color: var(--primary); }
+
+    .num-field-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .num-input {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+    .num-input:hover {
+      border-color: var(--primary);
+    }
+    .num-unit {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-left: var(--space-xs);
+      min-width: 16px;
+    }
+
+    /* Intermediate Calculation Summary Strips */
+    .sub-grid-two {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+    .sub-panel {
+      display: grid;
+      gap: var(--space-md);
+      align-content: start;
+    }
+    .sub-panel-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      margin: 0;
+      padding-bottom: var(--space-xs);
+      border-bottom: var(--hairline);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dot-marker {
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    .derived-strip {
+      background-color: var(--surface-container);
+      border-left: 3px solid var(--secondary);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .derived-strip.cobalt-strip { border-left-color: var(--tertiary); }
+    .derived-strip.navy-strip { border-left-color: var(--primary); }
+    .derived-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      font-size: 0.875rem;
+    }
+    .derived-line .mono-val {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--primary);
+    }
+    .derived-note {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Blend Section inside Equity Card */
+    .blend-box {
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      background-color: var(--surface-container);
+      border: var(--hairline);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--rounded);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .blend-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .mini-stat {
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+    }
+    .mini-stat-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      display: block;
+    }
+    .mini-stat-val {
+      font-family: var(--font-label);
+      font-size: 1.125rem;
+      font-weight: 600;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Output Hero Card */
+    .wacc-hero-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: center;
+      margin-bottom: var(--space-md);
+    }
+    .wacc-big-figure {
+      font-family: var(--font-headline);
+      font-size: clamp(2.5rem, 2rem + 1.8vw, 3.25rem);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums lining-nums;
+      margin: 0;
+    }
+    .wacc-sub-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+    .wacc-delta-pill {
+      display: inline-block;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      background-color: var(--surface-container);
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    /* Visual Charts Area */
+    .viz-grid {
+      display: grid;
+      grid-template-columns: 170px minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: center;
+      margin-bottom: var(--space-md);
+    }
+    .donut-wrap {
+      width: 170px;
+      min-height: 170px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto;
+    }
+    .breakdown-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+    }
+    .breakdown-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+      text-align: right;
+      padding: var(--space-xs) var(--space-xs);
+      border-bottom: 1px solid var(--primary);
+      background-color: var(--surface-container);
+    }
+    .breakdown-table th:first-child { text-align: left; }
+    .breakdown-table td {
+      padding: var(--space-sm) var(--space-xs);
+      border-bottom: var(--hairline);
+      text-align: right;
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+    }
+    .breakdown-table td:first-child {
+      font-family: var(--font-body);
+      font-weight: 600;
+      text-align: left;
+      color: var(--on-surface);
+    }
+    .breakdown-table tfoot td {
+      border-top: 2px solid var(--primary);
+      border-bottom: none;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .cost-bars-wrap {
+      border-top: var(--hairline);
+      padding-top: var(--space-md);
+    }
+    .chart-subtitle {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-sm) 0;
+    }
+
+    /* Corporate Investment Decision Card */
+    .decision-card {
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: 4px solid var(--positive);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--card-shadow);
+    }
+    .decision-card.is-reject {
+      border-top-color: var(--error);
+    }
+    .decision-card.is-even {
+      border-top-color: var(--warning);
+    }
+    .verdict-banner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      background-color: var(--secondary-container);
+      color: var(--on-secondary-container);
+      margin-bottom: var(--space-md);
+      border-left: 4px solid var(--positive);
+    }
+    .decision-card.is-reject .verdict-banner {
+      background-color: var(--error-container);
+      color: var(--error);
+      border-left-color: var(--error);
+    }
+    .decision-card.is-even .verdict-banner {
+      background-color: var(--warning-container);
+      color: var(--warning);
+      border-left-color: var(--warning);
+    }
+    .verdict-title {
+      font-family: var(--font-headline);
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      margin: 0;
+    }
+    .verdict-spread {
+      font-family: var(--font-label);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .decision-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .decision-metric-box {
+      background-color: var(--surface-container);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+    }
+    .decision-metric-box .label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+      display: block;
+    }
+    .decision-metric-box .value {
+      font-family: var(--font-label);
+      font-size: 1.125rem;
+      font-weight: 700;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+    }
+    .hurdle-svg-wrap {
+      min-height: 84px;
+      margin-bottom: var(--space-md);
+    }
+    .decision-explanation {
+      margin: 0;
+      font-size: 0.9375rem;
+      line-height: 1.55;
+      color: var(--on-surface);
+    }
+
+    /* Full-Width Live Formula Schedule */
+    .section-head {
+      border-top: var(--navy-rule);
+      padding-top: var(--space-md);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .section-head h2 {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      color: var(--primary);
+      margin: 0;
+    }
+    .formula-master {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      font-family: var(--font-label);
+      font-size: 0.9375rem;
+      line-height: 1.7;
+      margin-bottom: var(--space-md);
+      overflow-x: auto;
+    }
+    .formula-master .sym {
+      color: color-mix(in srgb, var(--secondary-container) 85%, var(--on-primary));
+      font-weight: 600;
+    }
+    .formula-master .live-eq {
+      color: var(--on-primary);
+      font-weight: 600;
+      border-top: 1px solid color-mix(in srgb, var(--on-primary) 22%, var(--primary));
+      padding-top: var(--space-xs);
+      margin-top: var(--space-xs);
+      display: block;
+    }
+
+    .formula-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .formula-step-card {
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: 2px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+    }
+    .formula-step-card.step-debt { border-top-color: var(--data-1); }
+    .formula-step-card.step-pref { border-top-color: var(--data-2); }
+    .formula-step-card.step-capm { border-top-color: var(--data-3); }
+    .formula-step-card.step-ddm { border-top-color: var(--tertiary); }
+    .formula-step-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+    }
+    .formula-expr {
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      color: var(--primary);
+      font-weight: 600;
+    }
+    .formula-live {
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      color: var(--on-surface);
+      background-color: var(--surface-container);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* BUS210 Concept Callouts */
+    .callouts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .callout-card {
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-left: 4px solid var(--secondary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .callout-card.callout-cobalt { border-left-color: var(--tertiary); }
+    .callout-card.callout-navy { border-left-color: var(--primary); }
+    .callout-card h3 {
+      font-family: var(--font-headline);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 0 0 var(--space-xs) 0;
+    }
+    .callout-card p {
+      margin: 0;
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      line-height: 1.55;
+    }
+
+    /* Validation / Warning Note */
+    .inline-alert {
+      font-size: 0.8125rem;
+      color: var(--warning);
+      background-color: var(--warning-container);
+      border-left: 3px solid var(--warning);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      display: none;
+    }
+    .inline-alert.is-visible { display: block; }
+
+    /* Footer */
+    .lab-footer {
+      border-top: var(--hairline);
+      padding-top: var(--space-md);
+      margin-top: var(--space-md);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 980px) {
+      .title-band-inner,
+      .workspace-grid {
+        grid-template-columns: 1fr;
+      }
+      .header-actions {
+        align-items: flex-start;
+      }
+      .preset-row {
+        justify-content: flex-start;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+        padding: var(--space-md);
+      }
+      .title-band {
+        padding: var(--space-lg) var(--space-md);
+      }
+      .sub-grid-two,
+      .viz-grid,
+      .blend-summary-grid,
+      .decision-metrics {
+        grid-template-columns: 1fr;
+      }
+      .control-inputs {
+        grid-template-columns: minmax(0, 1fr) 92px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="title-band">
+    <div class="title-band-inner">
+      <div>
+        <p class="kicker">BUS210 · Introductory Finance · Capital Structure &amp; Hurdle Rate Lab</p>
+        <h1>Weighted Average Cost of Capital (WACC) Explorer</h1>
+        <p class="lede">
+          Examine how shifting financing weights, the debt interest tax shield, preferred stock pricing, and blended equity return estimates reshape a firm’s overall cost of capital and its capital investment decision.
+        </p>
+      </div>
+      <div class="header-actions">
+        <p class="preset-label">Load Reference Scenario</p>
+        <div class="preset-row" role="group" aria-label="Reference scenarios">
+          <button type="button" class="btn btn-preset is-active" id="preset-baseline" onclick="applyPreset('baseline')">Baseline Firm</button>
+          <button type="button" class="btn btn-preset" id="preset-rateshock" onclick="applyPreset('rateshock')">Rising Rate Shock</button>
+          <button type="button" class="btn btn-preset" id="preset-leverage" onclick="applyPreset('leverage')">High-Leverage Shift</button>
+          <button type="button" class="btn btn-preset" id="preset-allequity" onclick="applyPreset('allequity')">All-Equity Firm</button>
+          <button type="button" class="btn btn-reset" id="btn-reset" onclick="resetToBaseline()">Reset to Baseline</button>
+        </div>
+        <div class="save-status" id="save-status" aria-live="polite">Baseline scenario active</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-grid">
+    <section class="workspace-grid" aria-label="Interactive WACC Model">
+      <!-- LEFT COLUMN: INPUT CONTROLS -->
+      <div class="column-stack">
+
+        <!-- 1. Three-Tier Capital Structure Weights -->
+        <article class="panel-card rule-navy">
+          <div class="card-header">
+            <div class="card-title-group">
+              <span class="card-kicker">Step 1 · Market-Value Capital Mix</span>
+              <h2>Three-Tier Capital Structure Weights</h2>
+            </div>
+            <span class="card-badge" id="badge-total-weight">Total: 100.0%</span>
+          </div>
+
+          <div class="weight-bar-wrap">
+            <div class="weight-bar" role="img" aria-label="Capital structure proportion bar">
+              <div class="weight-seg seg-debt" id="bar-seg-debt" style="width: 35%;">35%</div>
+              <div class="weight-seg seg-pref" id="bar-seg-pref" style="width: 10%;">10%</div>
+              <div class="weight-seg seg-eq" id="bar-seg-eq" style="width: 55%;">55%</div>
+            </div>
+            <div class="weight-legend">
+              <span class="legend-item"><span class="legend-swatch" style="background-color: var(--data-1);"></span>Debt (W<sub>d</sub>): <strong id="leg-wd">35.0%</strong></span>
+              <span class="legend-item"><span class="legend-swatch" style="background-color: var(--data-2);"></span>Preferred (W<sub>p</sub>): <strong id="leg-wp">10.0%</strong></span>
+              <span class="legend-item"><span class="legend-swatch" style="background-color: var(--data-3);"></span>Common Equity (W<sub>e</sub>): <strong id="leg-we">55.0%</strong></span>
+            </div>
+          </div>
+
+          <div class="controls-list">
+            <div class="control-row">
+              <div class="control-label-line">
+                <label for="slider-wd">Debt Weight (W<sub>d</sub>)</label>
+                <span class="control-hint">Long-term bonds &amp; loans</span>
+              </div>
+              <div class="control-inputs">
+                <input type="range" class="accent-green" id="slider-wd" min="0" max="100" step="0.5" value="35" oninput="handleWeightSlider('wd', this.value)">
+                <div class="num-field-wrap">
+                  <input type="number" class="num-input" id="num-wd" min="0" max="100" step="0.5" value="35" oninput="handleWeightNumber('wd', this.value)" onblur="normalizeWeightInputs()">
+                  <span class="num-unit">%</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="control-row">
+              <div class="control-label-line">
+                <label for="slider-wp">Preferred Stock Weight (W<sub>p</sub>)</label>
+                <span class="control-hint">Hybrid senior equity</span>
+              </div>
+              <div class="control-inputs">
+                <input type="range" class="accent-cobalt" id="slider-wp" min="0" max="100" step="0.5" value="10" oninput="handleWeightSlider('wp', this.value)">
+                <div class="num-field-wrap">
+                  <input type="number" class="num-input" id="num-wp" min="0" max="100" step="0.5" value="10" oninput="handleWeightNumber('wp', this.value)" onblur="normalizeWeightInputs()">
+                  <span class="num-unit">%</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="control-row">
+              <div class="control-label-line">
+                <label for="slider-we">Common Equity Weight (W<sub>e</sub>)</label>
+                <span class="control-hint">Common shares &amp; retained earnings</span>
+              </div>
+              <div class="control-inputs">
+                <input type="range" class="accent-navy" id="slider-we" min="0" max="100" step="0.5" value="55" oninput="handleWeightSlider('we', this.value)">
+                <div class="num-field-wrap">
+                  <input type="number" class="num-input" id="num-we" min="0" max="100" step="0.5" value="55" oninput="handleWeightNumber('we', this.value)" onblur="normalizeWeightInputs()">
+                  <span class="num-unit">%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="derived-note" style="margin-top: var(--space-md);">
+            Auto-normalization keeps <strong>W<sub>d</sub> + W<sub>p</sub> + W<sub>e</sub> = 100.0%</strong>. Increasing one source proportionally scales down the remaining two.
+          </p>
+        </article>
+
+        <!-- 2 & 3. Debt and Preferred Stock Inputs -->
+        <article class="panel-card rule-green">
+          <div class="card-header">
+            <div class="card-title-group">
+              <span class="card-kicker">Step 2 · Fixed-Claim Financing</span>
+              <h2>Debt Tax Shield &amp; Preferred Stock</h2>
+            </div>
+            <span class="card-badge" id="badge-fixed-summary">R<sub>d</sub>(1−T<sub>c</sub>): 4.50% | R<sub>p</sub>: 8.00%</span>
+          </div>
+
+          <div class="sub-grid-two">
+            <!-- Debt Inputs -->
+            <div class="sub-panel">
+              <h3 class="sub-panel-title">
+                <span class="dot-marker" style="background-color: var(--data-1);"></span>
+                Debt Financing
+              </h3>
+
+              <div class="control-row">
+                <div class="control-label-line">
+                  <label for="slider-rd">Pre-Tax Cost of Debt (R<sub>d</sub>)</label>
+                  <span class="control-hint">Bond YTM</span>
+                </div>
+                <div class="control-inputs">
+                  <input type="range" class="accent-green" id="slider-rd" min="1" max="15" step="0.1" value="6" oninput="syncParamFromSlider('rd', this.value)">
+                  <div class="num-field-wrap">
+                    <input type="number" class="num-input" id="num-rd" min="1" max="15" step="0.1" value="6" oninput="syncParamFromNumber('rd', this.value, 1, 15)" onblur="clampNumberOnBlur('rd', 1, 15)">
+                    <span class="num-unit">%</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="control-row">
+                <div class="control-label-line">
+                  <label for="slider-tc">Marginal Tax Rate (T<sub>c</sub>)</label>
+                  <span class="control-hint">Federal + state</span>
+                </div>
+                <div class="control-inputs">
+                  <input type="range" class="accent-green" id="slider-tc" min="0" max="45" step="0.5" value="25" oninput="syncParamFromSlider('tc', this.value)">
+                  <div class="num-field-wrap">
+                    <input type="number" class="num-input" id="num-tc" min="0" max="45" step="0.5" value="25" oninput="syncParamFromNumber('tc', this.value, 0, 45)" onblur="clampNumberOnBlur('tc', 0, 45)">
+                    <span class="num-unit">%</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="derived-strip">
+                <div class="derived-line">
+                  <span>After-Tax Cost R<sub>d</sub>(1 − T<sub>c</sub>)</span>
+                  <span class="mono-val" id="out-rd-after">4.50%</span>
+                </div>
+                <div class="derived-line">
+                  <span>Interest Tax Shield Saved</span>
+                  <span class="mono-val" id="out-tax-shield">1.50% (150 bps)</span>
+                </div>
+                <p class="derived-note">Interest expense is tax-deductible, lowering effective debt cost.</p>
+              </div>
+            </div>
+
+            <!-- Preferred Stock Inputs -->
+            <div class="sub-panel">
+              <h3 class="sub-panel-title">
+                <span class="dot-marker" style="background-color: var(--data-2);"></span>
+                Preferred Stock
+              </h3>
+
+              <div class="control-row">
+                <div class="control-label-line">
+                  <label for="slider-dp">Annual Dividend (D<sub>p</sub>)</label>
+                  <span class="control-hint">Per share</span>
+                </div>
+                <div class="control-inputs">
+                  <input type="range" class="accent-cobalt" id="slider-dp" min="0.5" max="10" step="0.05" value="2" oninput="syncParamFromSlider('dp', this.value)">
+                  <div class="num-field-wrap">
+                    <input type="number" class="num-input" id="num-dp" min="0.5" max="10" step="0.05" value="2" oninput="syncParamFromNumber('dp', this.value, 0.5, 10)" onblur="clampNumberOnBlur('dp', 0.5, 10)">
+                    <span class="num-unit">$</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="control-row">
+                <div class="control-label-line">
+                  <label for="slider-pp">Preferred Share Price (P<sub>p</sub>)</label>
+                  <span class="control-hint">Market price</span>
+                </div>
+                <div class="control-inputs">
+                  <input type="range" class="accent-cobalt" id="slider-pp" min="10" max="100" step="0.5" value="25" oninput="syncParamFromSlider('pp', this.value)">
+                  <div class="num-field-wrap">
+                    <input type="number" class="num-input" id="num-pp" min="10" max="100" step="0.5" value="25" oninput="syncParamFromNumber('pp', this.value, 10, 100)" onblur="clampNumberOnBlur('pp', 10, 100)">
+                    <span class="num-unit">$</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="derived-strip cobalt-strip">
+                <div class="derived-line">
+                  <span>Cost of Preferred (D<sub>p</sub> / P<sub>p</sub>)</span>
+                  <span class="mono-val" id="out-rp">8.00%</span>
+                </div>
+                <div class="derived-line">
+                  <span>Corporate Tax Shield</span>
+                  <span class="mono-val">0.00% (None)</span>
+                </div>
+                <p class="derived-note">Preferred dividends are paid from after-tax earnings—no tax shield.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4. Common Equity — Blended Return -->
+        <article class="panel-card rule-cobalt">
+          <div class="card-header">
+            <div class="card-title-group">
+              <span class="card-kicker">Step 3 · Residual Shareholder Claim</span>
+              <h2>Common Equity — Blended Return (R<sub>e</sub>)</h2>
+            </div>
+            <span class="card-badge" id="badge-re-blended">Blended R<sub>e</sub>: 10.28%</span>
+          </div>
+
+          <div class="sub-grid-two">
+            <!-- CAPM Controls -->
+            <div class="sub-panel">
+              <h3 class="sub-panel-title">
+                <span class="dot-marker" style="background-color: var(--data-3);"></span>
+                CAPM Approach
+              </h3>
+
+              <div class="control-row">
+                <div class="control-label-line">
+                  <label for="slider-rf">Risk-Free Rate (R<sub>f</sub>)</label>
+                  <span class="control-hint">10-yr Treasury</span>
+                </div>
+                <div class="control-inputs">
+                  <input type="range" class="accent-navy" id="slider-rf" min="0.5" max="8" step="0.1" value="4" oninput="syncParamFromSlider('rf', this.value)">
+                  <div class="num-field-wrap">
+                    <input type="number" class="num-input" id="num-rf" min="0.5" max="8" step="0.1" value="4" oninput="syncParamFromNumber('rf', this.value, 0.5, 8)" onblur="clampNumberOnBlur('rf', 0.5, 8)">
+                    <span class="num-unit">%</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="control-row">
+                <div class="control-label-line">
+                  <label for="slider-beta">Equity Beta (&beta;)</label>
+                  <span class="control-hint">Market sensitivity</span>
+                </div>
+                <div class="control-inputs">
+                  <input type="range" class="accent-navy" id="slider-beta" min="0.4" max="2.2" step="0.05" value="1.1" oninput="syncParamFromSlider('beta', this.value)">
+                  <div class="num-field-wrap">
+                    <input type="number" class="num-input" id="num-beta" min="0.4" max="2.2" step="0.05" value="1.1" oninput="syncParamFromNumber('beta', this.value, 0.4, 2.2)" onblur="clampNumberOnBlur('beta', 0.4, 2.2)">
+                    <span class="num-unit">×</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="control-row">
+                <div class="control-label-line">
+                  <label for="slider-erp">Equity Risk Premium (ERP)</label>
+                  <span class="control-hint">R<sub>m</sub> − R<sub>f</sub></span>
+                </div>
+                <div class="control-inputs">
+                  <input type="range" class="accent-navy" id="slider-erp" min="2.5" max="9" step="0.1" value="5.5" oninput="syncParamFromSlider('erp', this.value)">
+                  <div class="num-field-wrap">
+                    <input type="number" class="num-input" id="num-erp" min="2.5" max="9" step="0.1" value="5.5" oninput="syncParamFromNumber('erp', this.value, 2.5, 9)" onblur="clampNumberOnBlur('erp', 2.5, 9)">
+                    <span class="num-unit">%</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="derived-strip navy-strip">
+                <div class="derived-line">
+                  <span>CAPM Cost of Equity</span>
+                  <span class="mono-val" id="out-re-capm">10.05%</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- DDM Gordon Growth Controls -->
+            <div class="sub-panel">
+              <h3 class="sub-panel-title">
+                <span class="dot-marker" style="background-color: var(--tertiary);"></span>
+                Gordon Growth (DDM)
+              </h3>
+
+              <div class="control-row">
+                <div class="control-label-line">
+                  <label for="slider-p0">Stock Price (P<sub>0</sub>)</label>
+                  <span class="control-hint">Current share price</span>
+                </div>
+                <div class="control-inputs">
+                  <input type="range" class="accent-cobalt" id="slider-p0" min="15" max="120" step="0.5" value="50" oninput="syncParamFromSlider('p0', this.value)">
+                  <div class="num-field-wrap">
+                    <input type="number" class="num-input" id="num-p0" min="15" max="120" step="0.5" value="50" oninput="syncParamFromNumber('p0', this.value, 15, 120)" onblur="clampNumberOnBlur('p0', 15, 120)">
+                    <span class="num-unit">$</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="control-row">
+                <div class="control-label-line">
+                  <label for="slider-dps1">Next-Year Dividend (DPS<sub>1</sub>)</label>
+                  <span class="control-hint">Expected D<sub>1</sub></span>
+                </div>
+                <div class="control-inputs">
+                  <input type="range" class="accent-cobalt" id="slider-dps1" min="0.25" max="6" step="0.05" value="2.25" oninput="syncParamFromSlider('dps1', this.value)">
+                  <div class="num-field-wrap">
+                    <input type="number" class="num-input" id="num-dps1" min="0.25" max="6" step="0.05" value="2.25" oninput="syncParamFromNumber('dps1', this.value, 0.25, 6)" onblur="clampNumberOnBlur('dps1', 0.25, 6)">
+                    <span class="num-unit">$</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="control-row">
+                <div class="control-label-line">
+                  <label for="slider-g">Dividend Growth Rate (g)</label>
+                  <span class="control-hint">Perpetual rate</span>
+                </div>
+                <div class="control-inputs">
+                  <input type="range" class="accent-cobalt" id="slider-g" min="0" max="10" step="0.1" value="6" oninput="syncParamFromSlider('g', this.value)">
+                  <div class="num-field-wrap">
+                    <input type="number" class="num-input" id="num-g" min="0" max="10" step="0.1" value="6" oninput="syncParamFromNumber('g', this.value, 0, 10)" onblur="clampNumberOnBlur('g', 0, 10)">
+                    <span class="num-unit">%</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="derived-strip cobalt-strip">
+                <div class="derived-line">
+                  <span>DDM Cost of Equity</span>
+                  <span class="mono-val" id="out-re-ddm">10.50%</span>
+                </div>
+              </div>
+              <div class="inline-alert" id="ddm-alert">
+                Note: Perpetual growth rate g above 8.5% exceeds long-run nominal GDP growth assumptions.
+              </div>
+            </div>
+          </div>
+
+          <!-- Blend Weighting Control -->
+          <div class="blend-box">
+            <div class="control-row">
+              <div class="control-label-line">
+                <label for="slider-capm-mix">Equity Model Blend (CAPM vs. DDM Weighting)</label>
+                <span class="control-hint" id="label-mix-split">50% CAPM / 50% DDM</span>
+              </div>
+              <div class="control-inputs">
+                <input type="range" class="accent-navy" id="slider-capm-mix" min="0" max="100" step="5" value="50" oninput="syncParamFromSlider('capmMix', this.value)">
+                <div class="num-field-wrap">
+                  <input type="number" class="num-input" id="num-capm-mix" min="0" max="100" step="5" value="50" oninput="syncParamFromNumber('capmMix', this.value, 0, 100)" onblur="clampNumberOnBlur('capmMix', 0, 100)">
+                  <span class="num-unit">%</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="blend-summary-grid">
+              <div class="mini-stat">
+                <span class="mini-stat-label">CAPM Return</span>
+                <span class="mini-stat-val" id="blend-capm-val">10.05%</span>
+              </div>
+              <div class="mini-stat">
+                <span class="mini-stat-label">DDM Return</span>
+                <span class="mini-stat-val" id="blend-ddm-val">10.50%</span>
+              </div>
+              <div class="mini-stat">
+                <span class="mini-stat-label">Blended R<sub>e</sub></span>
+                <span class="mini-stat-val" id="blend-re-val">10.28%</span>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- RIGHT COLUMN: REAL-TIME WACC OUTPUT & DECISION -->
+      <div class="column-stack">
+
+        <!-- 5. Real-Time WACC Output & Visual Breakdown -->
+        <article class="panel-card rule-navy">
+          <div class="card-header">
+            <div class="card-title-group">
+              <span class="card-kicker">Live Output · Firm Hurdle Rate</span>
+              <h2>Overall WACC &amp; Basis-Point Breakdown</h2>
+            </div>
+            <span class="card-badge" id="badge-wacc-bps">803 bps</span>
+          </div>
+
+          <div class="wacc-hero-row">
+            <div>
+              <p class="wacc-big-figure" id="out-wacc-hero">8.03%</p>
+              <div class="wacc-sub-metrics">
+                <span class="wacc-delta-pill" id="out-wacc-delta">At baseline (8.03%)</span>
+                <span id="out-wacc-tax-saved">Tax shield saves 53 bps</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="viz-grid">
+            <div class="donut-wrap">
+              <svg id="wacc-donut-svg" viewBox="0 0 180 180" width="170" height="170" role="img" aria-label="WACC component contribution donut chart">
+                <circle cx="90" cy="90" r="64" fill="none" stroke="var(--surface-container-high)" stroke-width="24"></circle>
+                <g id="donut-slices"></g>
+                <text x="90" y="84" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)" letter-spacing="0.06em">WACC</text>
+                <text id="donut-center-val" x="90" y="104" text-anchor="middle" font-family="var(--font-headline)" font-size="20" font-weight="800" fill="var(--primary)">8.03%</text>
+              </svg>
+            </div>
+
+            <table class="breakdown-table" aria-label="WACC component contribution breakdown">
+              <thead>
+                <tr>
+                  <th>Source</th>
+                  <th>Weight</th>
+                  <th>Eff. Cost</th>
+                  <th>Contrib.</th>
+                  <th>bps</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="legend-swatch" style="background-color: var(--data-1); margin-right: var(--space-xs);"></span>Debt</td>
+                  <td id="tbl-wd">35.0%</td>
+                  <td id="tbl-kd">4.50%</td>
+                  <td id="tbl-cd">1.58%</td>
+                  <td id="tbl-bps-d">158</td>
+                </tr>
+                <tr>
+                  <td><span class="legend-swatch" style="background-color: var(--data-2); margin-right: var(--space-xs);"></span>Preferred</td>
+                  <td id="tbl-wp">10.0%</td>
+                  <td id="tbl-kp">8.00%</td>
+                  <td id="tbl-cp">0.80%</td>
+                  <td id="tbl-bps-p">80</td>
+                </tr>
+                <tr>
+                  <td><span class="legend-swatch" style="background-color: var(--data-3); margin-right: var(--space-xs);"></span>Equity</td>
+                  <td id="tbl-we">55.0%</td>
+                  <td id="tbl-ke">10.28%</td>
+                  <td id="tbl-ce">5.65%</td>
+                  <td id="tbl-bps-e">565</td>
+                </tr>
+              </tbody>
+              <tfoot>
+                <tr>
+                  <td>Total WACC</td>
+                  <td>100.0%</td>
+                  <td>—</td>
+                  <td id="tbl-wacc-pct">8.03%</td>
+                  <td id="tbl-wacc-bps">803</td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+
+          <div class="cost-bars-wrap">
+            <p class="chart-subtitle">Component Cost Rates vs. Weighted WACC Impact (%)</p>
+            <svg id="component-bars-svg" viewBox="0 0 460 156" width="100%" style="min-height: 156px; display: block;" role="img" aria-label="Bar comparison of component costs and weighted contributions"></svg>
+          </div>
+        </article>
+
+        <!-- 6. Simple Corporate Decision Example (No Full NPV / DCF) -->
+        <article class="decision-card" id="decision-card">
+          <div class="card-header">
+            <div class="card-title-group">
+              <span class="card-kicker">Step 4 · Corporate Investment Rule</span>
+              <h2>Capital Investment Decision: Coastal Packaging Line</h2>
+            </div>
+            <span class="card-badge">Fixed Return: 9.00%</span>
+          </div>
+
+          <div class="verdict-banner" id="verdict-banner" aria-live="polite">
+            <div>
+              <p class="verdict-title" id="verdict-title">ACCEPT — Value Accretive</p>
+              <span id="verdict-sub">Expected project return exceeds blended cost of capital</span>
+            </div>
+            <span class="verdict-spread" id="verdict-spread">+0.97% (+97 bps)</span>
+          </div>
+
+          <div class="decision-metrics">
+            <div class="decision-metric-box">
+              <span class="label">Project Return (IRR)</span>
+              <span class="value">9.00%</span>
+            </div>
+            <div class="decision-metric-box">
+              <span class="label">Firm WACC (Hurdle)</span>
+              <span class="value" id="dec-wacc-val">8.03%</span>
+            </div>
+            <div class="decision-metric-box">
+              <span class="label">Return − WACC Spread</span>
+              <span class="value" id="dec-spread-val">+0.97%</span>
+            </div>
+          </div>
+
+          <div class="hurdle-svg-wrap">
+            <svg id="hurdle-gauge-svg" viewBox="0 0 460 84" width="100%" style="min-height: 84px; display: block;" role="img" aria-label="WACC versus 9.00% project return hurdle gauge"></svg>
+          </div>
+
+          <p class="decision-explanation" id="decision-explanation">
+            Because the Automated Packaging Line’s 9.00% expected return exceeds the firm’s 8.03% WACC by 97 basis points, the project earns more than capital providers require—creating economic value for common shareholders.
+          </p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- LIVE STEP-BY-STEP FORMULA BREAKDOWN -->
+    <section class="panel-card rule-navy" aria-label="Live Formula Breakdown">
+      <div class="section-head">
+        <h2>Step-by-Step Live Formula Breakdown</h2>
+        <span class="card-kicker">Verify Every Calculation</span>
+      </div>
+
+      <div class="formula-master" id="formula-master">
+        <span class="sym">WACC</span> = [W<sub>d</sub> × R<sub>d</sub> × (1 − T<sub>c</sub>)] + [W<sub>p</sub> × R<sub>p</sub>] + [W<sub>e</sub> × R<sub>e</sub>]
+        <span class="live-eq" id="formula-live-master">
+          WACC = [0.350 × 6.00% × (1 − 0.250)] + [0.100 × 8.00%] + [0.550 × 10.28%] = 1.58% + 0.80% + 5.65% = 8.03%
+        </span>
+      </div>
+
+      <div class="formula-cards-grid">
+        <div class="formula-step-card step-debt">
+          <span class="formula-step-title">1. After-Tax Cost of Debt</span>
+          <div class="formula-expr">K<sub>d</sub> = R<sub>d</sub> × (1 − T<sub>c</sub>)</div>
+          <div class="formula-live" id="f-debt-live">6.00% × (1 − 0.250) = 4.50%</div>
+        </div>
+        <div class="formula-step-card step-pref">
+          <span class="formula-step-title">2. Cost of Preferred Stock</span>
+          <div class="formula-expr">R<sub>p</sub> = D<sub>p</sub> ÷ P<sub>p</sub></div>
+          <div class="formula-live" id="f-pref-live">$2.00 ÷ $25.00 = 8.00%</div>
+        </div>
+        <div class="formula-step-card step-capm">
+          <span class="formula-step-title">3. CAPM Common Equity</span>
+          <div class="formula-expr">R<sub>e,CAPM</sub> = R<sub>f</sub> + &beta; × ERP</div>
+          <div class="formula-live" id="f-capm-live">4.00% + 1.10 × 5.50% = 10.05%</div>
+        </div>
+        <div class="formula-step-card step-ddm">
+          <span class="formula-step-title">4. Gordon Growth (DDM) Equity</span>
+          <div class="formula-expr">R<sub>e,DDM</sub> = (DPS<sub>1</sub> ÷ P<sub>0</sub>) + g</div>
+          <div class="formula-live" id="f-ddm-live">($2.25 ÷ $50.00) + 6.00% = 10.50%</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BUS210 CONCEPTUAL CALLOUTS -->
+    <section aria-label="Key Finance Principles">
+      <div class="section-head">
+        <h2>BUS210 Key Concepts &amp; Analytical Guardrails</h2>
+        <span class="card-kicker">Core Intuition</span>
+      </div>
+
+      <div class="callouts-grid">
+        <article class="callout-card">
+          <h3>Why Debt Carries an Interest Tax Shield</h3>
+          <p>
+            Debt holders hold a senior contractual claim, lowering required return relative to equity. Moreover, corporate interest payments are generally tax-deductible, so the firm pays only R<sub>d</sub>(1 − T<sub>c</sub>). However, excessive leverage increases financial distress risk—offsetting the tax benefit.
+          </p>
+        </article>
+
+        <article class="callout-card callout-cobalt">
+          <h3>Preferred Stock Has No Tax Shield</h3>
+          <p>
+            Preferred stock sits between debt and common equity in priority. Its fixed dividend yield (D<sub>p</sub> ÷ P<sub>p</sub>) mimics debt cash flows, yet preferred dividends are paid out of after-tax profits and receive no corporate tax deduction.
+          </p>
+        </article>
+
+        <article class="callout-card callout-navy">
+          <h3>Why Blend CAPM and Gordon Growth?</h3>
+          <p>
+            Unlike bond yields, common equity cost is implicit. CAPM prices systematic market sensitivity (&beta;), while DDM backs out the market-implied return from current stock price and expected dividend growth. Blending both reduces single-model estimation error.
+          </p>
+        </article>
+
+        <article class="callout-card">
+          <h3>When Firm WACC Can Mislead</h3>
+          <p>
+            Firm-wide WACC is only an accurate hurdle rate when a project shares the company’s existing business risk and capital structure. Applying a low-risk firm’s WACC to a riskier venture can lead to accepting value-destroying projects; the reverse can reject safe winners.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <footer class="lab-footer">
+      <span>BUS210 Introductory Finance · Interactive WACC &amp; Capital Structure Explorer</span>
+      <span>Grounded in OpenLearn (Sec. 3.5), Morgan Stanley Counterpoint Global (Cost of Capital), Corporate Finance Institute, and 365 Financial Analyst.</span>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    const PROJECT_IRR = 9.0;
+
+    const BASELINE_STATE = {
+      wd: 35.0,
+      wp: 10.0,
+      we: 55.0,
+      rd: 6.0,
+      tc: 25.0,
+      dp: 2.0,
+      pp: 25.0,
+      rf: 4.0,
+      beta: 1.1,
+      erp: 5.5,
+      p0: 50.0,
+      dps1: 2.25,
+      g: 6.0,
+      capmMix: 50,
+      activePreset: 'baseline'
+    };
+
+    const PRESETS = {
+      baseline: Object.assign({}, BASELINE_STATE),
+      rateshock: {
+        wd: 35.0, wp: 10.0, we: 55.0,
+        rd: 8.0, tc: 25.0,
+        dp: 2.4, pp: 24.0,
+        rf: 5.5, beta: 1.15, erp: 5.8,
+        p0: 44.0, dps1: 2.25, g: 6.0,
+        capmMix: 50, activePreset: 'rateshock'
+      },
+      leverage: {
+        wd: 60.0, wp: 5.0, we: 35.0,
+        rd: 6.5, tc: 25.0,
+        dp: 2.0, pp: 25.0,
+        rf: 4.0, beta: 1.35, erp: 5.5,
+        p0: 50.0, dps1: 2.25, g: 6.0,
+        capmMix: 50, activePreset: 'leverage'
+      },
+      allequity: {
+        wd: 0.0, wp: 0.0, we: 100.0,
+        rd: 6.0, tc: 25.0,
+        dp: 2.0, pp: 25.0,
+        rf: 4.0, beta: 1.05, erp: 5.5,
+        p0: 50.0, dps1: 2.25, g: 6.0,
+        capmMix: 50, activePreset: 'allequity'
+      }
+    };
+
+    let state = Object.assign({}, BASELINE_STATE);
+    let saveTimer = null;
+
+    function clamp(val, min, max) {
+      const n = Number(val);
+      if (Number.isNaN(n)) return min;
+      return Math.min(max, Math.max(min, n));
+    }
+
+    function round1(n) { return Math.round(n * 10) / 10; }
+    function round2(n) { return Math.round(n * 100) / 100; }
+
+    function setElText(id, text) {
+      const el = document.getElementById(id);
+      if (el) el.textContent = text;
+    }
+
+    function setElHTML(id, html) {
+      const el = document.getElementById(id);
+      if (el) el.innerHTML = html;
+    }
+
+    function setInputVal(id, val) {
+      const el = document.getElementById(id);
+      if (el) el.value = val;
+    }
+
+    function rebalanceWeights(changedKey, rawValue) {
+      const clamped = round1(clamp(rawValue, 0, 100));
+      const keys = ['wd', 'wp', 'we'];
+      const others = keys.filter(function(k) { return k !== changedKey; });
+      const remaining = round1(100 - clamped);
+      const otherSum = state[others[0]] + state[others[1]];
+
+      state[changedKey] = clamped;
+      if (otherSum <= 0.0001) {
+        state[others[0]] = round1(remaining / 2);
+        state[others[1]] = round1(100 - state[changedKey] - state[others[0]]);
+      } else {
+        const firstShare = state[others[0]] / otherSum;
+        state[others[0]] = round1(remaining * firstShare);
+        state[others[1]] = round1(100 - state[changedKey] - state[others[0]]);
+      }
+      if (state[others[1]] < 0) {
+        state[others[1]] = 0;
+        state[others[0]] = round1(100 - state[changedKey]);
+      }
+      state.activePreset = 'custom';
+    }
+
+    function handleWeightSlider(key, val) {
+      rebalanceWeights(key, val);
+      syncAllWeightInputs(null);
+      updateAll();
+      scheduleSave('Custom scenario saved');
+    }
+
+    function handleWeightNumber(key, val) {
+      if (val === '' || Number.isNaN(Number(val))) return;
+      rebalanceWeights(key, val);
+      syncAllWeightInputs(key);
+      updateAll();
+      scheduleSave('Custom scenario saved');
+    }
+
+    function normalizeWeightInputs() {
+      syncAllWeightInputs(null);
+    }
+
+    function syncAllWeightInputs(skipNumberKey) {
+      ['wd', 'wp', 'we'].forEach(function(k) {
+        setInputVal('slider-' + k, state[k]);
+        if (skipNumberKey !== k) {
+          setInputVal('num-' + k, state[k]);
+        }
+      });
+    }
+
+    function syncParamFromSlider(key, val) {
+      state[key] = Number(val);
+      state.activePreset = 'custom';
+      const numId = getNumId(key);
+      setInputVal(numId, state[key]);
+      updateAll();
+      scheduleSave('Custom scenario saved');
+    }
+
+    function syncParamFromNumber(key, val, min, max) {
+      if (val === '' || Number.isNaN(Number(val))) return;
+      const c = clamp(val, min, max);
+      state[key] = c;
+      state.activePreset = 'custom';
+      const sliderId = getSliderId(key);
+      setInputVal(sliderId, c);
+      updateAll();
+      scheduleSave('Custom scenario saved');
+    }
+
+    function clampNumberOnBlur(key, min, max) {
+      const numId = getNumId(key);
+      const el = document.getElementById(numId);
+      if (!el) return;
+      const c = clamp(el.value === '' ? state[key] : el.value, min, max);
+      state[key] = c;
+      el.value = c;
+      setInputVal(getSliderId(key), c);
+      updateAll();
+    }
+
+    function getSliderId(key) {
+      const map = {
+        rd: 'slider-rd', tc: 'slider-tc', dp: 'slider-dp', pp: 'slider-pp',
+        rf: 'slider-rf', beta: 'slider-beta', erp: 'slider-erp',
+        p0: 'slider-p0', dps1: 'slider-dps1', g: 'slider-g', capmMix: 'slider-capm-mix'
+      };
+      return map[key] || '';
+    }
+
+    function getNumId(key) {
+      const map = {
+        rd: 'num-rd', tc: 'num-tc', dp: 'num-dp', pp: 'num-pp',
+        rf: 'num-rf', beta: 'num-beta', erp: 'num-erp',
+        p0: 'num-p0', dps1: 'num-dps1', g: 'num-g', capmMix: 'num-capm-mix'
+      };
+      return map[key] || '';
+    }
+
+    function syncAllControlsFromState() {
+      syncAllWeightInputs(null);
+      const keys = ['rd', 'tc', 'dp', 'pp', 'rf', 'beta', 'erp', 'p0', 'dps1', 'g', 'capmMix'];
+      keys.forEach(function(k) {
+        setInputVal(getSliderId(k), state[k]);
+        setInputVal(getNumId(k), state[k]);
+      });
+    }
+
+    function applyPreset(presetName) {
+      const preset = PRESETS[presetName];
+      if (!preset) return;
+      state = Object.assign({}, preset);
+      syncAllControlsFromState();
+      updateAll();
+      const labelMap = {
+        baseline: 'Baseline scenario active',
+        rateshock: 'Loaded: Rising Rate Shock',
+        leverage: 'Loaded: High-Leverage Shift',
+        allequity: 'Loaded: All-Equity Firm'
+      };
+      scheduleSave(labelMap[presetName] || 'Scenario loaded');
+    }
+
+    function resetToBaseline() {
+      applyPreset('baseline');
+      setElText('save-status', 'Reset to baseline defaults');
+    }
+
+    function computeModel() {
+      const wdDec = state.wd / 100;
+      const wpDec = state.wp / 100;
+      const weDec = state.we / 100;
+      const tcDec = state.tc / 100;
+
+      const rdAfter = state.rd * (1 - tcDec);
+      const taxShieldRate = state.rd * tcDec;
+
+      const safePp = Math.max(1, state.pp);
+      const rp = (state.dp / safePp) * 100;
+
+      const reCapm = state.rf + state.beta * state.erp;
+      const safeP0 = Math.max(1, state.p0);
+      const divYield = (state.dps1 / safeP0) * 100;
+      const reDdm = divYield + state.g;
+
+      const mixCapm = state.capmMix / 100;
+      const mixDdm = 1 - mixCapm;
+      const reBlended = mixCapm * reCapm + mixDdm * reDdm;
+
+      const contribDebt = wdDec * rdAfter;
+      const contribPref = wpDec * rp;
+      const contribEq = weDec * reBlended;
+      const wacc = contribDebt + contribPref + contribEq;
+
+      const taxShieldWaccBps = Math.round(wdDec * taxShieldRate * 100);
+
+      return {
+        wdDec: wdDec, wpDec: wpDec, weDec: weDec, tcDec: tcDec,
+        rdAfter: rdAfter, taxShieldRate: taxShieldRate,
+        rp: rp, reCapm: reCapm, divYield: divYield, reDdm: reDdm,
+        reBlended: reBlended,
+        contribDebt: contribDebt, contribPref: contribPref, contribEq: contribEq,
+        wacc: wacc,
+        taxShieldWaccBps: taxShieldWaccBps
+      };
+    }
+
+    function polarToCartesian(cx, cy, r, angleDeg) {
+      const rad = (angleDeg - 90) * Math.PI / 180.0;
+      return {
+        x: cx + r * Math.cos(rad),
+        y: cy + r * Math.sin(rad)
+      };
+    }
+
+    function describeArc(cx, cy, r, startAngle, endAngle) {
+      const start = polarToCartesian(cx, cy, r, endAngle);
+      const end = polarToCartesian(cx, cy, r, startAngle);
+      const largeArcFlag = (endAngle - startAngle <= 180) ? '0' : '1';
+      return ['M', start.x, start.y, 'A', r, r, 0, largeArcFlag, 0, end.x, end.y].join(' ');
+    }
+
+    function renderDonut(m) {
+      const container = document.getElementById('donut-slices');
+      if (!container) return;
+      const total = m.wacc;
+      setElText('donut-center-val', total.toFixed(2) + '%');
+
+      if (total <= 0.0001) {
+        container.innerHTML = '';
+        return;
+      }
+
+      const slices = [
+        { val: m.contribDebt, color: 'var(--data-1)' },
+        { val: m.contribPref, color: 'var(--data-2)' },
+        { val: m.contribEq, color: 'var(--data-3)' }
+      ].filter(function(s) { return s.val > 0.0001; });
+
+      if (slices.length === 1) {
+        container.innerHTML = `<circle cx="90" cy="90" r="64" fill="none" stroke="${slices[0].color}" stroke-width="24"></circle>`;
+        return;
+      }
+
+      let currentAngle = 0;
+      let html = '';
+      slices.forEach(function(s) {
+        const sweep = (s.val / total) * 360;
+        const startA = currentAngle;
+        const endA = currentAngle + Math.max(0.5, sweep - 1.2);
+        const pathD = describeArc(90, 90, 64, startA, endA);
+        html += `<path d="${pathD}" fill="none" stroke="${s.color}" stroke-width="24" stroke-linecap="butt"></path>`;
+        currentAngle += sweep;
+      });
+      container.innerHTML = html;
+    }
+
+    function renderComponentBars(m) {
+      const svg = document.getElementById('component-bars-svg');
+      if (!svg) return;
+
+      const maxScale = Math.max(16, Math.ceil(Math.max(state.rd, m.rp, m.reBlended, m.wacc) + 2));
+      const barStart = 118;
+      const barWidth = 278;
+
+      const rows = [
+        { label: 'Debt (Pre-Tax)', val: state.rd, color: 'var(--data-context)', sub: 'Before shield' },
+        { label: 'Debt (After-Tax)', val: m.rdAfter, color: 'var(--data-1)', sub: '+' + (m.contribDebt).toFixed(2) + '% to WACC' },
+        { label: 'Preferred (Rp)', val: m.rp, color: 'var(--data-2)', sub: '+' + (m.contribPref).toFixed(2) + '% to WACC' },
+        { label: 'Equity (Blended)', val: m.reBlended, color: 'var(--data-3)', sub: '+' + (m.contribEq).toFixed(2) + '% to WACC' }
+      ];
+
+      let out = '';
+      rows.forEach(function(r, idx) {
+        const y = 14 + idx * 35;
+        const w = Math.max(2, (r.val / maxScale) * barWidth);
+        out += `<text x="0" y="${y + 13}" font-family="var(--font-body)" font-size="11.5" font-weight="600" fill="var(--on-surface)">${r.label}</text>`;
+        out += `<rect x="${barStart}" y="${y + 2}" width="${barWidth}" height="14" rx="2" fill="var(--surface-container)"></rect>`;
+        out += `<rect x="${barStart}" y="${y + 2}" width="${w.toFixed(1)}" height="14" rx="2" fill="${r.color}"></rect>`;
+        out += `<text x="${barStart + barWidth + 8}" y="${y + 13}" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--primary)">${r.val.toFixed(2)}%</text>`;
+      });
+
+      const waccX = barStart + (m.wacc / maxScale) * barWidth;
+      out += `<line x1="${waccX.toFixed(1)}" y1="6" x2="${waccX.toFixed(1)}" y2="146" stroke="var(--primary)" stroke-width="1.5" stroke-dasharray="3 2"></line>`;
+      out += `<text x="${waccX.toFixed(1)}" y="154" text-anchor="middle" font-family="var(--font-label)" font-size="10" font-weight="600" fill="var(--primary)">WACC ${m.wacc.toFixed(2)}%</text>`;
+
+      svg.innerHTML = out;
+    }
+
+    function renderHurdleGauge(m) {
+      const svg = document.getElementById('hurdle-gauge-svg');
+      if (!svg) return;
+
+      const maxScale = 16;
+      const trackX = 16;
+      const trackW = 428;
+      const irrX = trackX + (PROJECT_IRR / maxScale) * trackW;
+      const waccClamped = clamp(m.wacc, 0, maxScale);
+      const waccX = trackX + (waccClamped / maxScale) * trackW;
+
+      const isAccept = m.wacc < PROJECT_IRR - 0.005;
+      const isReject = m.wacc > PROJECT_IRR + 0.005;
+      const markerColor = isAccept ? 'var(--positive)' : (isReject ? 'var(--error)' : 'var(--warning)');
+
+      const waccLabelAnchor = waccX < 75 ? 'start' : (waccX > 385 ? 'end' : 'middle');
+
+      const html = `
+        <rect x="${trackX}" y="32" width="${(irrX - trackX).toFixed(1)}" height="16" rx="2" fill="var(--secondary-container)"></rect>
+        <rect x="${irrX.toFixed(1)}" y="32" width="${(trackX + trackW - irrX).toFixed(1)}" height="16" rx="2" fill="var(--error-container)"></rect>
+        <text x="${(trackX + (irrX - trackX) / 2).toFixed(1)}" y="24" text-anchor="middle" font-family="var(--font-label)" font-size="10" font-weight="600" fill="var(--positive)">ACCEPT ZONE (WACC &lt; 9.00%)</text>
+        <text x="${(irrX + (trackX + trackW - irrX) / 2).toFixed(1)}" y="24" text-anchor="middle" font-family="var(--font-label)" font-size="10" font-weight="600" fill="var(--error)">REJECT ZONE (WACC &gt; 9.00%)</text>
+        <line x1="${irrX.toFixed(1)}" y1="28" x2="${irrX.toFixed(1)}" y2="56" stroke="var(--primary)" stroke-width="2"></line>
+        <text x="${irrX.toFixed(1)}" y="68" text-anchor="middle" font-family="var(--font-label)" font-size="10.5" font-weight="600" fill="var(--primary)">Project Return 9.00%</text>
+        <circle cx="${waccX.toFixed(1)}" cy="40" r="8" fill="${markerColor}" stroke="var(--surface-container-low)" stroke-width="2.5"></circle>
+        <text x="${waccX.toFixed(1)}" y="81" text-anchor="${waccLabelAnchor}" font-family="var(--font-label)" font-size="11" font-weight="700" fill="${markerColor}">Firm WACC: ${m.wacc.toFixed(2)}%</text>
+      `;
+      svg.innerHTML = html;
+    }
+
+    function updateDecision(m) {
+      const card = document.getElementById('decision-card');
+      const spread = PROJECT_IRR - m.wacc;
+      const spreadBps = Math.round(spread * 100);
+      const sign = spread >= 0 ? '+' : '−';
+      const absSpread = Math.abs(spread).toFixed(2);
+      const absBps = Math.abs(spreadBps);
+
+      setElText('dec-wacc-val', m.wacc.toFixed(2) + '%');
+      setElText('dec-spread-val', sign + absSpread + '%');
+
+      if (card) {
+        card.classList.remove('is-reject', 'is-even');
+      }
+
+      if (spread > 0.005) {
+        setElText('verdict-title', 'ACCEPT — Value Accretive');
+        setElText('verdict-sub', 'Expected project return exceeds the firm’s blended WACC');
+        setElText('verdict-spread', `+${absSpread}% (+${absBps} bps)`);
+        setElText(
+          'decision-explanation',
+          `At a ${m.wacc.toFixed(2)}% WACC, the Coastal Packaging Line’s 9.00% expected return clears the hurdle rate by ${absBps} basis points. Investing earns more than bondholders, preferred holders, and common shareholders require—generating net value for common equity.`
+        );
+      } else if (spread < -0.005) {
+        if (card) card.classList.add('is-reject');
+        setElText('verdict-title', 'REJECT — Value Destroying');
+        setElText('verdict-sub', 'Expected project return falls below the firm’s WACC');
+        setElText('verdict-spread', `−${absSpread}% (−${absBps} bps)`);
+
+        let driverHint = 'the higher blended cost of capital';
+        if (state.wd < 20) {
+          driverHint = `relying heavily on expensive common equity (${state.we.toFixed(1)}% weight) without debt tax shields`;
+        } else if (state.rf >= 5.0 || state.rd >= 7.5) {
+          driverHint = `elevated benchmark interest rates (Risk-free ${state.rf.toFixed(1)}%, Pre-tax debt ${state.rd.toFixed(1)}%)`;
+        } else if (state.beta >= 1.35) {
+          driverHint = `higher systematic equity risk (Beta ${state.beta.toFixed(2)}×)`;
+        }
+        setElText(
+          'decision-explanation',
+          `The decision flips to REJECT because ${driverHint} pushed WACC up to ${m.wacc.toFixed(2)}%. Undertaking a 9.00% project when capital costs ${m.wacc.toFixed(2)}% destroys ${absBps} bps of value per dollar invested—capital providers can earn a better risk-adjusted return elsewhere.`
+        );
+      } else {
+        if (card) card.classList.add('is-even');
+        setElText('verdict-title', 'INDIFFERENT — Break-Even');
+        setElText('verdict-sub', 'Project return equals the firm’s WACC hurdle rate');
+        setElText('verdict-spread', '0.00% (0 bps)');
+        setElText(
+          'decision-explanation',
+          `At ${m.wacc.toFixed(2)}%, the firm earns exactly what its debt and equity investors demand (9.00%), leaving zero surplus economic value.`
+        );
+      }
+
+      renderHurdleGauge(m);
+    }
+
+    function updatePresetButtons() {
+      ['baseline', 'rateshock', 'leverage', 'allequity'].forEach(function(p) {
+        const btn = document.getElementById('preset-' + p);
+        if (!btn) return;
+        if (state.activePreset === p) {
+          btn.classList.add('is-active');
+        } else {
+          btn.classList.remove('is-active');
+        }
+      });
+    }
+
+    function updateAll() {
+      const m = computeModel();
+
+      // Capital structure bar & labels
+      const segD = document.getElementById('bar-seg-debt');
+      const segP = document.getElementById('bar-seg-pref');
+      const segE = document.getElementById('bar-seg-eq');
+      if (segD) {
+        segD.style.width = state.wd + '%';
+        segD.textContent = state.wd >= 10 ? Math.round(state.wd) + '%' : '';
+      }
+      if (segP) {
+        segP.style.width = state.wp + '%';
+        segP.textContent = state.wp >= 10 ? Math.round(state.wp) + '%' : '';
+      }
+      if (segE) {
+        segE.style.width = state.we + '%';
+        segE.textContent = state.we >= 10 ? Math.round(state.we) + '%' : '';
+      }
+      setElText('leg-wd', state.wd.toFixed(1) + '%');
+      setElText('leg-wp', state.wp.toFixed(1) + '%');
+      setElText('leg-we', state.we.toFixed(1) + '%');
+      setElText('badge-total-weight', 'Total: ' + (state.wd + state.wp + state.we).toFixed(1) + '%');
+
+      // Debt & Preferred intermediate readouts
+      const shieldBps = Math.round(m.taxShieldRate * 100);
+      setElText('out-rd-after', m.rdAfter.toFixed(2) + '%');
+      setElText('out-tax-shield', `${m.taxShieldRate.toFixed(2)}% (${shieldBps} bps)`);
+      setElText('out-rp', m.rp.toFixed(2) + '%');
+      setElHTML('badge-fixed-summary', `R<sub>d</sub>(1−T<sub>c</sub>): ${m.rdAfter.toFixed(2)}% | R<sub>p</sub>: ${m.rp.toFixed(2)}%`);
+
+      // Common Equity readouts
+      setElText('out-re-capm', m.reCapm.toFixed(2) + '%');
+      setElText('out-re-ddm', m.reDdm.toFixed(2) + '%');
+      setElText('label-mix-split', `${state.capmMix}% CAPM / ${100 - state.capmMix}% DDM`);
+      setElText('blend-capm-val', m.reCapm.toFixed(2) + '%');
+      setElText('blend-ddm-val', m.reDdm.toFixed(2) + '%');
+      setElText('blend-re-val', m.reBlended.toFixed(2) + '%');
+      setElHTML('badge-re-blended', `Blended R<sub>e</sub>: ${m.reBlended.toFixed(2)}%`);
+
+      const ddmAlert = document.getElementById('ddm-alert');
+      if (ddmAlert) {
+        if (state.g > 8.5) ddmAlert.classList.add('is-visible');
+        else ddmAlert.classList.remove('is-visible');
+      }
+
+      // Overall WACC & Table
+      const totalBps = Math.round(m.wacc * 100);
+      const bpsD = Math.round(m.contribDebt * 100);
+      const bpsP = Math.round(m.contribPref * 100);
+      const bpsE = Math.round(m.contribEq * 100);
+
+      setElText('out-wacc-hero', m.wacc.toFixed(2) + '%');
+      setElText('badge-wacc-bps', `${totalBps} bps`);
+      setElText('out-wacc-tax-saved', `Tax shield saves ${m.taxShieldWaccBps} bps`);
+
+      const baseWacc = 8.02625;
+      const diffBps = Math.round((m.wacc - baseWacc) * 100);
+      if (Math.abs(diffBps) < 1) {
+        setElText('out-wacc-delta', 'At baseline (8.03%)');
+      } else if (diffBps > 0) {
+        setElText('out-wacc-delta', `+${diffBps} bps vs. baseline`);
+      } else {
+        setElText('out-wacc-delta', `${diffBps} bps vs. baseline`);
+      }
+
+      setElText('tbl-wd', state.wd.toFixed(1) + '%');
+      setElText('tbl-kd', m.rdAfter.toFixed(2) + '%');
+      setElText('tbl-cd', m.contribDebt.toFixed(2) + '%');
+      setElText('tbl-bps-d', String(bpsD));
+
+      setElText('tbl-wp', state.wp.toFixed(1) + '%');
+      setElText('tbl-kp', m.rp.toFixed(2) + '%');
+      setElText('tbl-cp', m.contribPref.toFixed(2) + '%');
+      setElText('tbl-bps-p', String(bpsP));
+
+      setElText('tbl-we', state.we.toFixed(1) + '%');
+      setElText('tbl-ke', m.reBlended.toFixed(2) + '%');
+      setElText('tbl-ce', m.contribEq.toFixed(2) + '%');
+      setElText('tbl-bps-e', String(bpsE));
+
+      setElText('tbl-wacc-pct', m.wacc.toFixed(2) + '%');
+      setElText('tbl-wacc-bps', String(totalBps));
+
+      // Live Formula Schedule
+      setElText(
+        'formula-live-master',
+        `WACC = [${m.wdDec.toFixed(3)} × ${state.rd.toFixed(2)}% × (1 − ${m.tcDec.toFixed(3)})] + [${m.wpDec.toFixed(3)} × ${m.rp.toFixed(2)}%] + [${m.weDec.toFixed(3)} × ${m.reBlended.toFixed(2)}%] = ${m.contribDebt.toFixed(2)}% + ${m.contribPref.toFixed(2)}% + ${m.contribEq.toFixed(2)}% = ${m.wacc.toFixed(2)}%`
+      );
+      setElText('f-debt-live', `${state.rd.toFixed(2)}% × (1 − ${m.tcDec.toFixed(3)}) = ${m.rdAfter.toFixed(2)}%`);
+      setElText('f-pref-live', `$${state.dp.toFixed(2)} ÷ $${state.pp.toFixed(2)} = ${m.rp.toFixed(2)}%`);
+      setElText('f-capm-live', `${state.rf.toFixed(2)}% + ${state.beta.toFixed(2)} × ${state.erp.toFixed(2)}% = ${m.reCapm.toFixed(2)}%`);
+      setElText('f-ddm-live', `($${state.dps1.toFixed(2)} ÷ $${state.p0.toFixed(2)}) + ${state.g.toFixed(2)}% = ${m.reDdm.toFixed(2)}%`);
+
+      renderDonut(m);
+      renderComponentBars(m);
+      updateDecision(m);
+      updatePresetButtons();
+    }
+
+    function scheduleSave(statusLabel) {
+      setElText('save-status', statusLabel);
+      if (saveTimer) clearTimeout(saveTimer);
+      saveTimer = setTimeout(async function() {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          try {
+            await window.notebookAppApi.setAppState(state);
+          } catch (e) {
+            // Silently ignore persistence errors in standalone preview
+          }
+        }
+      }, 180);
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved.wd === 'number' && typeof saved.we === 'number') {
+            state = Object.assign({}, BASELINE_STATE, saved);
+            setElText('save-status', 'Restored saved scenario');
+          }
+        } catch (e) {
+          // Fallback to baseline
+        }
+      }
+
+      syncAllControlsFromState();
+      updateAll();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>

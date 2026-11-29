@@ -187,38 +187,26 @@
       "id": "m09-part-1",
       "moduleId": "wacc",
       "code": "BUS210 · M09 · Chapter 11",
-      "title": "WACC - Chapter 11, Part 1",
-      "topic": "Expected return, standard deviation, diversification, and the risk-return tradeoff",
+      "title": "WACC - Chapter 11",
+      "topic": "Cost of debt, preferred stock, and common equity, plus how changes in financing affect WACC and project decisions",
       "status": "live",
       "visible": true,
       "displayOrder": 90,
       "links": [
         {
-          "label": "Open lesson",
+          "label": "Open Canva lesson",
           "url": "https://canva.link/tto8fvgsdmbrghp",
           "style": "primary"
         },
         {
-          "label": "Open interactive WACC lab",
-          "url": "activities/bus210-interactive-wacc-valuation-lab.html",
+          "label": "Open interactive WACC explorer",
+          "url": "activities/bus210-wacc-explorer.html",
           "style": "reference"
-        }
-      ]
-    },
-    {
-      "id": "m09-part-2",
-      "moduleId": "wacc",
-      "code": "BUS210 · M09 · Chapter 11",
-      "title": "WACC - Chapter 11, Part 2",
-      "topic": "Expected return, standard deviation, diversification, and the risk-return tradeoff",
-      "status": "live",
-      "visible": true,
-      "displayOrder": 100,
-      "links": [
+        },
         {
-          "label": "Open lesson",
-          "url": "https://canva.link/aqvzetf1aw4r64a",
-          "style": "primary"
+          "label": "Open WACC sensitivity worksheet (PDF)",
+          "url": "activities/bus210-wacc-sensitivity-worksheet.pdf",
+          "style": "reference"
         }
       ]
     }
