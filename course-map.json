@@ -207,6 +207,11 @@
           "label": "Open WACC sensitivity worksheet (PDF)",
           "url": "activities/bus210-wacc-sensitivity-worksheet.pdf",
           "style": "reference"
+        },
+        {
+          "label": "Download Capital Budgeting student workbook (Excel)",
+          "url": "activities/bus210-capital-budgeting-student.xlsx",
+          "style": "reference"
         }
       ]
     }
