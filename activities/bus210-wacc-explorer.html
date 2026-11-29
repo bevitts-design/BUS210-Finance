@@ -923,6 +923,7 @@
         <p class="preset-label">Load Reference Scenario</p>
         <div class="preset-row" role="group" aria-label="Reference scenarios">
           <button type="button" class="btn btn-preset is-active" id="preset-baseline" onclick="applyPreset('baseline')">Baseline Firm</button>
+          <button type="button" class="btn btn-preset" id="preset-emt" onclick="applyPreset('emt')">EMT Worksheet Baseline</button>
           <button type="button" class="btn btn-preset" id="preset-rateshock" onclick="applyPreset('rateshock')">Rising Rate Shock</button>
           <button type="button" class="btn btn-preset" id="preset-leverage" onclick="applyPreset('leverage')">High-Leverage Shift</button>
           <button type="button" class="btn btn-preset" id="preset-allequity" onclick="applyPreset('allequity')">All-Equity Firm</button>
@@ -1005,7 +1006,8 @@
             </div>
           </div>
           <p class="derived-note" style="margin-top: var(--space-md);">
-            Auto-normalization keeps <strong>W<sub>d</sub> + W<sub>p</sub> + W<sub>e</sub> = 100.0%</strong>. Increasing one source proportionally scales down the remaining two.
+            <label><input type="checkbox" id="lock-preferred" onchange="setPreferredLock(this.checked)" aria-describedby="weight-rule"> Keep preferred stock at 10%</label>
+            <br><span id="weight-rule">When unlocked, changing one weight adjusts the other two proportionally so the total stays at 100%.</span>
           </p>
         </article>
 
@@ -1370,7 +1372,7 @@
           <div class="card-header">
             <div class="card-title-group">
               <span class="card-kicker">Step 4 · Corporate Investment Rule</span>
-              <h2>Capital Investment Decision: Coastal Packaging Line</h2>
+              <h2>Capital Investment Decision: <span id="project-name">Coastal Packaging Line</span></h2>
             </div>
             <span class="card-badge">Fixed Return: 9.00%</span>
           </div>
@@ -1495,6 +1497,7 @@
   <api-shim></api-shim>
   <script>
     const PROJECT_IRR = 9.0;
+    const WORKSHEET_PREFERRED_WEIGHT = 10;
 
     const BASELINE_STATE = {
       wd: 35.0,
@@ -1511,11 +1514,20 @@
       dps1: 2.25,
       g: 6.0,
       capmMix: 50,
+      preferredLocked: false,
+      project: 'Coastal Packaging Line',
       activePreset: 'baseline'
     };
 
     const PRESETS = {
       baseline: Object.assign({}, BASELINE_STATE),
+      emt: {
+        wd: 30, wp: WORKSHEET_PREFERRED_WEIGHT, we: 60,
+        rd: 6, tc: 25, dp: 4, pp: 50,
+        rf: 4, beta: 1.2, erp: 5.5, p0: 25, dps1: 2, g: 2.4,
+        capmMix: 50, preferredLocked: true,
+        project: 'EMT Drone Docking Station', activePreset: 'emt'
+      },
       rateshock: {
         wd: 35.0, wp: 10.0, we: 55.0,
         rd: 8.0, tc: 25.0,
@@ -1570,6 +1582,15 @@
     }
 
     function rebalanceWeights(changedKey, rawValue) {
+      if (state.preferredLocked) {
+        if (changedKey === 'wp') return;
+        const available = 100 - WORKSHEET_PREFERRED_WEIGHT;
+        const otherKey = changedKey === 'wd' ? 'we' : 'wd';
+        state[changedKey] = round1(clamp(rawValue, 0, available));
+        state[otherKey] = round1(available - state[changedKey]);
+        state.activePreset = 'custom';
+        return;
+      }
       const clamped = round1(clamp(rawValue, 0, 100));
       const keys = ['wd', 'wp', 'we'];
       const others = keys.filter(function(k) { return k !== changedKey; });
@@ -1611,8 +1632,28 @@
       syncAllWeightInputs(null);
     }
 
+    function setPreferredLock(locked) {
+      if (locked) rebalanceWeights('wp', WORKSHEET_PREFERRED_WEIGHT);
+      state.preferredLocked = locked;
+      state.activePreset = 'custom';
+      syncAllWeightInputs(null);
+      updateAll();
+      scheduleSave(locked ? 'Preferred weight held at 10%' : 'Preferred weight unlocked');
+    }
+
     function syncAllWeightInputs(skipNumberKey) {
+      const locked = state.preferredLocked;
+      document.getElementById('lock-preferred').checked = locked;
+      setElText('weight-rule', locked
+        ? 'Debt and common equity share the remaining 90%. The preferred dividend and price can still change.'
+        : 'When unlocked, changing one weight adjusts the other two proportionally so the total stays at 100%.');
       ['wd', 'wp', 'we'].forEach(function(k) {
+        const max = locked && k !== 'wp' ? 100 - WORKSHEET_PREFERRED_WEIGHT : 100;
+        for (const prefix of ['slider-', 'num-']) {
+          const control = document.getElementById(prefix + k);
+          control.max = max;
+          control.disabled = locked && k === 'wp';
+        }
         setInputVal('slider-' + k, state[k]);
         if (skipNumberKey !== k) {
           setInputVal('num-' + k, state[k]);
@@ -1681,11 +1722,12 @@
     function applyPreset(presetName) {
       const preset = PRESETS[presetName];
       if (!preset) return;
-      state = Object.assign({}, preset);
+      state = Object.assign({}, BASELINE_STATE, preset);
       syncAllControlsFromState();
       updateAll();
       const labelMap = {
         baseline: 'Baseline scenario active',
+        emt: 'EMT worksheet baseline loaded',
         rateshock: 'Loaded: Rising Rate Shock',
         leverage: 'Loaded: High-Leverage Shift',
         allequity: 'Loaded: All-Equity Firm'
@@ -1851,6 +1893,7 @@
 
     function updateDecision(m) {
       const card = document.getElementById('decision-card');
+      setElText('project-name', state.project);
       const spread = PROJECT_IRR - m.wacc;
       const spreadBps = Math.round(spread * 100);
       const sign = spread >= 0 ? '+' : '−';
@@ -1870,7 +1913,7 @@
         setElText('verdict-spread', `+${absSpread}% (+${absBps} bps)`);
         setElText(
           'decision-explanation',
-          `At a ${m.wacc.toFixed(2)}% WACC, the Coastal Packaging Line’s 9.00% expected return clears the hurdle rate by ${absBps} basis points. Investing earns more than bondholders, preferred holders, and common shareholders require—generating net value for common equity.`
+          `At a ${m.wacc.toFixed(2)}% WACC, the ${state.project}’s 9.00% expected return clears the hurdle rate by ${absBps} basis points. Investing earns more than bondholders, preferred holders, and common shareholders require—generating net value for common equity.`
         );
       } else if (spread < -0.005) {
         if (card) card.classList.add('is-reject');
@@ -1905,7 +1948,7 @@
     }
 
     function updatePresetButtons() {
-      ['baseline', 'rateshock', 'leverage', 'allequity'].forEach(function(p) {
+      Object.keys(PRESETS).forEach(function(p) {
         const btn = document.getElementById('preset-' + p);
         if (!btn) return;
         if (state.activePreset === p) {
