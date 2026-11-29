@@ -936,8 +936,6 @@
         <div class="preset-row" role="group" aria-label="Reference scenarios">
           <button type="button" class="btn btn-preset is-active" id="preset-baseline" onclick="applyPreset('baseline')">Baseline Firm</button>
           <button type="button" class="btn btn-preset" id="preset-emt" onclick="applyPreset('emt')">EMT Worksheet Baseline</button>
-          <button type="button" class="btn btn-preset" id="preset-rateshock" onclick="applyPreset('rateshock')">Rising Rate Shock</button>
-          <button type="button" class="btn btn-preset" id="preset-leverage" onclick="applyPreset('leverage')">High-Leverage Shift</button>
           <button type="button" class="btn btn-preset" id="preset-allequity" onclick="applyPreset('allequity')">All-Equity Firm</button>
           <button type="button" class="btn btn-reset" id="btn-reset" onclick="resetToBaseline()">Reset to Baseline</button>
         </div>
@@ -1553,22 +1551,6 @@
         capmMix: 50, preferredLocked: true,
         project: 'EMT Drone Docking Station', activePreset: 'emt'
       },
-      rateshock: {
-        wd: 35.0, wp: 10.0, we: 55.0,
-        rd: 8.0, tc: 25.0,
-        dp: 2.4, pp: 24.0,
-        rf: 5.5, beta: 1.15, erp: 5.8,
-        p0: 44.0, dps1: 2.25, g: 6.0,
-        capmMix: 50, activePreset: 'rateshock'
-      },
-      leverage: {
-        wd: 60.0, wp: 5.0, we: 35.0,
-        rd: 6.5, tc: 25.0,
-        dp: 2.0, pp: 25.0,
-        rf: 4.0, beta: 1.35, erp: 5.5,
-        p0: 50.0, dps1: 2.25, g: 6.0,
-        capmMix: 50, activePreset: 'leverage'
-      },
       allequity: {
         wd: 0.0, wp: 0.0, we: 100.0,
         rd: 6.0, tc: 25.0,
@@ -1774,8 +1756,6 @@
       const labelMap = {
         baseline: 'Baseline scenario active',
         emt: 'EMT worksheet baseline loaded',
-        rateshock: 'Loaded: Rising Rate Shock',
-        leverage: 'Loaded: High-Leverage Shift',
         allequity: 'Loaded: All-Equity Firm'
       };
       scheduleSave(labelMap[presetName] || 'Scenario loaded');
