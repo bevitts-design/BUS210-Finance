@@ -497,6 +497,18 @@
       color: var(--on-surface-variant);
       margin: 0;
     }
+    .exact-mix {
+      margin-top: var(--space-md);
+      border-top: var(--hairline);
+      padding-top: var(--space-sm);
+    }
+    .exact-mix summary { cursor: pointer; font-weight: 600; }
+    .exact-mix form { display: grid; gap: var(--space-sm); margin-top: var(--space-sm); }
+    .exact-mix-fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-sm); }
+    .exact-mix-fields label { display: grid; gap: 4px; font-size: 0.8125rem; }
+    .exact-mix-fields input { min-width: 0; width: 100%; }
+    .exact-mix button { justify-self: start; }
+    #exact-mix-status:empty { display: none; }
 
     /* Blend Section inside Equity Card */
     .blend-box {
@@ -1009,6 +1021,19 @@
             <label><input type="checkbox" id="lock-preferred" onchange="setPreferredLock(this.checked)" aria-describedby="weight-rule"> Keep preferred stock at 10%</label>
             <br><span id="weight-rule">When unlocked, changing one weight adjusts the other two proportionally so the total stays at 100%.</span>
           </p>
+          <details class="exact-mix">
+            <summary>Enter calculated weights</summary>
+            <form id="exact-mix-form" onsubmit="applyExactMix(event)">
+              <p class="derived-note" id="exact-mix-help">Enter all three percentages. They must total 100%. A preferred weight other than 10% releases the preferred-stock lock.</p>
+              <div class="exact-mix-fields">
+                <label>Debt (%)<input class="num-input" id="exact-wd" type="number" min="0" max="100" step="0.1" required aria-describedby="exact-mix-help"></label>
+                <label>Preferred (%)<input class="num-input" id="exact-wp" type="number" min="0" max="100" step="0.1" required aria-describedby="exact-mix-help"></label>
+                <label>Common (%)<input class="num-input" id="exact-we" type="number" min="0" max="100" step="0.1" required aria-describedby="exact-mix-help"></label>
+              </div>
+              <button type="submit" class="btn btn-preset">Apply weights</button>
+              <p class="derived-note" id="exact-mix-status" role="status"></p>
+            </form>
+          </details>
         </article>
 
         <!-- 2 & 3. Debt and Preferred Stock Inputs -->
@@ -1641,6 +1666,25 @@
       scheduleSave(locked ? 'Preferred weight held at 10%' : 'Preferred weight unlocked');
     }
 
+    function applyExactMix(event) {
+      event.preventDefault();
+      const keys = ['wd', 'wp', 'we'];
+      const values = keys.map(key => document.getElementById('exact-' + key).valueAsNumber);
+      const total = round1(values.reduce((sum, weight) => sum + weight, 0));
+      if (total !== 100) {
+        setElText('exact-mix-status', 'The weights total ' + total.toFixed(1) + '%. Adjust them to total 100%.');
+        return;
+      }
+      const releaseLock = state.preferredLocked && values[1] !== WORKSHEET_PREFERRED_WEIGHT;
+      keys.forEach((key, index) => { state[key] = values[index]; });
+      if (releaseLock) state.preferredLocked = false;
+      state.activePreset = 'custom';
+      syncAllWeightInputs(null);
+      updateAll();
+      setElText('exact-mix-status', releaseLock ? 'Weights applied. Preferred-stock lock released.' : 'Weights applied.');
+      scheduleSave('Calculated weights applied');
+    }
+
     function syncAllWeightInputs(skipNumberKey) {
       const locked = state.preferredLocked;
       document.getElementById('lock-preferred').checked = locked;
@@ -1723,6 +1767,8 @@
       const preset = PRESETS[presetName];
       if (!preset) return;
       state = Object.assign({}, BASELINE_STATE, preset);
+      document.getElementById('exact-mix-form').reset();
+      setElText('exact-mix-status', '');
       syncAllControlsFromState();
       updateAll();
       const labelMap = {
