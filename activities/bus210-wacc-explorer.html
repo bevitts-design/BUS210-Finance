@@ -934,12 +934,12 @@
       <div class="header-actions">
         <p class="preset-label">Load Reference Scenario</p>
         <div class="preset-row" role="group" aria-label="Reference scenarios">
-          <button type="button" class="btn btn-preset is-active" id="preset-baseline" onclick="applyPreset('baseline')">Baseline Firm</button>
-          <button type="button" class="btn btn-preset" id="preset-emt" onclick="applyPreset('emt')">EMT Worksheet Baseline</button>
+          <button type="button" class="btn btn-preset" id="preset-baseline" onclick="applyPreset('baseline')">Baseline Firm</button>
+          <button type="button" class="btn btn-preset is-active" id="preset-emt" onclick="applyPreset('emt')">EMT Worksheet Baseline</button>
           <button type="button" class="btn btn-preset" id="preset-allequity" onclick="applyPreset('allequity')">All-Equity Firm</button>
           <button type="button" class="btn btn-reset" id="btn-reset" onclick="resetToBaseline()">Reset to Baseline</button>
         </div>
-        <div class="save-status" id="save-status" aria-live="polite">Baseline scenario active</div>
+        <div class="save-status" id="save-status" aria-live="polite">EMT worksheet baseline loaded</div>
       </div>
     </div>
   </header>
@@ -961,14 +961,14 @@
 
           <div class="weight-bar-wrap">
             <div class="weight-bar" role="img" aria-label="Capital structure proportion bar">
-              <div class="weight-seg seg-debt" id="bar-seg-debt" style="width: 35%;">35%</div>
+              <div class="weight-seg seg-debt" id="bar-seg-debt" style="width: 30%;">30%</div>
               <div class="weight-seg seg-pref" id="bar-seg-pref" style="width: 10%;">10%</div>
-              <div class="weight-seg seg-eq" id="bar-seg-eq" style="width: 55%;">55%</div>
+              <div class="weight-seg seg-eq" id="bar-seg-eq" style="width: 60%;">60%</div>
             </div>
             <div class="weight-legend">
-              <span class="legend-item"><span class="legend-swatch" style="background-color: var(--data-1);"></span>Debt (W<sub>d</sub>): <strong id="leg-wd">35.0%</strong></span>
+              <span class="legend-item"><span class="legend-swatch" style="background-color: var(--data-1);"></span>Debt (W<sub>d</sub>): <strong id="leg-wd">30.0%</strong></span>
               <span class="legend-item"><span class="legend-swatch" style="background-color: var(--data-2);"></span>Preferred (W<sub>p</sub>): <strong id="leg-wp">10.0%</strong></span>
-              <span class="legend-item"><span class="legend-swatch" style="background-color: var(--data-3);"></span>Common Equity (W<sub>e</sub>): <strong id="leg-we">55.0%</strong></span>
+              <span class="legend-item"><span class="legend-swatch" style="background-color: var(--data-3);"></span>Common Equity (W<sub>e</sub>): <strong id="leg-we">60.0%</strong></span>
             </div>
           </div>
 
@@ -979,9 +979,9 @@
                 <span class="control-hint">Long-term bonds &amp; loans</span>
               </div>
               <div class="control-inputs">
-                <input type="range" class="accent-green" id="slider-wd" min="0" max="100" step="0.5" value="35" oninput="handleWeightSlider('wd', this.value)">
+                <input type="range" class="accent-green" id="slider-wd" min="0" max="90" step="0.5" value="30" oninput="handleWeightSlider('wd', this.value)">
                 <div class="num-field-wrap">
-                  <input type="number" class="num-input" id="num-wd" min="0" max="100" step="0.5" value="35" oninput="handleWeightNumber('wd', this.value)" onblur="normalizeWeightInputs()">
+                  <input type="number" class="num-input" id="num-wd" min="0" max="90" step="0.5" value="30" oninput="handleWeightNumber('wd', this.value)" onblur="normalizeWeightInputs()">
                   <span class="num-unit">%</span>
                 </div>
               </div>
@@ -993,9 +993,9 @@
                 <span class="control-hint">Hybrid senior equity</span>
               </div>
               <div class="control-inputs">
-                <input type="range" class="accent-cobalt" id="slider-wp" min="0" max="100" step="0.5" value="10" oninput="handleWeightSlider('wp', this.value)">
+                <input type="range" class="accent-cobalt" id="slider-wp" disabled min="0" max="100" step="0.5" value="10" oninput="handleWeightSlider('wp', this.value)">
                 <div class="num-field-wrap">
-                  <input type="number" class="num-input" id="num-wp" min="0" max="100" step="0.5" value="10" oninput="handleWeightNumber('wp', this.value)" onblur="normalizeWeightInputs()">
+                  <input type="number" class="num-input" id="num-wp" disabled min="0" max="100" step="0.5" value="10" oninput="handleWeightNumber('wp', this.value)" onblur="normalizeWeightInputs()">
                   <span class="num-unit">%</span>
                 </div>
               </div>
@@ -1007,17 +1007,17 @@
                 <span class="control-hint">Common shares &amp; retained earnings</span>
               </div>
               <div class="control-inputs">
-                <input type="range" class="accent-navy" id="slider-we" min="0" max="100" step="0.5" value="55" oninput="handleWeightSlider('we', this.value)">
+                <input type="range" class="accent-navy" id="slider-we" min="0" max="90" step="0.5" value="60" oninput="handleWeightSlider('we', this.value)">
                 <div class="num-field-wrap">
-                  <input type="number" class="num-input" id="num-we" min="0" max="100" step="0.5" value="55" oninput="handleWeightNumber('we', this.value)" onblur="normalizeWeightInputs()">
+                  <input type="number" class="num-input" id="num-we" min="0" max="90" step="0.5" value="60" oninput="handleWeightNumber('we', this.value)" onblur="normalizeWeightInputs()">
                   <span class="num-unit">%</span>
                 </div>
               </div>
             </div>
           </div>
           <p class="derived-note" style="margin-top: var(--space-md);">
-            <label><input type="checkbox" id="lock-preferred" onchange="setPreferredLock(this.checked)" aria-describedby="weight-rule"> Keep preferred stock at 10%</label>
-            <br><span id="weight-rule">When unlocked, changing one weight adjusts the other two proportionally so the total stays at 100%.</span>
+            <label><input type="checkbox" id="lock-preferred" checked onchange="setPreferredLock(this.checked)" aria-describedby="weight-rule"> Keep preferred stock at 10%</label>
+            <br><span id="weight-rule">Debt and common equity share the remaining 90%. The preferred dividend and price can still change.</span>
           </p>
           <details class="exact-mix">
             <summary>Enter calculated weights</summary>
@@ -1106,9 +1106,9 @@
                   <span class="control-hint">Per share</span>
                 </div>
                 <div class="control-inputs">
-                  <input type="range" class="accent-cobalt" id="slider-dp" min="0.5" max="10" step="0.05" value="2" oninput="syncParamFromSlider('dp', this.value)">
+                  <input type="range" class="accent-cobalt" id="slider-dp" min="0.5" max="10" step="0.05" value="4" oninput="syncParamFromSlider('dp', this.value)">
                   <div class="num-field-wrap">
-                    <input type="number" class="num-input" id="num-dp" min="0.5" max="10" step="0.05" value="2" oninput="syncParamFromNumber('dp', this.value, 0.5, 10)" onblur="clampNumberOnBlur('dp', 0.5, 10)">
+                    <input type="number" class="num-input" id="num-dp" min="0.5" max="10" step="0.05" value="4" oninput="syncParamFromNumber('dp', this.value, 0.5, 10)" onblur="clampNumberOnBlur('dp', 0.5, 10)">
                     <span class="num-unit">$</span>
                   </div>
                 </div>
@@ -1120,9 +1120,9 @@
                   <span class="control-hint">Market price</span>
                 </div>
                 <div class="control-inputs">
-                  <input type="range" class="accent-cobalt" id="slider-pp" min="10" max="100" step="0.5" value="25" oninput="syncParamFromSlider('pp', this.value)">
+                  <input type="range" class="accent-cobalt" id="slider-pp" min="10" max="100" step="0.5" value="50" oninput="syncParamFromSlider('pp', this.value)">
                   <div class="num-field-wrap">
-                    <input type="number" class="num-input" id="num-pp" min="10" max="100" step="0.5" value="25" oninput="syncParamFromNumber('pp', this.value, 10, 100)" onblur="clampNumberOnBlur('pp', 10, 100)">
+                    <input type="number" class="num-input" id="num-pp" min="10" max="100" step="0.5" value="50" oninput="syncParamFromNumber('pp', this.value, 10, 100)" onblur="clampNumberOnBlur('pp', 10, 100)">
                     <span class="num-unit">$</span>
                   </div>
                 </div>
@@ -1150,7 +1150,7 @@
               <span class="card-kicker">Step 3 · Residual Shareholder Claim</span>
               <h2>Common Equity — Blended Return (R<sub>e</sub>)</h2>
             </div>
-            <span class="card-badge" id="badge-re-blended">Blended R<sub>e</sub>: 10.28%</span>
+            <span class="card-badge" id="badge-re-blended">Blended R<sub>e</sub>: 10.50%</span>
           </div>
 
           <div class="sub-grid-two">
@@ -1181,9 +1181,9 @@
                   <span class="control-hint">Market sensitivity</span>
                 </div>
                 <div class="control-inputs">
-                  <input type="range" class="accent-navy" id="slider-beta" min="0.4" max="2.2" step="0.05" value="1.1" oninput="syncParamFromSlider('beta', this.value)">
+                  <input type="range" class="accent-navy" id="slider-beta" min="0.4" max="2.2" step="0.05" value="1.2" oninput="syncParamFromSlider('beta', this.value)">
                   <div class="num-field-wrap">
-                    <input type="number" class="num-input" id="num-beta" min="0.4" max="2.2" step="0.05" value="1.1" oninput="syncParamFromNumber('beta', this.value, 0.4, 2.2)" onblur="clampNumberOnBlur('beta', 0.4, 2.2)">
+                    <input type="number" class="num-input" id="num-beta" min="0.4" max="2.2" step="0.05" value="1.2" oninput="syncParamFromNumber('beta', this.value, 0.4, 2.2)" onblur="clampNumberOnBlur('beta', 0.4, 2.2)">
                     <span class="num-unit">×</span>
                   </div>
                 </div>
@@ -1206,7 +1206,7 @@
               <div class="derived-strip navy-strip">
                 <div class="derived-line">
                   <span>CAPM Cost of Equity</span>
-                  <span class="mono-val" id="out-re-capm">10.05%</span>
+                  <span class="mono-val" id="out-re-capm">10.60%</span>
                 </div>
               </div>
             </div>
@@ -1224,9 +1224,9 @@
                   <span class="control-hint">Current share price</span>
                 </div>
                 <div class="control-inputs">
-                  <input type="range" class="accent-cobalt" id="slider-p0" min="15" max="120" step="0.5" value="50" oninput="syncParamFromSlider('p0', this.value)">
+                  <input type="range" class="accent-cobalt" id="slider-p0" min="15" max="120" step="0.5" value="25" oninput="syncParamFromSlider('p0', this.value)">
                   <div class="num-field-wrap">
-                    <input type="number" class="num-input" id="num-p0" min="15" max="120" step="0.5" value="50" oninput="syncParamFromNumber('p0', this.value, 15, 120)" onblur="clampNumberOnBlur('p0', 15, 120)">
+                    <input type="number" class="num-input" id="num-p0" min="15" max="120" step="0.5" value="25" oninput="syncParamFromNumber('p0', this.value, 15, 120)" onblur="clampNumberOnBlur('p0', 15, 120)">
                     <span class="num-unit">$</span>
                   </div>
                 </div>
@@ -1238,9 +1238,9 @@
                   <span class="control-hint">Expected D<sub>1</sub></span>
                 </div>
                 <div class="control-inputs">
-                  <input type="range" class="accent-cobalt" id="slider-dps1" min="0.25" max="6" step="0.05" value="2.25" oninput="syncParamFromSlider('dps1', this.value)">
+                  <input type="range" class="accent-cobalt" id="slider-dps1" min="0.25" max="6" step="0.05" value="2" oninput="syncParamFromSlider('dps1', this.value)">
                   <div class="num-field-wrap">
-                    <input type="number" class="num-input" id="num-dps1" min="0.25" max="6" step="0.05" value="2.25" oninput="syncParamFromNumber('dps1', this.value, 0.25, 6)" onblur="clampNumberOnBlur('dps1', 0.25, 6)">
+                    <input type="number" class="num-input" id="num-dps1" min="0.25" max="6" step="0.05" value="2" oninput="syncParamFromNumber('dps1', this.value, 0.25, 6)" onblur="clampNumberOnBlur('dps1', 0.25, 6)">
                     <span class="num-unit">$</span>
                   </div>
                 </div>
@@ -1252,9 +1252,9 @@
                   <span class="control-hint">Perpetual rate</span>
                 </div>
                 <div class="control-inputs">
-                  <input type="range" class="accent-cobalt" id="slider-g" min="0" max="10" step="0.1" value="6" oninput="syncParamFromSlider('g', this.value)">
+                  <input type="range" class="accent-cobalt" id="slider-g" min="0" max="10" step="0.1" value="2.4" oninput="syncParamFromSlider('g', this.value)">
                   <div class="num-field-wrap">
-                    <input type="number" class="num-input" id="num-g" min="0" max="10" step="0.1" value="6" oninput="syncParamFromNumber('g', this.value, 0, 10)" onblur="clampNumberOnBlur('g', 0, 10)">
+                    <input type="number" class="num-input" id="num-g" min="0" max="10" step="0.1" value="2.4" oninput="syncParamFromNumber('g', this.value, 0, 10)" onblur="clampNumberOnBlur('g', 0, 10)">
                     <span class="num-unit">%</span>
                   </div>
                 </div>
@@ -1263,7 +1263,7 @@
               <div class="derived-strip cobalt-strip">
                 <div class="derived-line">
                   <span>DDM Cost of Equity</span>
-                  <span class="mono-val" id="out-re-ddm">10.50%</span>
+                  <span class="mono-val" id="out-re-ddm">10.40%</span>
                 </div>
               </div>
               <div class="inline-alert" id="ddm-alert">
@@ -1291,15 +1291,15 @@
             <div class="blend-summary-grid">
               <div class="mini-stat">
                 <span class="mini-stat-label">CAPM Return</span>
-                <span class="mini-stat-val" id="blend-capm-val">10.05%</span>
+                <span class="mini-stat-val" id="blend-capm-val">10.60%</span>
               </div>
               <div class="mini-stat">
                 <span class="mini-stat-label">DDM Return</span>
-                <span class="mini-stat-val" id="blend-ddm-val">10.50%</span>
+                <span class="mini-stat-val" id="blend-ddm-val">10.40%</span>
               </div>
               <div class="mini-stat">
                 <span class="mini-stat-label">Blended R<sub>e</sub></span>
-                <span class="mini-stat-val" id="blend-re-val">10.28%</span>
+                <span class="mini-stat-val" id="blend-re-val">10.50%</span>
               </div>
             </div>
           </div>
@@ -1316,15 +1316,15 @@
               <span class="card-kicker">Live Output · Firm Hurdle Rate</span>
               <h2>Overall WACC &amp; Basis-Point Breakdown</h2>
             </div>
-            <span class="card-badge" id="badge-wacc-bps">803 bps</span>
+            <span class="card-badge" id="badge-wacc-bps">845 bps</span>
           </div>
 
           <div class="wacc-hero-row">
             <div>
-              <p class="wacc-big-figure" id="out-wacc-hero">8.03%</p>
+              <p class="wacc-big-figure" id="out-wacc-hero">8.45%</p>
               <div class="wacc-sub-metrics">
-                <span class="wacc-delta-pill" id="out-wacc-delta">At baseline (8.03%)</span>
-                <span id="out-wacc-tax-saved">Tax shield saves 53 bps</span>
+                <span class="wacc-delta-pill" id="out-wacc-delta">At baseline (8.45%)</span>
+                <span id="out-wacc-tax-saved">Tax shield saves 45 bps</span>
               </div>
             </div>
           </div>
@@ -1335,7 +1335,7 @@
                 <circle cx="90" cy="90" r="64" fill="none" stroke="var(--surface-container-high)" stroke-width="24"></circle>
                 <g id="donut-slices"></g>
                 <text x="90" y="84" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)" letter-spacing="0.06em">WACC</text>
-                <text id="donut-center-val" x="90" y="104" text-anchor="middle" font-family="var(--font-headline)" font-size="20" font-weight="800" fill="var(--primary)">8.03%</text>
+                <text id="donut-center-val" x="90" y="104" text-anchor="middle" font-family="var(--font-headline)" font-size="20" font-weight="800" fill="var(--primary)">8.45%</text>
               </svg>
             </div>
 
@@ -1352,10 +1352,10 @@
               <tbody>
                 <tr>
                   <td><span class="legend-swatch" style="background-color: var(--data-1); margin-right: var(--space-xs);"></span>Debt</td>
-                  <td id="tbl-wd">35.0%</td>
+                  <td id="tbl-wd">30.0%</td>
                   <td id="tbl-kd">4.50%</td>
-                  <td id="tbl-cd">1.58%</td>
-                  <td id="tbl-bps-d">158</td>
+                  <td id="tbl-cd">1.35%</td>
+                  <td id="tbl-bps-d">135</td>
                 </tr>
                 <tr>
                   <td><span class="legend-swatch" style="background-color: var(--data-2); margin-right: var(--space-xs);"></span>Preferred</td>
@@ -1366,10 +1366,10 @@
                 </tr>
                 <tr>
                   <td><span class="legend-swatch" style="background-color: var(--data-3); margin-right: var(--space-xs);"></span>Equity</td>
-                  <td id="tbl-we">55.0%</td>
-                  <td id="tbl-ke">10.28%</td>
-                  <td id="tbl-ce">5.65%</td>
-                  <td id="tbl-bps-e">565</td>
+                  <td id="tbl-we">60.0%</td>
+                  <td id="tbl-ke">10.50%</td>
+                  <td id="tbl-ce">6.30%</td>
+                  <td id="tbl-bps-e">630</td>
                 </tr>
               </tbody>
               <tfoot>
@@ -1377,8 +1377,8 @@
                   <td>Total WACC</td>
                   <td>100.0%</td>
                   <td>—</td>
-                  <td id="tbl-wacc-pct">8.03%</td>
-                  <td id="tbl-wacc-bps">803</td>
+                  <td id="tbl-wacc-pct">8.45%</td>
+                  <td id="tbl-wacc-bps">845</td>
                 </tr>
               </tfoot>
             </table>
@@ -1395,7 +1395,7 @@
           <div class="card-header">
             <div class="card-title-group">
               <span class="card-kicker">Step 4 · Corporate Investment Rule</span>
-              <h2>Capital Investment Decision: <span id="project-name">Coastal Packaging Line</span></h2>
+              <h2>Capital Investment Decision: <span id="project-name">EMT Drone Docking Station</span></h2>
             </div>
             <span class="card-badge">Fixed Return: 9.00%</span>
           </div>
@@ -1405,7 +1405,7 @@
               <p class="verdict-title" id="verdict-title">ACCEPT — Value Accretive</p>
               <span id="verdict-sub">Expected project return exceeds blended cost of capital</span>
             </div>
-            <span class="verdict-spread" id="verdict-spread">+0.97% (+97 bps)</span>
+            <span class="verdict-spread" id="verdict-spread">+0.55% (+55 bps)</span>
           </div>
 
           <div class="decision-metrics">
@@ -1415,11 +1415,11 @@
             </div>
             <div class="decision-metric-box">
               <span class="label">Firm WACC (Hurdle)</span>
-              <span class="value" id="dec-wacc-val">8.03%</span>
+              <span class="value" id="dec-wacc-val">8.45%</span>
             </div>
             <div class="decision-metric-box">
               <span class="label">Return − WACC Spread</span>
-              <span class="value" id="dec-spread-val">+0.97%</span>
+              <span class="value" id="dec-spread-val">+0.55%</span>
             </div>
           </div>
 
@@ -1428,7 +1428,7 @@
           </div>
 
           <p class="decision-explanation" id="decision-explanation">
-            Because the Automated Packaging Line’s 9.00% expected return exceeds the firm’s 8.03% WACC by 97 basis points, the project earns more than capital providers require—creating economic value for common shareholders.
+            Because the EMT Drone Docking Station’s 9.00% expected return exceeds the firm’s 8.45% WACC by 55 basis points, the project earns more than capital providers require—creating economic value for common shareholders.
           </p>
         </article>
 
@@ -1445,7 +1445,7 @@
       <div class="formula-master" id="formula-master">
         <span class="sym">WACC</span> = [W<sub>d</sub> × R<sub>d</sub> × (1 − T<sub>c</sub>)] + [W<sub>p</sub> × R<sub>p</sub>] + [W<sub>e</sub> × R<sub>e</sub>]
         <span class="live-eq" id="formula-live-master">
-          WACC = [0.350 × 6.00% × (1 − 0.250)] + [0.100 × 8.00%] + [0.550 × 10.28%] = 1.58% + 0.80% + 5.65% = 8.03%
+          WACC = [0.300 × 6.00% × (1 − 0.250)] + [0.100 × 8.00%] + [0.600 × 10.50%] = 1.35% + 0.80% + 6.30% = 8.45%
         </span>
       </div>
 
@@ -1458,17 +1458,17 @@
         <div class="formula-step-card step-pref">
           <span class="formula-step-title">2. Cost of Preferred Stock</span>
           <div class="formula-expr">R<sub>p</sub> = D<sub>p</sub> ÷ P<sub>p</sub></div>
-          <div class="formula-live" id="f-pref-live">$2.00 ÷ $25.00 = 8.00%</div>
+          <div class="formula-live" id="f-pref-live">$4.00 ÷ $50.00 = 8.00%</div>
         </div>
         <div class="formula-step-card step-capm">
           <span class="formula-step-title">3. CAPM Common Equity</span>
           <div class="formula-expr">R<sub>e,CAPM</sub> = R<sub>f</sub> + &beta; × ERP</div>
-          <div class="formula-live" id="f-capm-live">4.00% + 1.10 × 5.50% = 10.05%</div>
+          <div class="formula-live" id="f-capm-live">4.00% + 1.20 × 5.50% = 10.60%</div>
         </div>
         <div class="formula-step-card step-ddm">
           <span class="formula-step-title">4. Gordon Growth (DDM) Equity</span>
           <div class="formula-expr">R<sub>e,DDM</sub> = (DPS<sub>1</sub> ÷ P<sub>0</sub>) + g</div>
-          <div class="formula-live" id="f-ddm-live">($2.25 ÷ $50.00) + 6.00% = 10.50%</div>
+          <div class="formula-live" id="f-ddm-live">($2.00 ÷ $25.00) + 2.40% = 10.40%</div>
         </div>
       </div>
     </section>
@@ -1561,7 +1561,7 @@
       }
     };
 
-    let state = Object.assign({}, BASELINE_STATE);
+    let state = Object.assign({}, PRESETS.emt);
     let saveTimer = null;
 
     function clamp(val, min, max) {
@@ -1762,28 +1762,27 @@
     }
 
     function resetToBaseline() {
-      applyPreset('baseline');
-      setElText('save-status', 'Reset to baseline defaults');
+      applyPreset('emt');
     }
 
-    function computeModel() {
-      const wdDec = state.wd / 100;
-      const wpDec = state.wp / 100;
-      const weDec = state.we / 100;
-      const tcDec = state.tc / 100;
+    function computeModel(inputs = state) {
+      const wdDec = inputs.wd / 100;
+      const wpDec = inputs.wp / 100;
+      const weDec = inputs.we / 100;
+      const tcDec = inputs.tc / 100;
 
-      const rdAfter = state.rd * (1 - tcDec);
-      const taxShieldRate = state.rd * tcDec;
+      const rdAfter = inputs.rd * (1 - tcDec);
+      const taxShieldRate = inputs.rd * tcDec;
 
-      const safePp = Math.max(1, state.pp);
-      const rp = (state.dp / safePp) * 100;
+      const safePp = Math.max(1, inputs.pp);
+      const rp = (inputs.dp / safePp) * 100;
 
-      const reCapm = state.rf + state.beta * state.erp;
-      const safeP0 = Math.max(1, state.p0);
-      const divYield = (state.dps1 / safeP0) * 100;
-      const reDdm = divYield + state.g;
+      const reCapm = inputs.rf + inputs.beta * inputs.erp;
+      const safeP0 = Math.max(1, inputs.p0);
+      const divYield = (inputs.dps1 / safeP0) * 100;
+      const reDdm = divYield + inputs.g;
 
-      const mixCapm = state.capmMix / 100;
+      const mixCapm = inputs.capmMix / 100;
       const mixDdm = 1 - mixCapm;
       const reBlended = mixCapm * reCapm + mixDdm * reDdm;
 
@@ -2041,10 +2040,11 @@
       setElText('badge-wacc-bps', `${totalBps} bps`);
       setElText('out-wacc-tax-saved', `Tax shield saves ${m.taxShieldWaccBps} bps`);
 
-      const baseWacc = 8.02625;
+      const baseline = state.project === PRESETS.emt.project ? PRESETS.emt : PRESETS.baseline;
+      const baseWacc = computeModel(baseline).wacc;
       const diffBps = Math.round((m.wacc - baseWacc) * 100);
       if (Math.abs(diffBps) < 1) {
-        setElText('out-wacc-delta', 'At baseline (8.03%)');
+        setElText('out-wacc-delta', `At baseline (${baseWacc.toFixed(2)}%)`);
       } else if (diffBps > 0) {
         setElText('out-wacc-delta', `+${diffBps} bps vs. baseline`);
       } else {
