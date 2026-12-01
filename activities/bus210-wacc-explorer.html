@@ -509,6 +509,40 @@
     .exact-mix-fields input { min-width: 0; width: 100%; }
     .exact-mix button { justify-self: start; }
     #exact-mix-status:empty { display: none; }
+    #homework-mode[hidden], #scenario-model[hidden], #scenario-formulas[hidden] { display: none; }
+    #homework-mode { max-width: 660px; width: 100%; margin-inline: auto; }
+    .homework-inputs th:first-child { text-align: left; }
+    .homework-inputs th .derived-note { display: block; font-weight: 400; letter-spacing: normal; text-transform: none; }
+    .homework-inputs input { width: 100%; min-width: 0; }
+    .homework-inputs th:not(:first-child) { width: 28%; }
+    .homework-inputs input[type="number"] { padding-inline: 6px; appearance: textfield; }
+    .homework-inputs input::-webkit-inner-spin-button,
+    .homework-inputs input::-webkit-outer-spin-button { appearance: none; margin: 0; }
+    .homework-result { margin-top: var(--space-md); }
+    .homework-inputs input[type="range"] { min-height: 28px; }
+    .homework-inputs input[hidden], #homework-charts[hidden], #homework-charts-link[hidden] { display: none; }
+    #homework-charts-link { display: inline-block; margin-top: var(--space-xs); }
+    #homework-charts {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .homework-plot { min-width: 0; margin: 0; }
+    .homework-plot figcaption { font-size: 0.875rem; font-weight: 600; margin-bottom: var(--space-xs); }
+    .homework-mix { grid-column: 1 / -1; }
+    .homework-bars { display: grid; gap: var(--space-xs); }
+    .homework-bar-label { display: flex; justify-content: space-between; gap: var(--space-xs); font-size: 0.8125rem; }
+    .homework-bar-label strong { white-space: nowrap; }
+    .homework-bar-scale { display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--on-surface-variant); }
+    .homework-bar-total { border-top: var(--hairline); padding-top: var(--space-xs); }
+    .homework-bar-track { position: relative; height: 8px; background: var(--surface-container-high); }
+    .homework-bar-track span { display: block; position: absolute; height: 100%; }
+    .homework-bar-track.signed::after { content: ''; position: absolute; left: 50%; width: 1px; height: 100%; background: var(--on-surface-variant); }
+    .homework-dial { display: block; margin-inline: auto; width: min(100%, 218px); }
+    @media (max-width: 420px) {
+      #homework-charts { grid-template-columns: 1fr; }
+    }
 
     /* Blend Section inside Equity Card */
     .blend-box {
@@ -934,18 +968,80 @@
       <div class="header-actions">
         <p class="preset-label">Load Reference Scenario</p>
         <div class="preset-row" role="group" aria-label="Reference scenarios">
-          <button type="button" class="btn btn-preset" id="preset-baseline" onclick="applyPreset('baseline')">Baseline Firm</button>
-          <button type="button" class="btn btn-preset is-active" id="preset-emt" onclick="applyPreset('emt')">EMT Worksheet Baseline</button>
+          <button type="button" class="btn btn-preset is-active" id="preset-baseline" onclick="openHomework()">Baseline Firm</button>
           <button type="button" class="btn btn-preset" id="preset-allequity" onclick="applyPreset('allequity')">All-Equity Firm</button>
+          <button type="button" class="btn btn-preset" id="preset-emt" onclick="applyPreset('emt')">EMT Worksheet Baseline</button>
           <button type="button" class="btn btn-reset" id="btn-reset" onclick="resetToBaseline()">Reset to Baseline</button>
         </div>
-        <div class="save-status" id="save-status" aria-live="polite">EMT worksheet baseline loaded</div>
+        <div class="save-status" id="save-status" aria-live="polite">Baseline Firm homework entry</div>
       </div>
     </div>
   </header>
 
   <main class="page-grid">
-    <section class="workspace-grid" aria-label="Interactive WACC Model">
+    <section class="panel-card rule-navy" id="homework-mode" aria-labelledby="homework-title">
+      <div class="card-header">
+        <div class="card-title-group">
+          <h2 id="homework-title">Baseline Firm</h2>
+        </div>
+      </div>
+      <p class="derived-note">Enter weights and costs to three decimal places, such as 12.375 for 12.375%. Enter a zero weight for any financing source your firm does not use. Its cost can be blank.</p>
+      <form id="homework-form" oninput="updateHomework(event)" onsubmit="event.preventDefault()">
+        <table class="breakdown-table homework-inputs">
+          <thead><tr><th scope="col">Financing source</th><th scope="col">Weight (%)</th><th scope="col">Cost (%)</th></tr></thead>
+          <tbody>
+            <tr>
+              <th scope="row">Debt (after-tax cost)</th>
+              <td><input class="num-input" type="number" min="0" max="100" step="0.001" id="hw-wd" aria-label="Debt weight (%)"><input type="range" min="0" max="100" step="0.1" id="hw-slider-wd" aria-label="Adjust debt weight (%)" hidden></td>
+              <td><input class="num-input" type="number" step="0.001" id="hw-rd" aria-label="After-tax debt cost (%)"><input type="range" min="0" max="20" step="0.1" id="hw-slider-rd" aria-label="Adjust after-tax debt cost (%)" hidden></td>
+            </tr>
+            <tr>
+              <th scope="row">Preferred stock</th>
+              <td><input class="num-input" type="number" min="0" max="100" step="0.001" id="hw-wp" aria-label="Preferred stock weight (%)"><input type="range" min="0" max="100" step="0.1" id="hw-slider-wp" aria-label="Adjust preferred stock weight (%)" hidden></td>
+              <td><input class="num-input" type="number" step="0.001" id="hw-rp" aria-label="Preferred stock cost (%)"><input type="range" min="0" max="20" step="0.1" id="hw-slider-rp" aria-label="Adjust preferred stock cost (%)" hidden></td>
+            </tr>
+            <tr>
+              <th scope="row">Common equity <span class="derived-note" id="hw-common-cost-note">Use the average of the CAPM and DDM costs.</span></th>
+              <td><input class="num-input" type="number" min="0" max="100" step="0.001" id="hw-we" aria-label="Common equity weight (%)"><input type="range" min="0" max="100" step="0.1" id="hw-slider-we" aria-label="Adjust common equity weight (%)" hidden></td>
+              <td><input class="num-input" type="number" step="0.001" id="hw-re" aria-label="Common equity cost (%)" aria-describedby="hw-common-cost-note"><input type="range" min="0" max="20" step="0.1" id="hw-slider-re" aria-label="Adjust common equity cost (%)" hidden></td>
+            </tr>
+          </tbody>
+        </table>
+      </form>
+      <div class="homework-result" role="status">
+        <p><strong>WACC</strong> <span id="homework-wacc">—</span></p>
+        <p class="derived-note" id="homework-status">Enter all three weights and the cost of each source you use. Aim for a total weight of 100%.</p>
+      </div>
+      <a id="homework-charts-link" href="#homework-charts" hidden>View graphs and WACC dial ↓</a>
+      <div id="homework-charts" tabindex="-1" hidden>
+        <figure class="homework-plot homework-mix">
+          <figcaption>Financing mix</figcaption>
+          <div class="weight-bar" aria-hidden="true">
+            <div class="weight-seg seg-debt" id="hw-mix-debt"></div>
+            <div class="weight-seg seg-pref" id="hw-mix-pref"></div>
+            <div class="weight-seg seg-eq" id="hw-mix-equity"></div>
+          </div>
+          <p class="derived-note" id="hw-mix-summary"></p>
+        </figure>
+        <figure class="homework-plot">
+          <figcaption>Weighted cost by financing source</figcaption>
+          <div class="homework-bars" id="hw-contribution-bars"></div>
+        </figure>
+        <figure class="homework-plot">
+          <figcaption>WACC dial</figcaption>
+          <svg class="homework-dial" viewBox="0 0 160 104" role="img" aria-labelledby="hw-dial-title">
+            <title id="hw-dial-title">WACC dial</title>
+            <path d="M 19 77 A 61 61 0 0 1 141 77" fill="none" stroke="var(--surface-container-high)" stroke-width="12" stroke-linecap="round"></path>
+            <line id="hw-dial-needle" x1="80" y1="77" stroke="var(--primary)" stroke-width="3" stroke-linecap="round"></line>
+            <circle cx="80" cy="77" r="4" fill="var(--primary)"></circle>
+            <text id="hw-dial-low" x="19" y="97" text-anchor="middle" font-size="9" fill="var(--on-surface-variant)"></text>
+            <text id="hw-dial-high" x="141" y="97" text-anchor="middle" font-size="9" fill="var(--on-surface-variant)"></text>
+            <text id="hw-dial-value" x="80" y="98" text-anchor="middle" font-size="12" font-weight="700" fill="var(--primary)"></text>
+          </svg>
+        </figure>
+      </div>
+    </section>
+    <section class="workspace-grid" id="scenario-model" aria-label="Interactive WACC Model" hidden>
       <!-- LEFT COLUMN: INPUT CONTROLS -->
       <div class="column-stack">
 
@@ -1436,7 +1532,7 @@
     </section>
 
     <!-- LIVE STEP-BY-STEP FORMULA BREAKDOWN -->
-    <section class="panel-card rule-navy" aria-label="Live Formula Breakdown">
+    <section class="panel-card rule-navy" id="scenario-formulas" aria-label="Live Formula Breakdown" hidden>
       <div class="section-head">
         <h2>Step-by-Step Live Formula Breakdown</h2>
         <span class="card-kicker">Verify Every Calculation</span>
@@ -1543,7 +1639,6 @@
     };
 
     const PRESETS = {
-      baseline: Object.assign({}, BASELINE_STATE),
       emt: {
         wd: 30, wp: WORKSHEET_PREFERRED_WEIGHT, we: 60,
         rd: 6, tc: 25, dp: 4, pp: 50,
@@ -1563,6 +1658,126 @@
 
     let state = Object.assign({}, PRESETS.emt);
     let saveTimer = null;
+    let homeworkOpen = true;
+
+    function showHomework(open) {
+      homeworkOpen = open;
+      document.getElementById('homework-mode').hidden = !open;
+      document.getElementById('scenario-model').hidden = open;
+      document.getElementById('scenario-formulas').hidden = open;
+      updatePresetButtons();
+    }
+
+    function openHomework() {
+      showHomework(true);
+      setElText('save-status', 'Baseline Firm homework entry');
+      document.getElementById('hw-wd').focus();
+    }
+
+    function weightedCosts(weights, costs) {
+      return weights.map((weight, index) => weight * costs[index]);
+    }
+
+    function updateHomework(event) {
+      const fields = [...document.querySelectorAll('#homework-form input[type="number"]')];
+      const sliders = [...document.querySelectorAll('#homework-form input[type="range"]')];
+      const charts = document.getElementById('homework-charts');
+      if (event?.target.type === 'range') {
+        const slider = event.target;
+        const key = slider.id.replace('hw-slider-', '');
+        if (key.startsWith('w')) {
+          const mix = Object.fromEntries(['wd', 'wp', 'we'].map(name => [name, document.getElementById('hw-' + name).valueAsNumber]));
+          rebalanceWeights(key, slider.value, mix, round3);
+          for (const name of ['wd', 'wp', 'we']) setInputVal('hw-' + name, mix[name]);
+        } else {
+          setInputVal('hw-' + key, slider.value);
+        }
+      }
+      const [wd, rd, wp, rp, we, re] = fields.map(field => field.valueAsNumber);
+      const weights = [wd, wp, we];
+      const enteredCosts = [rd, rp, re];
+      const total = wd + wp + we;
+      const weightGap = Math.abs(100 - total);
+      const totalLabel = formatHomeworkWeight(total);
+      let message = '';
+      if (fields.some(field => !field.validity.valid)) {
+        message = 'Enter percentages to three decimal places. Weights must be between 0% and 100%.';
+      } else if (weights.some(weight => !Number.isFinite(weight))) {
+        message = 'Enter all three weights. Use zero for any financing source your firm does not use.';
+      } else if (enteredCosts.some((cost, index) => weights[index] > 0 && !Number.isFinite(cost))) {
+        message = 'Enter the cost of each financing source with a weight above zero.';
+      } else if (weightGap > 0.10000001) {
+        message = 'The weights total ' + totalLabel + '%. Adjust them to total 100%.';
+      }
+      charts.hidden = Boolean(message);
+      document.getElementById('homework-charts-link').hidden = Boolean(message);
+      sliders.forEach(slider => { slider.hidden = Boolean(message); });
+      if (message) {
+        setElText('homework-wacc', '—');
+        setElText('homework-status', message);
+        return;
+      }
+      const costs = enteredCosts.map(cost => Number.isFinite(cost) ? cost : 0);
+      const low = Math.floor(Math.min(0, ...costs) / 5) * 5;
+      const high = Math.ceil(Math.max(20, ...costs) / 5) * 5;
+      sliders.forEach((slider, index) => {
+        if (index % 2 === 1) {
+          slider.min = low;
+          slider.max = high;
+        }
+        slider.value = fields[index].value || '0';
+      });
+      const contributions = weightedCosts(weights.map(weight => weight / 100), costs);
+      const wacc = contributions.reduce((sum, contribution) => sum + contribution, 0);
+      setElText('homework-wacc', wacc.toFixed(2) + '%');
+      const roundingNote = weightGap > 0.000001 ? 'Weights total ' + totalLabel + '% after rounding. WACC uses the weights you entered. ' : '';
+      setElText('homework-status', roundingNote + 'Sliders move in 0.1 percentage-point steps. Moving one weight adjusts the other two.');
+      renderHomeworkCharts(weights, costs, contributions, wacc,
+        Math.min(low, Math.floor(wacc / 5) * 5), Math.max(high, Math.ceil(wacc / 5) * 5));
+    }
+
+    function formatHomeworkWeight(value) {
+      return value.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 3 });
+    }
+
+    function renderHomeworkCharts(weights, costs, contributions, wacc, low, high) {
+      const sources = ['Debt', 'Preferred', 'Common'];
+      ['debt', 'pref', 'equity'].forEach((key, index) => {
+        const segment = document.getElementById('hw-mix-' + key);
+        segment.style.width = weights[index] + '%';
+        segment.textContent = weights[index] >= 12 ? formatHomeworkWeight(weights[index]) + '%' : '';
+      });
+      setElText('hw-mix-summary', weights.map((weight, index) => sources[index] + ' ' + formatHomeworkWeight(weight) + '%').join(' · '));
+
+      const signed = contributions.some(value => value < 0);
+      const magnitude = Math.ceil(Math.max(1, ...contributions.map(Math.abs)));
+      const bars = contributions.map((value, index) => {
+        const width = Math.abs(value) / magnitude * (signed ? 50 : 100);
+        const left = signed ? 50 - (value < 0 ? width : 0) : 0;
+        return `<div>
+          <div class="homework-bar-label"><span>${sources[index]}</span><strong>${value.toFixed(2)}%</strong></div>
+          <p class="derived-note">${formatHomeworkWeight(weights[index])}% × ${formatHomeworkWeight(costs[index])}%</p>
+          <div class="homework-bar-track${signed ? ' signed' : ''}" aria-hidden="true"><span style="left:${left}%;width:${width}%;background:var(--data-${index + 1})"></span></div>
+        </div>`;
+      });
+      const scale = signed ? [-magnitude, 0, magnitude] : [0, magnitude];
+      const displaySum = contributions.reduce((sum, value) => sum + Number(value.toFixed(2)), 0);
+      const roundingNote = displaySum.toFixed(2) === wacc.toFixed(2)
+        ? '' : '<p class="derived-note">WACC uses the unrounded weighted costs.</p>';
+      setElHTML('hw-contribution-bars', bars.join('') +
+        `<div class="homework-bar-scale" aria-label="Shared bar scale">${scale.map(value => '<span>' + value + '%</span>').join('')}</div>
+        <div class="homework-bar-label homework-bar-total"><strong>Total WACC</strong><strong>${wacc.toFixed(2)}%</strong></div>` + roundingNote);
+
+      const angle = -90 + 180 * ((wacc - low) / (high - low));
+      const needle = polarToCartesian(80, 77, 49, angle);
+      const mark = document.getElementById('hw-dial-needle');
+      mark.setAttribute('x2', needle.x.toFixed(2));
+      mark.setAttribute('y2', needle.y.toFixed(2));
+      setElText('hw-dial-low', low + '%');
+      setElText('hw-dial-high', high + '%');
+      setElText('hw-dial-value', wacc.toFixed(2) + '%');
+      setElText('hw-dial-title', 'WACC ' + wacc.toFixed(2) + '% on a scale of ' + low + '% to ' + high + '%');
+    }
 
     function clamp(val, min, max) {
       const n = Number(val);
@@ -1571,6 +1786,7 @@
     }
 
     function round1(n) { return Math.round(n * 10) / 10; }
+    function round3(n) { return Math.round(n * 1000) / 1000; }
     function round2(n) { return Math.round(n * 100) / 100; }
 
     function setElText(id, text) {
@@ -1588,36 +1804,36 @@
       if (el) el.value = val;
     }
 
-    function rebalanceWeights(changedKey, rawValue) {
-      if (state.preferredLocked) {
+    function rebalanceWeights(changedKey, rawValue, inputs = state, round = round1) {
+      if (inputs.preferredLocked) {
         if (changedKey === 'wp') return;
         const available = 100 - WORKSHEET_PREFERRED_WEIGHT;
         const otherKey = changedKey === 'wd' ? 'we' : 'wd';
-        state[changedKey] = round1(clamp(rawValue, 0, available));
-        state[otherKey] = round1(available - state[changedKey]);
-        state.activePreset = 'custom';
+        inputs[changedKey] = round(clamp(rawValue, 0, available));
+        inputs[otherKey] = round(available - inputs[changedKey]);
+        inputs.activePreset = 'custom';
         return;
       }
-      const clamped = round1(clamp(rawValue, 0, 100));
+      const clamped = round(clamp(rawValue, 0, 100));
       const keys = ['wd', 'wp', 'we'];
       const others = keys.filter(function(k) { return k !== changedKey; });
-      const remaining = round1(100 - clamped);
-      const otherSum = state[others[0]] + state[others[1]];
+      const remaining = round(100 - clamped);
+      const otherSum = inputs[others[0]] + inputs[others[1]];
 
-      state[changedKey] = clamped;
+      inputs[changedKey] = clamped;
       if (otherSum <= 0.0001) {
-        state[others[0]] = round1(remaining / 2);
-        state[others[1]] = round1(100 - state[changedKey] - state[others[0]]);
+        inputs[others[0]] = round(remaining / 2);
+        inputs[others[1]] = round(100 - inputs[changedKey] - inputs[others[0]]);
       } else {
-        const firstShare = state[others[0]] / otherSum;
-        state[others[0]] = round1(remaining * firstShare);
-        state[others[1]] = round1(100 - state[changedKey] - state[others[0]]);
+        const firstShare = inputs[others[0]] / otherSum;
+        inputs[others[0]] = round(remaining * firstShare);
+        inputs[others[1]] = round(100 - inputs[changedKey] - inputs[others[0]]);
       }
-      if (state[others[1]] < 0) {
-        state[others[1]] = 0;
-        state[others[0]] = round1(100 - state[changedKey]);
+      if (inputs[others[1]] < 0) {
+        inputs[others[1]] = 0;
+        inputs[others[0]] = round(100 - inputs[changedKey]);
       }
-      state.activePreset = 'custom';
+      inputs.activePreset = 'custom';
     }
 
     function handleWeightSlider(key, val) {
@@ -1749,12 +1965,12 @@
       const preset = PRESETS[presetName];
       if (!preset) return;
       state = Object.assign({}, BASELINE_STATE, preset);
+      showHomework(false);
       document.getElementById('exact-mix-form').reset();
       setElText('exact-mix-status', '');
       syncAllControlsFromState();
       updateAll();
       const labelMap = {
-        baseline: 'Baseline scenario active',
         emt: 'EMT worksheet baseline loaded',
         allequity: 'Loaded: All-Equity Firm'
       };
@@ -1762,6 +1978,12 @@
     }
 
     function resetToBaseline() {
+      if (homeworkOpen) {
+        document.getElementById('homework-form').reset();
+        updateHomework();
+        document.getElementById('hw-wd').focus();
+        return;
+      }
       applyPreset('emt');
     }
 
@@ -1786,9 +2008,9 @@
       const mixDdm = 1 - mixCapm;
       const reBlended = mixCapm * reCapm + mixDdm * reDdm;
 
-      const contribDebt = wdDec * rdAfter;
-      const contribPref = wpDec * rp;
-      const contribEq = weDec * reBlended;
+      const [contribDebt, contribPref, contribEq] = weightedCosts(
+        [wdDec, wpDec, weDec], [rdAfter, rp, reBlended]
+      );
       const wacc = contribDebt + contribPref + contribEq;
 
       const taxShieldWaccBps = Math.round(wdDec * taxShieldRate * 100);
@@ -1973,10 +2195,11 @@
     }
 
     function updatePresetButtons() {
+      document.getElementById('preset-baseline').classList.toggle('is-active', homeworkOpen);
       Object.keys(PRESETS).forEach(function(p) {
         const btn = document.getElementById('preset-' + p);
         if (!btn) return;
-        if (state.activePreset === p) {
+        if (!homeworkOpen && state.activePreset === p) {
           btn.classList.add('is-active');
         } else {
           btn.classList.remove('is-active');
@@ -2040,7 +2263,7 @@
       setElText('badge-wacc-bps', `${totalBps} bps`);
       setElText('out-wacc-tax-saved', `Tax shield saves ${m.taxShieldWaccBps} bps`);
 
-      const baseline = state.project === PRESETS.emt.project ? PRESETS.emt : PRESETS.baseline;
+      const baseline = state.project === PRESETS.emt.project ? PRESETS.emt : BASELINE_STATE;
       const baseWacc = computeModel(baseline).wacc;
       const diffBps = Math.round((m.wacc - baseWacc) * 100);
       if (Math.abs(diffBps) < 1) {
@@ -2105,7 +2328,7 @@
           const saved = await window.notebookAppApi.getAppState();
           if (saved && typeof saved.wd === 'number' && typeof saved.we === 'number') {
             state = Object.assign({}, BASELINE_STATE, saved);
-            setElText('save-status', 'Restored saved scenario');
+            if (!homeworkOpen) setElText('save-status', 'Restored saved scenario');
           }
         } catch (e) {
           // Fallback to baseline
