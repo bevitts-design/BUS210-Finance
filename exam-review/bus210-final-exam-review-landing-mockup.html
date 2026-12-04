@@ -1,0 +1,753 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BUS210 Finance Exam Review · Fall 2026</title>
+<style>@font-face{font-family:NotebookPen;src:local("Noteworthy Light"),local("Noteworthy-Light"),local("Bradley Hand");font-weight:400;font-display:swap}
+@font-face{font-family:NotebookPen;src:local("Noteworthy Bold"),local("Noteworthy-Bold"),local("Bradley Hand Bold");font-weight:700;font-display:swap}
+@font-face{font-family:NotebookMarker;src:local("Marker Felt Wide"),local("MarkerFelt-Wide"),local("Marker Felt");font-weight:700;font-display:swap}
+:root{
+  --ink:#173f76;--marker:#a22737;--paper:#fff9eb;--desk:#eae1ce;--rule:#90abc337;
+  --margin:#c94d5f64;--yellow:#ffe25ca8;--pen:NotebookPen,"Noteworthy","Segoe Print","Comic Sans MS",cursive;
+  --heading:NotebookMarker,"Marker Felt","Segoe Print","Comic Sans MS",cursive;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:15px}
+body{
+  margin:0;color:var(--ink);background:radial-gradient(ellipse at 50% 0,#f5ebd9 0,transparent 65%),var(--desk);
+  font:400 19px/1.58 var(--pen);overflow-wrap:anywhere;
+}
+a{color:var(--ink);text-decoration-thickness:1.5px;text-underline-offset:.23em}
+a:focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:4px}
+.skip{position:absolute;z-index:3;top:8px;left:8px;background:var(--paper);padding:.55rem 1rem;transform:translateY(-180%)}
+.skip:focus{transform:translateY(0)}
+.sheet{
+  background:
+    linear-gradient(90deg,transparent 48px,var(--margin) 49px,var(--margin) 50px,transparent 51px,transparent 53px,#d8758540 54px,transparent 55px),
+    repeating-linear-gradient(180deg,transparent 0 29px,var(--rule) 29px 30px),
+    radial-gradient(ellipse at 61% 35%,#fffdf571,transparent 69%),
+    linear-gradient(116deg,#fffbed,var(--paper));
+  border:1px solid #d6c6a8;border-radius:5px 10px 10px 5px;
+  box-shadow:0 1px 2px #52402018,0 6px 19px #674f2921,inset 4px 0 8px #7059360a;
+  position:relative;
+}
+.sheet::before,.sheet::after{
+  position:absolute;z-index:1;left:19px;width:12px;height:12px;content:"";border-radius:50%;
+  box-shadow:inset 1px 2px 3px #6b513f26,0 1px 1px #fffcf3;background:#e8dfca;
+}
+.sheet::before{top:52px}.sheet::after{bottom:48px}
+.cover{
+  max-width:1110px;margin:34px auto 27px;padding:45px 51px 37px 80px;
+  display:flex;align-items:center;justify-content:space-between;gap:30px;min-height:226px;
+}
+.cover h1,.chapter h2,.entry-title,.entry h4{
+  color:var(--marker);font:700 1em/1.18 var(--heading);margin:0;text-wrap:balance;
+}
+.cover h1{font-size:clamp(2.55rem,5.0vw,4rem);letter-spacing:-.035em;text-wrap:initial;display:inline-block;position:relative;z-index:0}
+.cover h1::after{
+  content:"";position:absolute;left:0;right:3%;height:11px;bottom:0;z-index:-1;
+  background:var(--yellow);clip-path:polygon(0 14%,36% 0,70% 12%,100% 0,99% 85%,56% 98%,30% 78%,0 100%);
+  transform:rotate(-1.25deg);
+}
+.cover p{margin:13px 0 0;font:700 clamp(1rem,2.12vw,1.48rem)/1.35 var(--pen)}
+.cover-doodle{position:relative;display:grid;place-items:center;flex:0 0 155px;margin:6px 20px 0 0}
+.formula-card{
+  color:#23446a;border:1.5px solid #284777;background:#fbebad;box-shadow:3px 4px 0 #61472324;
+  padding:12px 15px 10px;font-size:1.6rem;line-height:1.1;font-weight:700;white-space:nowrap;
+  transform:rotate(-7deg);border-radius:4px 3px 5px 3px;
+}
+.formula-card span{box-shadow:inset 0 -2px #a22737a0}
+.little-star,.large-star{position:absolute;font-size:1.65rem;color:var(--marker);line-height:1}
+.little-star{top:-11px;right:-8px;transform:rotate(10deg)}
+.large-star{bottom:-13px;left:-10px;font-size:1.1rem}
+.layout{width:min(1110px,calc(100% - 52px));margin:0 auto 55px;display:grid;grid-template-columns:186px minmax(0,1fr);gap:22px;align-items:start}
+.contents{
+  position:sticky;top:18px;background:#fff8e9;border:1px solid #d0bea1;border-radius:7px 4px 9px 5px;
+  padding:13px 13px 15px;box-shadow:2px 3px 0 #91785320;transform:rotate(-1deg);
+}
+.contents p{font-size:1.1rem;font-weight:700;color:var(--marker);margin:0 0 6px;padding:0 4px 6px;border-bottom:1px dashed #b34c598d}
+.contents a{display:flex;align-items:center;min-height:44px;gap:10px;padding:5px 6px;font-weight:700;text-decoration:none;border-radius:3px}
+.index-number{color:var(--marker);font-size:.86em}
+.contents a:hover,.contents a[aria-current="location"]{background:#ffed94b2}
+.notes{display:grid;gap:25px;min-width:0;outline:none}
+.chapter{padding:28px 32px 37px 77px}
+.chapter-head{position:relative;border-bottom:2px solid #a2273788;padding-bottom:11px;margin-bottom:16px;max-width:100%}
+.chapter-number{margin:0 0 3px;color:var(--marker);font-weight:700;font-size:.85rem;letter-spacing:.03em}
+.chapter h2{font-size:clamp(2rem,4.7vw,3.25rem);letter-spacing:-.025em}
+.chapter-doodle{position:absolute;right:10px;top:11px;color:var(--ink);font-size:1.8rem;transform:rotate(12deg)}
+.entry+.entry{border-top:1.5px dashed #b44e5c85;margin-top:34px;padding-top:22px}
+.entry-title{font-size:clamp(1.48rem,3.2vw,2.08rem);margin:0 0 13px;display:table}
+.entry h4,.entry > h3:not(.entry-title){font:700 1.27rem/1.26 var(--heading);color:var(--marker);margin:24px 0 8px}
+.entry > h3:not(.entry-title):first-of-type{margin-top:15px}
+.entry p,.entry ol,.entry ul{margin:0 0 14px}
+.entry ol,.entry ul{padding-left:1.35em}
+.entry li{padding-left:.13em;margin-bottom:.35em}
+.entry li::marker{font-weight:700;color:var(--marker)}
+.entry strong{color:var(--marker);font-weight:700}
+.entry code{font:700 .94em/1.25 var(--pen);white-space:normal}
+.formula,.margin-note mark,mark.answer{
+  color:var(--ink);background:linear-gradient(177deg,transparent 16%,var(--yellow) 18% 92%,transparent 95%);
+  padding:0 .1em;box-decoration-break:clone;-webkit-box-decoration-break:clone;
+}
+mark.answer{
+  border:1.5px solid var(--marker);border-radius:56% 48% 56% 44% / 58% 48% 54% 44%;
+  padding:0 .35em;white-space:nowrap;font-weight:700;font-size:1.03em;
+}
+.table-frame{width:100%;margin:13px 0 22px}
+.entry table{width:100%;border-spacing:0;table-layout:fixed;text-align:left;font-size:.95em}
+.entry th,.entry td{vertical-align:top;padding:8px 10px;border-bottom:1px solid #5d7c9a50}
+.entry th{font-weight:700;color:var(--marker)}
+.entry thead th{border-bottom:1.5px solid #a2273790;background:#f1ddc23d}
+.entry .two-column th:first-child{width:32%}
+#page-1 .two-column th:first-child{width:58%}
+.entry .multi-column th:first-child{width:24%}
+.entry .multi-column:has(th:nth-child(4)) th:nth-child(2){width:14%}
+.entry .multi-column:has(th:nth-child(4)) th:nth-child(3){width:43%}
+.entry .multi-column:has(th:nth-child(4)) th:nth-child(4){width:19%}
+.margin-note{position:relative;padding:8px 13px 8px 31px;margin:15px 0 0;border-top:1px dashed #b963676d;border-bottom:1px dashed #b963676d;background:#fff2b838;transform:rotate(-.26deg)}
+.margin-note::before{position:absolute;content:"✧";left:9px;top:.25em;color:var(--marker)}
+.margin-note p{margin:0}
+.margin-note strong{margin-right:.4em;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px}
+.sketch{margin:18px 0 14px;padding:10px 13px 8px;border:1px dashed #b79e76;border-radius:9px 7px 11px 8px;background:#fffdf250}
+.sketch figcaption{font-weight:700;color:var(--marker);margin:0 0 5px}
+.sketch canvas:not([hidden]){display:block;width:100%;height:154px}
+.diagram-source{max-width:100%;overflow:auto;margin:6px 0;font-size:.69em;line-height:1.4}
+.end{text-align:right;font-weight:700;padding:0 3px;font-size:.93rem}
+@media(max-width:1162px){.cover{margin-right:26px;margin-left:26px}}
+@media(max-width:790px){
+  .layout{grid-template-columns:minmax(0,1fr);gap:15px}
+  .contents{position:static;transform:none;display:flex;align-items:center;flex-wrap:wrap;gap:2px 8px;padding:5px 10px}
+  .contents p{margin:0 4px 0 0;border:0;padding:0}
+  .contents a{gap:5px}
+  .cover{padding-left:67px}
+}
+@media(max-width:500px){
+  body{font-size:17px}
+  html{scroll-padding-top:7px}
+  .layout{width:calc(100% - 22px);margin-bottom:28px}
+  .cover{margin:13px 11px 14px;min-height:0;display:block;padding:27px 15px 27px 36px}
+  .cover h1{font-size:clamp(2.12rem,10.4vw,2.8rem)}
+  .cover p{font-size:1rem;margin-top:10px}
+  .cover-doodle{display:none}
+  .sheet{background:
+    linear-gradient(90deg,transparent 22px,var(--margin) 23px,var(--margin) 24px,transparent 25px),
+    repeating-linear-gradient(180deg,transparent 0 26px,var(--rule) 26px 27px),
+    linear-gradient(116deg,#fffbed,var(--paper));}
+  .sheet::before,.sheet::after{width:7px;height:7px;left:8px}
+  .contents{display:grid;grid-template-columns:repeat(4,auto);gap:0 2px;padding:6px 5px 3px;justify-content:space-evenly}
+  .contents p{grid-column:1/-1;font-size:.86rem;padding:0 4px}
+  .contents a{font-size:.88rem;padding:3px;gap:4px;min-height:44px}
+  .chapter{padding:19px 13px 24px 35px}
+  .chapter h2{padding-right:16px}
+  .chapter-head{padding-bottom:8px;margin-bottom:13px}
+  .chapter-doodle{font-size:1.12rem;right:1px}
+  .entry+.entry{margin-top:26px;padding-top:17px}
+  .entry table{font-size:.93em}
+  .entry .two-column th:first-child{width:34%}
+  #page-1 .two-column th:first-child{width:56%}
+  .entry th,.entry td{padding:5px 5px}
+  .entry .multi-column{display:block}
+  .entry .multi-column thead{position:absolute;height:1px;width:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .entry .multi-column tbody,.entry .multi-column tr{display:block}
+  .entry .multi-column tr{border-bottom:1px solid #5d7c9a50;padding:5px 0}
+  .entry .multi-column tbody th:first-child{display:block;width:auto;padding:3px 4px;border:0}
+  .entry .multi-column td{display:grid;grid-template-columns:minmax(74px,1fr) minmax(0,1.8fr);gap:7px;border:0;padding:3px 4px}
+  .entry .multi-column td::before{content:attr(data-label);color:var(--marker);font-weight:700}
+  .entry .multi-column td > *{justify-self:start}
+  .sketch{padding:8px 6px 4px}
+  .sketch canvas:not([hidden]){height:134px}
+  .margin-note{padding-left:26px}
+  .margin-note::before{left:6px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{
+  body{background:white;font-size:11pt}
+  .contents,.end,.skip,.cover-doodle{display:none}
+  .layout{display:block;width:100%;margin:0}
+  .cover,.chapter{box-shadow:none;border:0;margin:0;padding:13px 24px 18px;min-height:0}
+  .chapter{break-before:page}
+  .sheet::before,.sheet::after{display:none}
+  .sketch,tr,.margin-note{break-inside:avoid}
+  a{color:inherit}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+
+@media(min-width:1100px){.cover h1{font-size:3.4rem}}
+.cover-actions{display:flex;align-items:center;flex-wrap:wrap;gap:9px 12px;margin-top:18px}
+.cover-actions a{display:inline-flex;min-height:44px;align-items:center;padding:5px 15px;font-weight:700;text-decoration:none;border-radius:4px 6px 4px 5px;border:1.5px solid var(--ink)}
+.cover-actions a:hover,.set-link:hover{box-shadow:0 2px 0 #6d592638}
+.cover-actions a:first-child{background:#fff7de}
+.cover-actions a:last-child{background:#ffe986}
+.cover-actions a:last-child:hover{background:#ffdf57}
+.contents a.practice-jump{border-top:1px dashed #b34c598d;margin-top:5px;padding-top:8px}
+.practice-mark{color:var(--marker);line-height:1}
+#problem-sets{scroll-margin-top:10px}
+.practice-intro{margin:5px 0 17px}
+.practice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.set-link{
+  display:grid;grid-template-rows:auto auto 1fr auto;gap:2px;min-height:145px;
+  padding:13px 15px;background:#fffaf0c9;border:1px solid #c8af87;
+  border-radius:6px 4px 7px 5px;text-decoration:none;
+  box-shadow:1px 2px 0 #8c68451d
+}
+.set-link:hover{background:#fff1c9;border-color:#a7834d}
+.set-chapters{color:var(--marker);font-size:.82rem;font-weight:700;line-height:1.25}
+.set-name{color:var(--marker);font:700 clamp(1.24rem,2.25vw,1.65rem)/1.2 var(--heading);margin:2px 0 5px}
+.set-desc{font-size:.94em;line-height:1.35}
+.set-action{width:max-content;max-width:100%;margin-top:7px;padding:0 4px;font-weight:700;background:linear-gradient(178deg,transparent 22%,#ffe378b5 24% 87%,transparent 90%)}
+@media(max-width:790px){.contents a.practice-jump{border-top:0;margin:0;padding-top:5px}}
+@media(max-width:500px){
+  .cover-actions{margin-top:14px;gap:7px;flex-wrap:wrap}
+  .cover-actions a{font-size:.85em;padding:4px 8px}
+  .contents a.practice-jump{grid-column:1/-1;min-height:40px;justify-self:stretch;justify-content:center;border-top:1px dashed #b34c5960}
+  .practice-grid{grid-template-columns:1fr;gap:9px}
+  .set-link{min-height:0;padding:12px 13px}
+}
+@media print{.cover-actions{display:none}}
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#notes">Skip to study notes</a>
+<header class="cover sheet">
+  <div class="cover-type">
+    <h1>BUS210 Finance Exam Review</h1>
+    <p>Fall 2026 · Study notes and practice problems</p>
+    <div class="cover-actions"><a href="#notes">Read study notes</a><a href="#problem-sets">Jump to problem sets <span aria-hidden="true">&nbsp;↓</span></a></div>
+  </div>
+  <div class="cover-doodle" aria-hidden="true"><span class="little-star">✧</span><span class="formula-card"><span>PV</span> ⇄ <span>FV</span></span><span class="large-star">✦</span></div>
+</header>
+<div class="layout">
+  <nav class="contents" aria-label="Notebook chapters">
+    <p>In this notebook</p>
+    <a href="#tvm"><span class="index-number" aria-hidden="true">01</span>TVM</a>
+<a href="#bonds"><span class="index-number" aria-hidden="true">02</span>Bonds</a>
+<a href="#equity"><span class="index-number" aria-hidden="true">03</span>Equity</a>
+<a href="#wacc"><span class="index-number" aria-hidden="true">04</span>WACC</a>
+    <a class="practice-jump" href="#problem-sets"><span class="practice-mark" aria-hidden="true">↓</span> Problem Sets</a>
+  </nav>
+  <main class="notes" id="notes" tabindex="-1">
+    <section class="chapter sheet" id="tvm" aria-labelledby="tvm-title">
+<header class="chapter-head"><p class="chapter-number">Chapters 4–5</p><h2 id="tvm-title">Time Value of Money</h2><span class="chapter-doodle" aria-hidden="true">✧</span></header>
+<article class="entry" id="page-1"><h3 class="entry-title">Overview</h3><div class="table-frame"><table class="two-column">
+<thead>
+<tr>
+<th scope="col">If you need to…</th>
+<th scope="col">Start with…</th>
+</tr>
+</thead>
+<tbody><tr>
+<th scope="row">Compare money received or paid on different dates</th>
+<td data-label="Start with…">Time value of money</td>
+</tr>
+<tr>
+<th scope="row">Price a loan that trades as a security or find its yield</th>
+<td data-label="Start with…">Bond valuation</td>
+</tr>
+<tr>
+<th scope="row">Estimate a share price or judge whether a return compensates for risk</th>
+<td data-label="Start with…">Equity valuation, risk, and return</td>
+</tr>
+<tr>
+<th scope="row">Decide whether a company project earns enough to justify its cost</th>
+<td data-label="Start with…">Weighted average cost of capital</td>
+</tr>
+</tbody></table></div>
+<p>Money available today can earn interest. <strong>Time value of money (TVM)</strong> lets you compare a payment today with payments later. Use it for decisions about savings, mortgages, leases, and payment offers.</p>
+<h4>Key terms</h4>
+<ul>
+<li><strong>Present value (PV)</strong> is what a future amount or series of payments is worth today. Moving a cash flow backward in time is <strong>discounting</strong>.</li>
+<li><strong>Future value (FV)</strong> is what an amount or series of payments will be worth at a later date. With <strong>compound interest</strong>, earlier interest earns interest too.</li>
+<li>An <strong>annuity</strong> is a fixed number of equal payments. An <strong>ordinary annuity</strong> pays at the end of each period. An <strong>annuity due</strong> pays at the beginning of the period.</li>
+<li>A <strong>perpetuity</strong> pays indefinitely. <strong>Principal</strong> is the amount borrowed or still owed. <strong>Amortization</strong> is the gradual repayment of that principal.</li>
+</ul>
+<aside class="margin-note"><p><strong>Memory Trick</strong> <mark>Compare cash flows at the same date.</mark></p></aside>
+</article>
+<article class="entry" id="page-2"><h3 class="entry-title">Time Value of Money Formulas</h3><h4>Set up and calculate</h4>
+<ol>
+<li><strong>Draw the timeline.</strong> Mark today as period 0 and place each cash flow on the date it occurs. Choose one date for the answer.</li>
+<li><strong>Match the rate to the period.</strong> Use <code>r</code> for the rate per period, <code>n</code> for the number of periods, and <code>cf</code> for periods per year. When a quoted annual percentage rate (<strong>APR</strong>) compounds on the same schedule as the cash flows, <code class="formula">r = APR/cf</code> and <code class="formula">n = years × cf</code>. The <strong>effective annual rate (EAR)</strong> measures actual annual growth after compounding. Use <code class="formula">EAR = (1+APR/cf)^cf − 1</code>, or <code class="formula">r = (1+EAR)^(1/cf) − 1</code> to work backward from EAR.</li>
+<li><strong>Choose the formula.</strong> Use opposite signs for money paid and money received. Label inputs in Excel, reference their cells in the final formula, and round only the displayed answer.</li>
+</ol>
+<div class="table-frame"><table class="two-column">
+<thead>
+<tr>
+<th scope="col">Cash-flow pattern</th>
+<th scope="col">Calculation</th>
+</tr>
+</thead>
+<tbody><tr>
+<th scope="row">One deposit or payment</th>
+<td data-label="Calculation"><code class="formula">FV = PV × (1+r)^n</code> or <code class="formula">PV = FV/(1+r)^n</code>. In Excel, use <code>FV</code> or <code>PV</code> with payment set to zero. Interest earned is <code class="formula">FV − PV</code>.</td>
+</tr>
+<tr>
+<th scope="row">One amount growing to a target</th>
+<td data-label="Calculation"><code class="formula">=RATE(nper,-pmt,PV,-FV)</code> finds the rate per period. <code class="formula">=NPER(rate,-pmt,PV,-FV)</code> finds the number of periods.</td>
+</tr>
+<tr>
+<th scope="row">For level cash payments that end after a fixed number of periods and pay at the end of the period</th>
+<td data-label="Calculation">Use <code class="formula">=PV(rate,nper,-payment,0,0)</code> or <code class="formula">=FV(rate,nper,-payment,0,0)</code> for an ordinary annuity. The ordinary-annuity formulas are <code class="formula">PV = C × [1−(1+r)^(-n)]/r</code> and <code class="formula">FV = C × [(1+r)^n−1]/r</code>, where <code>C</code> is each payment. For an annuity due only, set <code>type</code> to <code>1</code> for beginning-of-period payments.</td>
+</tr>
+<tr>
+<th scope="row">Uneven, delayed, or mixed payments</th>
+<td data-label="Calculation">Move each cash flow to the answer date and add.</td>
+</tr>
+<tr>
+<th scope="row">Level-payment loan</th>
+<td data-label="Calculation"><code class="formula">=-PMT(rate,nper,loan_amount,0,0)</code> gives the positive payment amount. Interest = beginning balance × rate. Principal repaid = payment amount − interest. Ending balance = beginning balance − principal repaid.</td>
+</tr>
+</tbody></table></div>
+<aside class="margin-note"><p><strong>Common Mistake</strong> <mark>Match the interest rate to the payment period.</mark></p></aside>
+</article>
+<article class="entry" id="page-3"><h3 class="entry-title">Time Value of Money Practice</h3><h4>Worked example from class</h4>
+<p>The Excel <code>Annuity Due</code> sheet compares five $100 payments at 8% per year.</p>
+<div class="table-frame"><table class="multi-column">
+<thead>
+<tr>
+<th scope="col">Annuity Type</th>
+<th scope="col">Excel formula</th>
+<th scope="col">Value today</th>
+</tr>
+</thead>
+<tbody><tr>
+<th scope="row">Ordinary Annuity</th>
+<td data-label="Excel formula"><code class="formula">=PV(8%,5,-100,0,0)</code></td>
+<td data-label="Value today"><mark class="answer">$399.27</mark></td>
+</tr>
+<tr>
+<th scope="row">Annuity Due</th>
+<td data-label="Excel formula"><code class="formula">=PV(8%,5,-100,0,1)</code></td>
+<td data-label="Value today"><mark class="answer">$431.21</mark></td>
+</tr>
+</tbody></table></div>
+<p>The second schedule is worth more today because every payment arrives a period earlier. This is the same timing question you face when comparing lease payments that start today with payments that start next month.</p>
+<h4>Summary</h4>
+<p>Compare cash flows at the same date and match the interest rate to the payment period. On a fixed-rate loan with equal payments, the interest portion falls as the balance falls. A longer term generally lowers each payment and raises total interest when the amount borrowed and rate are the same.</p>
+<h4>Revision questions</h4>
+<ol>
+<li>How would you convert a quoted APR and a term in years into the two inputs needed for monthly mortgage payments?</li>
+<li>If an ordinary annuity first pays at the end of year 4, at what date does its PV formula place the value? What do you do next to find today’s value?</li>
+<li>Why does changing Excel’s <code>type</code> from <code>0</code> to <code>1</code> increase the present value in the class example?</li>
+<li>How do you split a monthly loan payment into interest and principal? Which portion grows over time on a fixed-rate, level-payment loan?</li>
+</ol>
+<figure class="sketch" data-sketch="tvm-line">
+<figcaption>Cash-flow timeline</figcaption>
+<canvas width="700" height="170" role="img" aria-label="Cash flows move forward with compounding and backward with discounting" hidden></canvas>
+<pre class="diagram-source" aria-label="Cash flows move forward with compounding and backward with discounting">                          Compounding →
+Today    0 ─────── 1 ─────── 2 ─────── 3 ─────── 4   period
+                          ← Discounting</pre>
+</figure>
+
+<aside class="margin-note"><p><strong>Exam Tip</strong> <mark>Check when the first payment arrives.</mark></p></aside>
+</article></section>
+<section class="chapter sheet" id="bonds" aria-labelledby="bonds-title">
+<header class="chapter-head"><p class="chapter-number">Chapter 7</p><h2 id="bonds-title">Bonds</h2><span class="chapter-doodle" aria-hidden="true">✧</span></header>
+<article class="entry" id="page-4"><h3 class="entry-title">Bond Pricing</h3><p>A <strong>bond</strong> is a loan an investor makes to a company or government. Use bond valuation to judge a quoted price, compare borrowing costs, or estimate the return from selling before the loan comes due.</p>
+<h4>Key terms</h4>
+<ul>
+<li><strong>Face value</strong>, or <strong>par</strong>, is the principal scheduled to be repaid at <strong>maturity</strong>, when the borrowing term ends.</li>
+<li>A <strong>coupon</strong> is the interest payment. The <strong>coupon rate</strong> is annual coupon dollars as a percentage of par. <strong>Semiannual</strong> means twice a year.</li>
+<li>A bond trades at a <strong>premium</strong> above par or a <strong>discount</strong> below par. A <strong>credit spread</strong> is the extra yield over a comparable Treasury, reflecting risks such as default.</li>
+</ul>
+<h4>Price a fixed-rate bond</h4>
+<ol>
+<li>Calculate each coupon as <code class="formula">face value × annual coupon rate ÷ payments per year</code>. A zero-coupon bond has no interim payments.</li>
+<li>Multiply years remaining by payments per year to count the periods (NPER). </li>
+<li>Divide the quoted nominal annual yield by payments per year to get the periodic discount rate.</li>
+<li>Add the present value of the coupons to the present value of par. The last period includes both the final coupon and par. Just after a coupon date, use <code class="formula">=PV(rate_per_coupon,periods,-semi-annual coupon payment,-par_value,0)</code>.</li>
+</ol>
+<p>If given a price quote such as 97.5% of par, multiply it by face value to get dollars (97.5%*$1000= $975)</p>
+<p><strong>Worked example from class.</strong> A three-year bond has $1,000 par, a 5% coupon paid semiannually, and a 3% nominal annual yield. The annual coupon is $50, so each payment is $25. There are six periods at 1.5% each. <code class="formula">=PV(3%/2,3*2,-25,-1000,0)</code> gives <mark class="answer">$1,056.97</mark>. Its promised coupon rate is higher than the market yield, so its price is above par.</p>
+<figure class="sketch" data-sketch="bond-line">
+<figcaption>Bond cash flows</figcaption>
+<canvas width="700" height="170" role="img" aria-label="Six coupons of $25, with $1,000 of principal added in period 6" hidden></canvas>
+<pre class="diagram-source" aria-label="Six coupons of $25, with $1,000 of principal added in period 6">                 $25     $25     $25     $25     $25     $25 + $1,000
+                  ↓       ↓       ↓       ↓       ↓          ↓
+Coupon period     1 ───── 2 ───── 3 ───── 4 ───── 5 ──────── 6
+Today         0 ──┘</pre>
+</figure>
+
+<aside class="margin-note"><p><strong>Exam Tip</strong> <mark>The final cash flow includes coupon and par.</mark></p></aside>
+</article>
+<article class="entry" id="page-5"><h3 class="entry-title">Bond Yields and Returns</h3><h4>Pick the yield or return that answers the question</h4>
+<div class="table-frame"><table class="two-column">
+<thead>
+<tr>
+<th scope="col">Question</th>
+<th scope="col">Measure and calculation</th>
+</tr>
+</thead>
+<tbody><tr>
+<th scope="row">How much coupon income do I earn relative to today’s price?</th>
+<td data-label="Measure and calculation"><strong>Current yield</strong> = annual coupon dollars ÷ current price.</td>
+</tr>
+<tr>
+<th scope="row">What yield is implied by the price and promised payments through maturity?</th>
+<td data-label="Measure and calculation"><strong>Yield to maturity (YTM)</strong>. <code class="formula">=RATE(periods,coupon,-price,face_value)</code> returns the periodic yield <code>r</code>. Multiply by payments per year <code>m</code> for the nominal quote, or use <code class="formula">(1+r)^m−1</code> for the effective annual yield.</td>
+</tr>
+<tr>
+<th scope="row">What if the issuer redeems the bond early?</th>
+<td data-label="Measure and calculation"><strong>Yield to call (YTC)</strong> uses the periods to the call date and the call price in <code>RATE</code>. A conservative comparison uses the lowest yield across maturity and applicable call dates.</td>
+</tr>
+<tr>
+<th scope="row">What did I earn during the time I held it?</th>
+<td data-label="Measure and calculation"><strong>Holding-period return</strong> = <code class="formula">(coupons received + sale price − purchase price)/purchase price</code>. Use the remaining cash flows and market yield at the sale date to estimate the sale price.</td>
+</tr>
+</tbody></table></div>
+<h4>Apply the model to different bonds</h4>
+<ul>
+<li>For a corporate bond, estimated required yield = comparable Treasury yield + credit spread. When the required yield rises, a fixed-rate bond’s price falls. The promised coupon stays the same. Longer maturities and smaller coupons generally make prices more sensitive to a change in yield.</li>
+<li>To compare a fully tax-exempt municipal bond with a comparable taxable bond, use <code class="formula">taxable yield × (1−investor tax rate)</code> for the after-tax taxable yield. The taxable-equivalent municipal yield is <code class="formula">muni yield/(1−investor tax rate)</code>. The tax rate that puts the two yields on equal footing is <code class="formula">1−muni yield/taxable yield</code>.</li>
+</ul>
+<aside class="margin-note"><p><strong>Common Mistake</strong> <mark>Match nominal and periodic yields.</mark></p></aside>
+</article>
+<article class="entry" id="page-6"><h3 class="entry-title">Bond Practice</h3><h4>Summary</h4>
+<p>The coupon rate determines the cash payment. The market yield determines the discount rate used to price it. On a coupon date, coupon rate above YTM implies a premium, equality implies par, and coupon rate below YTM implies a discount.</p>
+<h4>Revision questions</h4>
+<ol>
+<li>Write out the six cash flows in the class example. Why is the sixth payment larger?</li>
+<li>If the price of an existing fixed-rate bond falls while the promised payments stay the same, what happens to current yield and YTM? Explain each.</li>
+<li>Which two <code>RATE</code> inputs change when you estimate yield to call from a maturity setup?</li>
+<li>How do you compare a taxable yield with a fully tax-exempt yield for an investor in a known tax bracket?</li>
+</ol>
+<figure class="sketch" data-sketch="bond-curve">
+<figcaption>Fixed-rate bond price and required yield</figcaption>
+<canvas width="700" height="170" role="img" aria-label="Bond price falls as required yield rises" hidden></canvas>
+<pre class="diagram-source" aria-label="Bond price falls as required yield rises">Bond price
+    ↑
+    │  ╲
+    │   ╲
+    │     ╲__
+    │        ╲___
+    │            ╲______
+    └─────────────────────→ Required yield</pre>
+</figure>
+
+<aside class="margin-note"><p><strong>Memory Trick</strong> <mark>Higher required yield, lower fixed-rate price.</mark></p></aside>
+</article></section>
+<section class="chapter sheet" id="equity" aria-labelledby="equity-title">
+<header class="chapter-head"><p class="chapter-number">Chapters 8–10</p><h2 id="equity-title">Equity</h2><span class="chapter-doodle" aria-hidden="true">✧</span></header>
+<article class="entry" id="page-7"><h3 class="entry-title">Equity Valuation</h3><p><strong>Equity</strong> is ownership in a company. A shareholder may receive <strong>dividends</strong>, or cash distributions, and may gain or lose money when selling. Valuation estimates what those future benefits are worth today. Risk analysis helps you decide what return you would require before buying.</p>
+<h4>Value a share</h4>
+<p>In a <strong>dividend discount model (DDM)</strong>, the <strong>required return</strong> <code>r</code> is the rate used to discount expected dividends. <code>D₀</code> is the dividend just paid, <code>D₁</code> is the next expected dividend, <code>g</code> is the growth rate, and <code>P₀</code> is the value today.</p>
+<div class="table-frame"><table class="two-column">
+<thead>
+<tr>
+<th scope="col">What you know</th>
+<th scope="col">Model to use</th>
+</tr>
+</thead>
+<tbody><tr>
+<th scope="row">Fixed preferred dividend continuing forever</th>
+<td data-label="Model to use"><code class="formula">P₀ = D/r</code> if the next payment is one period away.</td>
+</tr>
+<tr>
+<th scope="row">Dividend and sale price in one year</th>
+<td data-label="Model to use"><code class="formula">P₀ = (D₁+P₁)/(1+r)</code>. With several years, discount each dividend and the sale price from its own date.</td>
+</tr>
+<tr>
+<th scope="row">Dividends grow at a constant rate forever</th>
+<td data-label="Model to use"><strong>Gordon Growth</strong> uses <code class="formula">P₀ = D₁/(r−g)</code> and requires <code class="formula">r &gt; g</code>. If given <code>D₀</code>, calculate <code class="formula">D₁ = D₀ × (1+g)</code>. Use <code class="formula">r = D₁/P₀ + g</code> to estimate the return implied by a given share price.</td>
+</tr>
+<tr>
+<th scope="row">Early growth differs from stable growth</th>
+<td data-label="Model to use">Project dividends through year <code>N</code>. At year <code>N</code>, calculate the <strong>terminal value</strong>, the value there of later dividends, as <code class="formula">Dₙ₊₁/(r−g_stable)</code>. Discount that value and the earlier dividends to today. When using <code>NPV</code> on year-end flows, add terminal value to year <code>N</code>’s dividend.</td>
+</tr>
+<tr>
+<th scope="row">The first dividend starts in a later year</th>
+<td data-label="Model to use">If the first dividend is in year <code>k</code> and growth is constant thereafter, find the value at <code class="formula">k−1</code> using Gordon Growth, then discount it to today.</td>
+</tr>
+<tr>
+<th scope="row">Comparable stock prices and earnings</th>
+<td data-label="Model to use"><strong>P/E</strong> is price divided by earnings per share (<strong>EPS</strong>). Multiply a comparable P/E by the target’s EPS to estimate price. Match forward multiples with forecast EPS and trailing multiples with past EPS. Growth and risk can explain differences in multiples.</td>
+</tr>
+</tbody></table></div>
+<p><strong>Worked examples from class.</strong> Johnson &amp; Johnson’s workbook inputs are $4.52 just paid, 5% dividend growth, and a 9% required return. First find the next dividend, <code class="formula">$4.52 × 1.05 = $4.746</code>. Then divide by <code class="formula">9%−5%</code> to get <mark class="answer">$118.65</mark> per share. In the delayed-dividend example, the first $0.50 payment is in year 4, with 8% growth and a 10% required return. Its value is <code class="formula">$0.50/(10%−8%) = $25.00</code> at year 3, or <mark class="answer">$18.78</mark> today after discounting three years. Compare the model value with the market price to judge potential undervaluation or overvaluation under those assumptions.</p>
+<aside class="margin-note"><p><strong>Memory Trick</strong> <mark>Use the next expected dividend.</mark></p></aside>
+</article>
+<article class="entry" id="page-8"><h3 class="entry-title">Equity Risk and Return</h3><h4>Calculate and interpret risk and return</h4>
+<div class="table-frame"><table class="two-column">
+<thead>
+<tr>
+<th scope="col">Concept</th>
+<th scope="col">How to use it</th>
+</tr>
+</thead>
+<tbody><tr>
+<th scope="row"><strong>Realized return</strong> is what the investor earned</th>
+<td data-label="How to use it">Dollar return = dividend + ending price − beginning price. Divide by beginning price for percentage return. Across periods, multiply <code>(1+return)</code> factors and subtract 1. For the compound average, use <code class="formula">=PRODUCT(growth_factors)^(1/periods)-1</code>.</td>
+</tr>
+<tr>
+<th scope="row"><strong>Expected return</strong> is what the investor forecasts</th>
+<td data-label="How to use it">Multiply each possible return by its probability and add. Excel <code>SUMPRODUCT</code> does both steps. For expected portfolio return, weight each investment’s expected return by its share of portfolio market value.</td>
+</tr>
+<tr>
+<th scope="row"><strong>Volatility</strong> is how widely returns vary</th>
+<td data-label="How to use it">Measure it with standard deviation, such as <code class="formula">=STDEV.S(return_range)</code> for historical sample data. With scenarios, subtract expected return from each outcome, square each difference, weight by probability, add, and take the square root.</td>
+</tr>
+<tr>
+<th scope="row"><strong>Diversification</strong> spreads exposure across holdings</th>
+<td data-label="How to use it"><strong>Correlation</strong> measures how returns move together. Lower correlation generally helps reduce company-specific risk. With a correlation of −1, the right weights can eliminate volatility in a two-asset portfolio. A typical diversified stock portfolio still faces <strong>systematic risk</strong>, which affects the broad market.</td>
+</tr>
+<tr>
+<th scope="row"><strong>Beta</strong> measures sensitivity to market movements</th>
+<td data-label="How to use it">Beta above 1 means greater sensitivity than the market. A beta between 0 and 1 means lower sensitivity. For a portfolio, multiply each holding’s beta by its market-value weight and add. In historical data, estimate a stock’s beta with <code class="formula">=SLOPE(stock_returns,market_returns)</code> on matching dates.</td>
+</tr>
+</tbody></table></div>
+<p><strong>CAPM in three steps.</strong> The <strong>Capital Asset Pricing Model (CAPM)</strong> estimates the return required for taking market risk. In the class worksheet, subtract the 4.5% risk-free rate from the 11% expected market return to find the <strong>market risk premium</strong> of 6.5%. Multiply the premium by beta of 1.2, then add back 4.5% to get <mark class="answer">12.30%</mark>. If the premium is given directly, start with that number. Use the result as a hurdle for an independent forecast or as the discount rate in a DDM.</p>
+<figure class="sketch" data-sketch="capm-flow">
+<figcaption>CAPM in the class worksheet</figcaption>
+<canvas width="700" height="170" role="img" aria-label="Multiply the 6.5% market risk premium by beta of 1.2 and add the 4.5% risk-free rate to get 12.30%" hidden></canvas>
+<pre class="diagram-source" aria-label="Multiply the 6.5% market risk premium by beta of 1.2 and add the 4.5% risk-free rate to get 12.30%">Market risk premium     Multiply by beta      Add the risk-free rate
+        6.5%         →        1.2          →          4.5%
+
+                      Required return = 12.30%</pre>
+</figure>
+
+<aside class="margin-note"><p><strong>Exam Tip</strong> <mark>Check whether the risk premium is already given.</mark></p></aside>
+</article>
+<article class="entry" id="page-9"><h3 class="entry-title">Equity Practice</h3><h4>Summary</h4>
+<p>Identify the dividend date before valuing a stock. Gordon Growth is especially sensitive when growth approaches the required return. Keep forecast, required, and realized returns distinct. Standard deviation measures total volatility, while beta measures sensitivity to market movements.</p>
+<h4>Revision questions</h4>
+<ol>
+<li>In the Johnson &amp; Johnson example, why does the numerator use $4.746? How would your setup change if $4.52 were the dividend expected next year?</li>
+<li>Why does the delayed-dividend example produce a value at year 3 when the first payment comes in year 4?</li>
+<li>Why should you pair a forward P/E with forecast EPS? How might two companies in the same industry have different multiples?</li>
+<li>What risk can diversification reduce? Which measure would you use to estimate the market-risk input for CAPM?</li>
+<li>Given the class CAPM inputs, show how you get the market risk premium and required return. How could you use that return in a valuation?</li>
+</ol>
+<figure class="sketch" data-sketch="dividend-line">
+<figcaption>Delayed dividend</figcaption>
+<canvas width="700" height="170" role="img" aria-label="The first $0.50 dividend is in year 4. The value in year 3 is $25.00 and in year 0 is $18.78." hidden></canvas>
+<pre class="diagram-source" aria-label="The first $0.50 dividend is in year 4. The value in year 3 is $25.00 and in year 0 is $18.78.">  $18.78                          $25.00      First $0.50
+     ↓                               ↓             ↓
+  Year 0 ──────────────────────── Year 3 ────── Year 4
+     ←────── Discount three years ───┘</pre>
+</figure>
+
+<aside class="margin-note"><p><strong>Common Mistake</strong> <mark>Check the date of the first dividend.</mark></p></aside>
+</article></section>
+<section class="chapter sheet" id="wacc" aria-labelledby="wacc-title">
+<header class="chapter-head"><p class="chapter-number">Chapter 11</p><h2 id="wacc-title">WACC</h2><span class="chapter-doodle" aria-hidden="true">✧</span></header>
+<article class="entry" id="page-10"><h3 class="entry-title">Weighted Average Cost of Capital</h3><p><strong>Weighted average cost of capital (WACC)</strong> combines the returns required by lenders, preferred shareholders, and common shareholders. It can serve as a <strong>hurdle rate</strong>, the minimum return used to screen a project of comparable risk using cash flows available to all capital providers. Use a project-specific hurdle when the project’s risk differs materially.</p>
+<h4>Calculate WACC</h4>
+<ol>
+<li><strong>Find the financing weights.</strong> For each source, multiply the current price by the number of bonds or shares outstanding to find market value. Divide by total market value, or use supplied target market weights. The weights must sum to 100%. An absent funding source gets a zero weight.</li>
+<li><strong>Calculate the costs.</strong> Use current borrowing yield or comparable YTM for debt. When the full <strong>interest tax shield</strong> applies, interest reduces corporate taxes, so multiply the pretax yield by <code class="formula">(1−marginal corporate tax rate)</code>. Preferred cost is annual dividend ÷ current preferred price. Common equity cost uses CAPM or <code class="formula">D₁/current share price + g</code> for a stable dividend payer. Blend the two estimates when the problem specifies a blend.</li>
+<li><strong>Weight the costs and add.</strong> Multiply each cost by its weight and sum the three contributions. In Excel, <code class="formula">=SUMPRODUCT(weights,component_costs)</code> works when the debt cost in the range is already after tax. If the firm only uses common equity, WACC equals its common equity cost.</li>
+</ol>
+<p>If a new-issue question specifies the <strong>net-proceeds approach</strong>, <strong>flotation costs</strong> are fees paid to issue securities. Use the price after those fees in the preferred or dividend-growth formula. For a percentage fee, net proceeds per share are <code class="formula">price × (1−fee rate)</code>.</p>
+<h4>Worked example from class</h4>
+<p>The WACC Explorer’s EMT baseline and the Bay State case use the same financing mix.</p>
+<div class="table-frame"><table class="multi-column">
+<thead>
+<tr>
+<th scope="col">Source</th>
+<th scope="col">Weight</th>
+<th scope="col">Component cost</th>
+<th scope="col">Contribution to WACC</th>
+</tr>
+</thead>
+<tbody><tr>
+<th scope="row">Debt</th>
+<td data-label="Weight">30%</td>
+<td data-label="Component cost"><code class="formula">6% × (1−25%) = 4.50%</code></td>
+<td data-label="Contribution to WACC">1.35%</td>
+</tr>
+<tr>
+<th scope="row">Preferred</th>
+<td data-label="Weight">10%</td>
+<td data-label="Component cost"><code class="formula">$4/$50 = 8.00%</code></td>
+<td data-label="Contribution to WACC">0.80%</td>
+</tr>
+<tr>
+<th scope="row">Common equity</th>
+<td data-label="Weight">60%</td>
+<td data-label="Component cost">Average of CAPM <code class="formula">4% + 1.2 × 5.5% = 10.60%</code> and DDM <code class="formula">$2/$25 + 2.4% = 10.40%</code>, giving 10.50%</td>
+<td data-label="Contribution to WACC">6.30%</td>
+</tr>
+<tr>
+<th scope="row">Total</th>
+<td data-label="Weight">100%</td>
+<td data-label="Component cost"></td>
+<td data-label="Contribution to WACC"><mark class="answer">8.45%</mark></td>
+</tr>
+</tbody></table></div>
+<aside class="margin-note"><p><strong>Common Mistake</strong> <mark>Apply the debt tax adjustment once.</mark></p></aside>
+</article>
+<article class="entry" id="page-11"><h3 class="entry-title">WACC and Project Decisions</h3><h4>Use the hurdle in a project decision</h4>
+<ul>
+<li><strong>Net present value (NPV)</strong> is the value of future project cash flows today minus the initial cost. For regular end-of-period cash flows, use <code class="formula">=NPV(hurdle,future_cash_flows)+initial_cash_flow</code> with the initial outlay entered as a negative number. A positive NPV adds value, zero just earns the hurdle, and negative NPV falls short. For a same-risk acquisition with level cash flows forever starting in year 1, their PV is <code class="formula">annual cash flow/WACC</code> before subtracting the purchase price.</li>
+<li><strong>Internal rate of return (IRR)</strong> is the discount rate that makes NPV zero. Enter the initial outlay and all later cash flows in <code class="formula">=IRR(all_cash_flows)</code>. For a conventional independent project with an initial outlay followed by inflows, IRR above the appropriate hurdle clears the screen.</li>
+</ul>
+<h4>Summary</h4>
+<p>Use market values for weights and apply the tax adjustment to debt once. A higher hurdle lowers NPV when future cash inflows stay fixed. IRR stays the same because it comes from the cash flows. Using more lower-cost debt can reduce WACC if costs stay fixed. If increased borrowing raises investors’ required returns, recalculate both the weights and the costs.</p>
+<h4>Revision questions</h4>
+<ol>
+<li>In the EMT example, why is the debt cost 4.50% before it goes into the weighted average? Why is its contribution 1.35%?</li>
+<li>What would you recheck if the quoted market value of the common shares rose while the value of debt and preferred stayed fixed?</li>
+<li>Why does the initial outlay sit outside Excel’s <code>NPV</code> function and inside its <code>IRR</code> function?</li>
+<li>A project is riskier than the company’s usual projects. What should you reconsider before comparing its IRR with the company’s WACC?</li>
+<li>If the discount rate rises while conventional project cash flows stay fixed, what happens to NPV and IRR?</li>
+</ol>
+<figure class="sketch" data-sketch="project-line">
+<figcaption>Project cash flows</figcaption>
+<canvas width="700" height="170" role="img" aria-label="Discount future cash flows back to period 0 at the hurdle rate. The initial outlay occurs in period 0." hidden></canvas>
+<pre class="diagram-source" aria-label="Discount future cash flows back to period 0 at the hurdle rate. The initial outlay occurs in period 0.">  Initial outlay             Future cash flows
+        ↓                     ↓       ↓       ↓
+        0 ─────────────────── 1 ───── 2 ───── 3
+        ←──────── Discount at the hurdle ────┘</pre>
+</figure>
+
+<aside class="margin-note"><p><strong>Exam Tip</strong> <mark>IRR includes the initial outlay.</mark></p></aside>
+</article></section>
+    <section class="chapter sheet" id="problem-sets" aria-labelledby="problem-sets-title">
+      <header class="chapter-head"><h2 id="problem-sets-title">Problem Sets</h2></header>
+      <p class="practice-intro">Choose a topic to begin. Each set gives you feedback as you work.</p>
+      <div class="practice-grid">
+      <a class="set-link" href="bus210-final-exam-problem-sets-mockup.html#TVM-application-title">
+        <span class="set-chapters">Chapters 4–5</span>
+        <h3 class="set-name">Time Value of Money</h3>
+        <span class="set-desc">Present and future value, annuities, and loans.</span>
+        <span class="set-action">25 practice questions <span aria-hidden="true">↗</span></span>
+      </a>
+<a class="set-link" href="bus210-final-exam-problem-sets-mockup.html#Bonds-application-title">
+        <span class="set-chapters">Chapter 7</span>
+        <h3 class="set-name">Bonds</h3>
+        <span class="set-desc">Bond prices, yields, and interest-rate changes.</span>
+        <span class="set-action">25 practice questions <span aria-hidden="true">↗</span></span>
+      </a>
+<a class="set-link" href="bus210-final-exam-problem-sets-mockup.html#Equities-application-title">
+        <span class="set-chapters">Chapters 8–10</span>
+        <h3 class="set-name">Equity</h3>
+        <span class="set-desc">Stock valuation, risk, return, and CAPM.</span>
+        <span class="set-action">25 practice questions <span aria-hidden="true">↗</span></span>
+      </a>
+<a class="set-link" href="bus210-final-exam-problem-sets-mockup.html#WACC-application-title">
+        <span class="set-chapters">Chapter 11</span>
+        <h3 class="set-name">WACC</h3>
+        <span class="set-desc">Cost of capital and project decisions.</span>
+        <span class="set-action">25 practice questions <span aria-hidden="true">↗</span></span>
+      </a>
+      </div>
+    </section>
+    <div class="end"><a href="#top">↑ Back to top</a></div>
+  </main>
+</div>
+<script>(() => {
+  const blue='#285084', red='#a22737'
+  const pen=getComputedStyle(document.documentElement).getPropertyValue('--pen')
+  const renderers={
+    'tvm-line': (g) => {
+      const slots=[.08,.29,.50,.71,.92]
+      g.arrow(.05,.43,.965,.43)
+      slots.forEach((x,i)=>{g.tick(x,.43);g.label(String(i),x,.53)})
+      g.label('Today',.08,.71);g.label('Compounding',.5,.26)
+      g.arrow(.88,.72,.22,.72,red);g.label('Discounting',.55,.91)
+    },
+    'bond-line': (g) => {
+      const slots=[.055,.198,.341,.484,.627,.770,.913]
+      g.arrow(.035,.50,.98,.50)
+      slots.forEach((x,i)=>{
+        g.tick(x,.50);g.label(String(i),x,.61)
+        if(i>0)g.label(i===6?'$25 + $1,000':'$25',i===6?.884:x,.28,i===6?red:blue,g.small)
+      })
+      g.label('Today',.055,.83);g.label('Coupon periods',.56,.83)
+    },
+    'bond-curve': (g) => {
+      g.arrow(.12,.78,.12,.12);g.arrow(.12,.78,.94,.78)
+      g.label('Bond price',.16,.15,blue,g.small,'left')
+      g.label('Required yield',.95,.94,blue,g.small,'right')
+      g.curve(.22,.21,.35,.48,.55,.65,.86,.68)
+      g.label('Higher yield',.78,.31,red,g.small)
+      g.arrow(.80,.40,.80,.61,red)
+    },
+    'capm-flow': (g) => {
+      const items=[[.18,'Market risk premium','6.5%'],[.5,'Multiply by beta','1.2'],[.82,'Add risk-free rate','4.5%']]
+      for (const [x, title, value] of items) {g.label(title,x,.26,red,g.small);g.label(value,x,.52)}
+      g.arrow(.27,.48,.40,.48);g.arrow(.60,.48,.72,.48)
+      g.underline(.22,.87,.78,.87)
+      g.label('Required return = 12.30%',.5,.83,blue,g.large)
+    },
+    'dividend-line': (g) => {
+      const ticks=[[.10,'Year 0','$18.78'],[.63,'Year 3','$25.00'],[.91,'Year 4','First $0.50']]
+      g.arrow(.045,.44,.98,.44)
+      for(const [x,date,cash] of ticks){g.tick(x,.44);g.label(date,x,.56);g.label(cash,x,.26,x===.10?red:blue)}
+      g.arrow(.63,.76,.12,.76,red);g.label('Discount three years',.39,.93)
+    },
+    'project-line': (g) => {
+      const slots=[.11,.37,.62,.88]
+      g.arrow(.055,.45,.97,.45)
+      slots.forEach((x,i)=>{g.tick(x,.45);g.label(String(i),x,.58)})
+      g.label('Initial outlay',.12,.25,red,g.small)
+      g.label('Future cash flows',.62,.25)
+      g.arrow(.88,.76,.13,.76,red);g.label('Discount at the hurdle',.51,.93)
+    }
+  }
+
+  function render(figure){
+    const canvas=figure.querySelector('canvas'), fallback=figure.querySelector('pre')
+    const ctx=canvas.getContext('2d')
+    if(!ctx) return
+    canvas.hidden=false
+    const {width:w,height:h}=canvas.getBoundingClientRect()
+    if (w<=0 || h<=0){canvas.hidden=true;return}
+    const dpr=Math.min(devicePixelRatio||1,2)
+    canvas.width=w*dpr;canvas.height=h*dpr
+    ctx.scale(dpr,dpr)
+    ctx.lineJoin='round';ctx.lineCap='round'
+    const pt=(x,y)=>[x*w,y*h]
+    const stroke=(points,color,width=1.55)=>{
+      ctx.beginPath();ctx.strokeStyle=color;ctx.lineWidth=width
+      for(const [i,p] of points.entries()) (i?ctx.lineTo(...p):ctx.moveTo(...p))
+      ctx.stroke()
+    }
+    const g={
+      small:w<380?12:16,large:w<380?18:22,
+      arrow(a,b,c,d,color=blue){
+        const [x,y]=pt(a,b),[ex,ey]=pt(c,d)
+        stroke([[x,y],[(x+ex)/2,(y+ey)/2+.56],[ex,ey]],color)
+        const r=Math.atan2(ey-y,ex-x)
+        stroke([[ex-7*Math.cos(r-.56),ey-7*Math.sin(r-.56)],[ex,ey],[ex-7*Math.cos(r+.56),ey-7*Math.sin(r+.56)]],color)
+      },
+      tick(x,y){
+        const [px,py]=pt(x,y)
+        stroke([[px-.3,py-5],[px+.2,py+5]],blue)
+      },
+      label(text,x,y,color=blue,size=(w<380?13:18),align='center'){
+        ctx.font=`700 ${size}px ${pen}`;ctx.fillStyle=color;ctx.textAlign=align;ctx.textBaseline='middle'
+        const [px,py]=pt(x,y)
+        const half=ctx.measureText(text).width/2
+        ctx.fillText(text,align==='center'?Math.min(w-half-2,Math.max(half+2,px)):px,py)
+      },
+      curve(x,y,a,b,c,d,e,f){
+        ctx.beginPath();ctx.strokeStyle=blue;ctx.lineWidth=2
+        ctx.moveTo(...pt(x,y));ctx.bezierCurveTo(...pt(a,b),...pt(c,d),...pt(e,f));ctx.stroke()
+      },
+      underline(a,b,c,d){stroke([pt(a,b),pt((a+c)/2,b+.01),pt(c,d)],red,1.4)}
+    }
+    const renderer=renderers[figure.dataset.sketch]
+    if(!renderer) return
+    renderer(g)
+    fallback.hidden=true
+  }
+  const figures=[...document.querySelectorAll('.sketch')]
+  const draw=()=>figures.forEach(render)
+  if(document.fonts) document.fonts.ready.then(draw)
+  else draw()
+  let frame
+  addEventListener('resize',()=>{ cancelAnimationFrame(frame);frame=requestAnimationFrame(draw) })
+  addEventListener('hashchange',setCurrent)
+  addEventListener('beforeprint',draw)
+  function setCurrent(){
+    const hash=location.hash
+    document.querySelectorAll('.contents a').forEach(link=>{
+      if(link.hash===hash)link.setAttribute('aria-current','location')
+      else link.removeAttribute('aria-current')
+    })
+  }
+  setCurrent()
+})()
+</script>
+</body>
+</html>

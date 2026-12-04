@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BUS210 Final Exam Review</title>
+    
+    <style>
+        :root {
+            --navy:      #0a1628;
+            --navy-mid:  #112240;
+            --navy-card: #0d1f3c;
+            --gold:      #c9a84c;
+            --gold-light:#e8c96d;
+            --ice:       #d6e4f0;
+            --muted:     #a8b8cc;
+            --white:     #ffffff;
+            --teal:      #3eb8a8;
+            --green:     #4caf7d;
+            --red:       #e05757;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: linear-gradient(160deg, #0a1628 0%, #112240 60%, #0d1f3c 100%);
+            min-height: 100vh;
+            color: var(--ice);
+            background-attachment: fixed;
+        }
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(201,168,76,0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(201,168,76,0.03) 1px, transparent 1px);
+            background-size: 48px 48px;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .page-wrap {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 24px 80px;
+        }
+        .hero {
+            text-align: center;
+            padding: 48px 0 40px;
+            border-bottom: 2px solid var(--gold);
+            margin-bottom: 40px;
+        }
+        .hero-eyebrow {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.72rem;
+            letter-spacing: 0.18em;
+            color: var(--gold);
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 5vw, 3rem);
+            color: var(--white);
+            line-height: 1.15;
+            margin-bottom: 12px;
+        }
+        .hero p { color: var(--muted); font-size: 0.95rem; max-width: 520px; margin: 0 auto; }
+        .tabs { display: flex; gap: 8px; margin-bottom: 32px; flex-wrap: wrap; }
+        .tab-link {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.8rem;
+            letter-spacing: 0.05em;
+            padding: 10px 20px;
+            border: 1px solid rgba(201,168,76,0.3);
+            border-radius: 6px;
+            background: transparent;
+            color: var(--muted);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .tab-link:hover { border-color: var(--gold); color: var(--gold-light); background: rgba(201,168,76,0.06); }
+        .tab-link.active { background: var(--gold); border-color: var(--gold); color: var(--navy); font-weight: 600; }
+        .tab-content { display: none; }
+        .section-label {
+            font-family: 'DM Mono', monospace;
+            font-size: 0.68rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 16px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid rgba(201,168,76,0.2);
+        }
+        .problem-card {
+            background: var(--navy-mid);
+            border: 1px solid rgba(201,168,76,0.18);
+            border-radius: 10px;
+            padding: 24px 28px;
+            margin-bottom: 20px;
+            transition: border-color 0.2s;
+        }
+        .problem-card:hover { border-color: rgba(201,168,76,0.4); }
+        .problem-card h3 { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--white); margin-bottom: 12px; }
+        .problem-card p { color: var(--ice); line-height: 1.65; margin-bottom: 12px; font-size: 0.95rem; }
+        .problem-card strong { color: var(--gold-light); }
+        .problem-card ul { margin: 8px 0 0 18px; color: var(--ice); font-size: 0.92rem; line-height: 1.8; }
+        .sub-problem {
+            background: rgba(10,22,40,0.5);
+            border-radius: 6px;
+            padding: 14px 16px;
+            margin-top: 14px;
+            border-left: 3px solid var(--gold);
+        }
+        .sub-problem p { margin-top: 6px; margin-bottom: 6px; }
+        .self-check-section {
+            margin-top: 40px;
+            background: linear-gradient(135deg, rgba(62,184,168,0.06) 0%, rgba(17,34,64,0.8) 100%);
+            border: 1px solid rgba(62,184,168,0.25);
+            border-radius: 12px;
+            padding: 28px;
+        }
+        .self-check-header { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+        .self-check-header h2 { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: var(--teal); }
+        .self-check-sub {
+            color: var(--muted);
+            font-size: 0.88rem;
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid rgba(62,184,168,0.15);
+        }
+        .quiz-card {
+            background: var(--navy-card);
+            border: 1px solid rgba(62,184,168,0.12);
+            border-radius: 10px;
+            padding: 20px 22px;
+            margin-bottom: 16px;
+        }
+        .quiz-q { font-size: 0.95rem; color: var(--ice); line-height: 1.6; margin-bottom: 14px; font-weight: 500; }
+        .quiz-opts { display: flex; flex-direction: column; gap: 8px; }
+        .quiz-opt {
+            padding: 10px 14px;
+            border: 1px solid rgba(201,168,76,0.2);
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.88rem;
+            color: var(--ice);
+            background: rgba(255,255,255,0.02);
+            transition: all 0.18s ease;
+            line-height: 1.5;
+        }
+        .quiz-opt:hover:not(.locked) { border-color: var(--gold); background: rgba(201,168,76,0.07); color: var(--white); }
+        .quiz-opt.correct { border-color: var(--green); background: rgba(76,175,125,0.12); color: var(--white); }
+        .quiz-opt.incorrect { border-color: var(--red); background: rgba(224,87,87,0.1); color: var(--muted); text-decoration: line-through; }
+        .quiz-opt.locked { cursor: default; }
+        .quiz-feedback { display: none; margin-top: 12px; padding: 10px 14px; border-radius: 6px; font-size: 0.85rem; line-height: 1.55; }
+        .quiz-feedback.show { display: block; }
+        .quiz-feedback.correct-fb { background: rgba(76,175,125,0.1); border-left: 3px solid var(--green); color: #a8e6cf; }
+        .quiz-feedback.incorrect-fb { background: rgba(224,87,87,0.08); border-left: 3px solid var(--red); color: #f5a8a8; }
+        .score-bar { display: flex; align-items: center; gap: 10px; margin-top: 20px; padding-top: 16px; border-top: 1px solid rgba(62,184,168,0.15); }
+        .score-label { font-family: 'DM Mono', monospace; font-size: 0.75rem; color: var(--muted); letter-spacing: 0.08em; }
+        .score-badge { font-family: 'DM Mono', monospace; font-size: 0.8rem; color: var(--teal); background: rgba(62,184,168,0.1); border: 1px solid rgba(62,184,168,0.3); border-radius: 20px; padding: 3px 12px; }
+        .reset-btn { margin-left: auto; font-family: 'DM Mono', monospace; font-size: 0.73rem; letter-spacing: 0.06em; color: var(--muted); background: transparent; border: 1px solid rgba(168,184,204,0.25); border-radius: 4px; padding: 4px 12px; cursor: pointer; transition: all 0.18s; }
+        .reset-btn:hover { color: var(--ice); border-color: var(--muted); }
+        @media (max-width: 600px) {
+            .tabs { gap: 6px; }
+            .tab-link { font-size: 0.73rem; padding: 8px 14px; }
+            .problem-card { padding: 18px; }
+            .self-check-section { padding: 20px 16px; }
+        }
+
+        .application-jump { display: inline-block; color: var(--gold-light); margin-bottom: 18px; font-size: 0.9rem; }
+        .application-practice .quiz-opt { display: block; width: 100%; text-align: left; font: inherit; font-size: 0.9rem; min-height: 44px; }
+        .application-practice .quiz-opt.incorrect { text-decoration: none; }
+        .application-practice .quiz-feedback { display: block; white-space: pre-line; }
+        .application-practice .quiz-feedback:empty { margin: 0; padding: 0; }
+        .application-practice .score-bar { flex-wrap: wrap; margin: 0 0 20px; padding: 0; border: 0; }
+        .application-practice .reset-btn { min-height: 44px; }
+        .application-jump:focus-visible,
+        .application-practice :focus-visible { outline: 2px solid var(--gold-light); outline-offset: 3px; }
+    
+        .back-to-notes { display:inline-block; margin:14px 0; padding:8px 11px; color:var(--ink,#18333f); background:#fcf6e1; border-radius:5px; font-weight:600; }
+        .application-practice h2 { scroll-margin-top:18px; }
+    </style>
+</head>
+<body>
+<div class="page-wrap">
+    <a class="back-to-notes" href="bus210-final-exam-review-landing-mockup.html#problem-sets">← Back to notebook and problem sets</a>
+
+    <div class="hero">
+        <div class="hero-eyebrow">Endicott College · BUS210 · Introduction to Finance</div>
+        <h1>☀️ Final Exam Review</h1>
+        <p>The first problems will be done in-class with  Professor Evitts. Test yourself with the self-check questions at the bottom of each section.</p>
+    </div>
+
+    <div class="tabs">
+        <button class="tab-link active" data-topic="TVM" onclick="openGroup(event,'TVM')">⏳ TVM</button>
+        <button class="tab-link" data-topic="Bonds" onclick="openGroup(event,'Bonds')">📜 Bonds</button>
+        <button class="tab-link" data-topic="Equities" onclick="openGroup(event,'Equities')">📈 Equities</button>
+        <button class="tab-link" data-topic="WACC" onclick="openGroup(event,'WACC')">💼 WACC</button>
+    </div>
+
+    <!-- ═══════════════ TVM (Ch. 4 & 5) ═══════════════ -->
+    <div id="TVM" class="tab-content" style="display:block;">
+        <a class="application-jump" href="#TVM-application-title">Jump to TVM Application Practice ↓</a>
+        <div class="section-label">📋 In-Class Problems · Ch. 4 &amp; 5</div>
+
+        <div class="problem-card">
+            <h3>TVM #1: Retirement Savings</h3>
+            <p><strong>The Question:</strong> You are 35 years old and starting to plan for retirement. You have $10,000 to roll over from an old job and you plan to add $500 every month. If you earn an 8.00% return, how much will you have in 30 years?</p>
+            <strong>Problem Data:</strong>
+            <ul>
+                <li>Current Starting Amount (PV): $10,000</li>
+                <li>Monthly Savings (PMT): $500</li>
+                <li>Annual Interest Rate: 8.00%</li>
+                <li>Time: 30 years</li>
+                <li>Compounding: Monthly</li>
+            </ul>
+        </div>
+
+        <div class="problem-card">
+            <h3>TVM #2: Car Loan Monthly Payment</h3>
+            <p><strong>The Question:</strong> You bought a new car for $25,000. You are paying it off over 5 years with an 8.00% APR. What is your monthly payment?</p>
+            <strong>Problem Data:</strong>
+            <ul>
+                <li>Loan Amount (PV): $25,000</li>
+                <li>Annual Rate (APR): 8.00%</li>
+                <li>Term: 5 Years (60 months)</li>
+                <li>Compounding: Monthly</li>
+            </ul>
+        </div>
+
+        <div class="problem-card">
+            <h3>TVM #3: Calculating Time (n)</h3>
+            <p><strong>The Question:</strong> How long does it take $5,000 to grow to $10,000 at a 9.00% annual APR?</p>
+            <strong>Problem Data:</strong>
+            <ul>
+                <li>Starting Amount (PV): $5,000</li>
+                <li>Ending Amount (FV): $10,000</li>
+                <li>Annual Rate (I/Y): 9.00%</li>
+                <li>Compounding: Annual</li>
+            </ul>
+        </div>
+
+        <div class="self-check-section">
+            <div class="self-check-header"><span style="font-size:1.5rem;">🧠</span><h2>Self-Check: Go Further</h2></div>
+            <p class="self-check-sub">Finished the class problems? Try these on your own — Ch. 4 &amp; 5 concepts. Click any answer for instant feedback.</p>
+
+            <div class="quiz-card" id="tvm-q1">
+                <div class="quiz-q">1. 💰 You invest $3,000 today at 6% compounded annually. What is the future value after 8 years?</div>
+                <div class="quiz-opts">
+                    <div class="quiz-opt" onclick="answer('tvm-q1',this,false,'This is simple interest: $3,000 + ($3,000 × 0.06 × 8). With compounding you earn interest on your interest each year, so the result is higher.')">A. $4,440.00</div>
+                    <div class="quiz-opt" onclick="answer('tvm-q1',this,true,'Correct! FV = $3,000 × (1.06)^8 = $3,000 × 1.5938 = $4,781.53. Compounding grows your money faster than simple interest because each year\'s interest becomes part of the base.')">B. $4,781.53</div>
+                    <div class="quiz-opt" onclick="answer('tvm-q1',this,false,'Check your exponent. (1.06)^8 = 1.5938, not a larger number. Make sure you are raising 1.06 to the 8th power, not multiplying 1.06 by 8.')">C. $5,210.44</div>
+                    <div class="quiz-opt" onclick="answer('tvm-q1',this,false,'$6,000 would double your money, which requires roughly 12 years at 6%. For 8 years, try: $3,000 × (1.06)^8.')">D. $6,000.00</div>
+                </div>
+                <div class="quiz-feedback" id="tvm-q1-fb"></div>
+            </div>
+
+            <div class="quiz-card" id="tvm-q2">
+                <div class="quiz-q">2. 🏠 A mortgage lender offers a $180,000 loan at 7.20% APR for 30 years with monthly payments. Which Excel PMT formula is correct?</div>
+                <div class="quiz-opts">
+                    <div class="quiz-opt" onclick="answer('tvm-q2',this,false,'Using 7.20% as the rate treats it as an annual period — but payments are monthly. You must divide the rate by 12 and multiply nper by 12.')">A. =PMT(7.20%, 30, -180000, 0)</div>
+                    <div class="quiz-opt" onclick="answer('tvm-q2',this,false,'nper=360 is right, but rate must be the monthly rate: 7.20%/12 = 0.60%. Entering 7.20% with monthly periods wildly overstates the interest charge.')">B. =PMT(7.20%, 360, -180000, 0)</div>
+                    <div class="quiz-opt" onclick="answer('tvm-q2',this,true,'Correct! =PMT(7.20%/12, 30*12, -180000, 0) → rate = 0.60%/month, nper = 360 months, pv = -$180,000, fv = 0. This gives a monthly payment of about $1,222.72.')">C. =PMT(7.20%/12, 30*12, -180000, 0)</div>
+                    <div class="quiz-opt" onclick="answer('tvm-q2',this,false,'This formula has pv and fv swapped and uses the wrong rate. PV is the loan amount (negative, entered as cash received), and FV is 0 because the loan is fully paid off.')">D. =PMT(7.20%/12, 30*12, 0, 180000)</div>
+                </div>
+                <div class="quiz-feedback" id="tvm-q2-fb"></div>
+            </div>
+
+            <div class="quiz-card" id="tvm-q3">
+                <div class="quiz-q">3. 🏡 You need $20,000 in 6 years for a house down payment. The account earns 4.5% compounded annually. How much must you deposit today?</div>
+                <div class="quiz-opts">
+                    <div class="quiz-opt" onclick="answer('tvm-q3',this,false,'$14,667 applies simple interest. Use the compound present value formula: PV = FV / (1 + r)^n.')">A. $14,667.00</div>
+                    <div class="quiz-opt" onclick="answer('tvm-q3',this,false,'Close, but recheck. (1.045)^6 = 1.3023. PV = $20,000 / 1.3023. Try recalculating.')">B. $16,250.00</div>
+                    <div class="quiz-opt" onclick="answer('tvm-q3',this,true,'Correct! PV = $20,000 / (1.045)^6 = $20,000 / 1.3023 = $15,357.13. Deposit that today and it grows to exactly $20,000 in 6 years.')">C. $15,357.13</div>
+                    <div class="quiz-opt" onclick="answer('tvm-q3',this,false,'Too low. At 4.5% for 6 years the growth factor is only about 1.30, not 2.0. Recalculate: $20,000 / (1.045)^6.')">D. $10,000.00</div>
+                </div>
+                <div class="quiz-feedback" id="tvm-q3-fb"></div>
+            </div>
+
+            <div class="quiz-card" id="tvm-q4">
+                <div class="quiz-q">4. 📉 Which statement best describes the relationship between present value and the discount rate?</div>
+                <div class="quiz-opts">
+                    <div class="quiz-opt" onclick="answer('tvm-q4',this,false,'Backwards. In PV = FV / (1+r)^n, a higher r makes the denominator larger, which makes PV smaller.')">A. As the discount rate increases, present value increases</div>
+                    <div class="quiz-opt" onclick="answer('tvm-q4',this,true,'Correct! PV and the discount rate are inversely related. A higher rate means future cash flows are worth less today — you could earn more elsewhere, so you pay less for future money.')">B. As the discount rate increases, present value decreases</div>
+                    <div class="quiz-opt" onclick="answer('tvm-q4',this,false,'The discount rate is one of the most powerful drivers of present value. Even small changes in the rate can produce large swings in PV, especially over long time horizons.')">C. The discount rate has no effect on present value</div>
+                    <div class="quiz-opt" onclick="answer('tvm-q4',this,false,'The relationship is always inverse and does not depend on the time period. Higher rate always means lower PV.')">D. The relationship depends on the time period</div>
+                </div>
+                <div class="quiz-feedback" id="tvm-q4-fb"></div>
+            </div>
+
+            <div class="quiz-card" id="tvm-q5">
+                <div class="quiz-q">5. ⏱️ How long does it take $8,000 to grow to $12,000 at a 5% annual interest rate? (Use Excel's NPER function to solve.)</div>
+                <div class="quiz-opts">
+                    <div class="quiz-opt" onclick="answer('tvm-q5',this,false,'At 5% money doubles in roughly 14 years. A 50% gain ($8k to $12k) takes less time than that. Try in Excel: =NPER(5%, 0, -8000, 12000)')">A. 5.27 years</div>
+                    <div class="quiz-opt" onclick="answer('tvm-q5',this,true,'Correct! =NPER(5%, 0, -8000, 12000) = 8.31 years. PV is entered as negative (cash out) and FV as positive (cash in). You can also calculate directly: =LN(12000/8000)/LN(1.05).')">B. 8.31 years</div>
+                    <div class="quiz-opt" onclick="answer('tvm-q5',this,false,'Too long. A 50% gain at 5% takes about 8 years. Try in Excel: =NPER(5%, 0, -8000, 12000).')">C. 10.47 years</div>
+                    <div class="quiz-opt" onclick="answer('tvm-q5',this,false,'14 years would nearly double your money. You only need a 50% increase, which takes about 8 years at 5%.')">D. 14.21 years</div>
+                </div>
+                <div class="quiz-feedback" id="tvm-q5-fb"></div>
+            </div>
+
+            <div class="quiz-card" id="tvm-q6">
+                <div class="quiz-q">6. 🔄 A lottery pays $5,000 per year for 10 years starting one year from today. The discount rate is 7%. What is the present value of this annuity?</div>
+                <div class="quiz-opts">
+                    <div class="quiz-opt" onclick="answer('tvm-q6',this,false,'$50,000 is the undiscounted total (10 × $5,000). You must discount future cash flows — money received later is worth less than money today.')">A. $50,000.00</div>
+                    <div class="quiz-opt" onclick="answer('tvm-q6',this,false,'Slightly off. In Excel: =PV(7%, 10, -5000, 0). The annuity factor for 7% / 10 years is 7.0236.')">B. $32,150.00</div>
+                    <div class="quiz-opt" onclick="answer('tvm-q6',this,true,'Correct! In Excel: =PV(7%, 10, -5000, 0) = $35,117.91. Rate = 7%, nper = 10, pmt = -$5,000 (cash received), fv = 0.')">C. $35,117.91</div>
+                    <div class="quiz-opt" onclick="answer('tvm-q6',this,false,'Too high. At 7% the annuity factor for 10 years is 7.0236. Multiply: $5,000 × 7.0236 = $35,117.91.')">D. $40,388.27</div>
+                </div>
+                <div class="quiz-feedback" id="tvm-q6-fb"></div>
+            </div>
+
+            <div class="quiz-card" id="tvm-q7">
+                <div class="quiz-q">7. 💳 You carry a $4,500 credit card balance at 18% APR (monthly compounding) and make no payments for 2 years. How much do you owe?</div>
+                <div class="quiz-opts">
+                    <div class="quiz-opt" onclick="answer('tvm-q7',this,false,'$6,120 applies simple interest: $4,500 × (1 + 0.18 × 2). Credit cards compound monthly, so the true amount is higher.')">A. $6,120.00</div>
+                    <div class="quiz-opt" onclick="answer('tvm-q7',this,true,'Correct! Monthly rate = 18%/12 = 1.5%, N = 24. FV = $4,500 × (1.015)^24 = $4,500 × 1.4295 = $6,432.81. This is why carrying a balance is so expensive.')">B. $6,432.81</div>
+                    <div class="quiz-opt" onclick="answer('tvm-q7',this,false,'Recheck your monthly rate. 18% APR / 12 = 1.5% per month. FV = $4,500 × (1.015)^24.')">C. $7,290.00</div>
+                    <div class="quiz-opt" onclick="answer('tvm-q7',this,false,'Too low. The monthly rate is 1.5% for 24 periods. Try: $4,500 × (1.015)^24.')">D. $5,400.00</div>
+                </div>
+                <div class="quiz-feedback" id="tvm-q7-fb"></div>
+            </div>
+
+            <div class="quiz-card" id="tvm-q8">
+                <div class="quiz-q">8. 🎓 You borrow $35,000 in student loans at 5.5% APR, repaid over 10 years with monthly payments. What is your monthly payment?</div>
+                <div class="quiz-opts">
+                    <div class="quiz-opt" onclick="answer('tvm-q8',this,false,'$291.67 simply divides the loan by 120 and ignores interest entirely. In Excel: =PMT(5.5%/12, 10*12, -35000, 0).')">A. $291.67</div>
+                    <div class="quiz-opt" onclick="answer('tvm-q8',this,false,'Close but not quite. Make sure your rate is monthly: 5.5%/12. In Excel: =PMT(5.5%/12, 10*12, -35000, 0).')">B. $358.42</div>
+                    <div class="quiz-opt" onclick="answer('tvm-q8',this,true,'Correct! =PMT(5.5%/12, 10*12, -35000, 0) = $379.84. Rate = 5.5%/12 per month, nper = 120 months, pv = -$35,000. Over 10 years you repay about $45,581 — that is $10,581 in total interest.')">C. $379.84</div>
+                    <div class="quiz-opt" onclick="answer('tvm-q8',this,false,'Too high. In Excel: =PMT(5.5%/12, 10*12, -35000, 0). Make sure rate = 5.5%/12 and nper = 120.')">D. $412.55</div>
+                </div>
+                <div class="quiz-feedback" id="tvm-q8-fb"></div>
+            </div>
+
+            <div class="quiz-card" id="tvm-q9">
+                <div class="quiz-q">9. 🏦 Which account earns the MOST interest in one year on a $10,000 deposit, all else equal?</div>
+                <div class="quiz-opts">
+                    <div class="quiz-opt" onclick="answer('tvm-q9',this,false,'Annual compounding adds interest only once per year — the least frequent of these options. More frequent compounding always earns more.')">A. 6% compounded annually</div>
+                    <div class="quiz-opt" onclick="answer('tvm-q9',this,false,'Quarterly beats annual (4x per year vs. 1x), but there are still more frequent options here.')">B. 6% compounded quarterly</div>
+                    <div class="quiz-opt" onclick="answer('tvm-q9',this,false,'Monthly compounding (12x per year) beats quarterly, but daily compounding is even more frequent.')">C. 6% compounded monthly</div>
+                    <div class="quiz-opt" onclick="answer('tvm-q9',this,true,'Correct! More frequent compounding always produces a higher effective annual rate (EAR). Daily compounding gives EAR = (1 + 0.06/365)^365 - 1 = 6.183%, the highest of the four. The more often interest is added to the balance, the more interest you earn on your interest.')">D. 6% compounded daily</div>
+                </div>
+                <div class="quiz-feedback" id="tvm-q9-fb"></div>
+            </div>
+
+            <div class="quiz-card" id="tvm-q10">
+                <div class="quiz-q">10. ♾️ A perpetuity pays $800 per year forever, starting one year from now. If the discount rate is 8%, what is the present value?</div>
+                <div class="quiz-opts">
+                    <div class="quiz-opt" onclick="answer('tvm-q10',this,false,'$6,400 would be correct for a cash flow of $512 (8% of $6,400). Check: PV = C / r = $800 / 0.08.')">A. $6,400.00</div>
+                    <div class="quiz-opt" onclick="answer('tvm-q10',this,true,'Correct! PV of a perpetuity = C / r = $800 / 0.08 = $10,000. Even though payments go on forever, the present value converges to a finite number because distant payments are discounted to near-zero.')">B. $10,000.00</div>
+                    <div class="quiz-opt" onclick="answer('tvm-q10',this,false,'$16,000 implies a 5% rate ($800 / 0.05). The rate here is 8%, so PV = $800 / 0.08 = $10,000.')">C. $16,000.00</div>
+                    <div class="quiz-opt" onclick="answer('tvm-q10',this,false,'A perpetuity has infinite payments but a FINITE present value. The formula is simply C / r. Discounting shrinks those far-future payments to nearly nothing.')">D. Infinite — it pays forever, so PV is infinite</div>
+                </div>
+                <div class="quiz-feedback" id="tvm-q10-fb"></div>
+            </div>
+
+            <div class="score-bar">
+                <span class="score-label">YOUR SCORE</span>
+                <span class="score-badge" id="tvm-score">0 / 10</span>
+                <button class="reset-btn" onclick="resetSection('tvm',10)">↺ Reset</button>
+            </div>
+        </div>
+        <section class="self-check-section application-practice" id="TVM-application" aria-labelledby="TVM-application-title">
+            <div class="self-check-header">
+                <h2 id="TVM-application-title" tabindex="-1">TVM Application Practice</h2>
+            </div>
+            <p class="self-check-sub">Choose one answer per question for immediate feedback. Reset the set to try again.</p>
+            <noscript><p>Enable JavaScript to answer the practice questions and see feedback.</p></noscript>
+        </section>
+    </div><!-- end TVM -->
+
+    <!-- ═══════════════ BONDS (Ch. 7) ═══════════════ -->
+    <div id="Bonds" class="tab-content">
+        <a class="application-jump" href="#Bonds-application-title">Jump to Bonds Application Practice ↓</a>
+        <div class="section-label">📋 In-Class Problems · Ch. 7</div>
+
+        <div class="problem-card">
+            <h3>Bond #1: Zero-Coupon Bond</h3>
+            <p><strong>The Question:</strong> Calculate the dollar bond value of a zero-coupon bond that matures in 10 years if the market interest rate is 7.50%.</p>
+            <ul>
+                <li>Years to Maturity: 10</li>
+                <li>Market Rate: 0.00%</li>
+                <li>Compounding: Semiannual</li>
+                <li>Par Value: $1,000</li>
+            </ul>
+        </div>
+
+        <div class="problem-card">
+            <h3>Bond #2: Coupon Bond and Total Return</h3>
+            <p><strong>The Question:</strong> A 15-year bond with semi-annual coupon payments and a 6.00% coupon rate is currently valued at $1,000.</p>
+            <ul>
+                <li>What is the initial yield on the bond?</li>
+                <li>After receiving the first coupon payment, you sell the bond at a yield of 5.00%. What is the price?</li>
+                <li>Calculate the capital gain, interest earned, total dollar return, and total percentage return.</li>
+            </ul>
+            <strong>Problem Data:</strong>
+            <ul>
+                <li>Coupon Rate: 6.00% · Par: $1,000 · Term: 15 years · Semiannual</li>
+            </ul>
+        </div>
+
+        <div class="problem-card">
+            <h3>Bond #3: Municipal Bond Yields &amp; Taxable Equivalent</h3>
+            <p><strong>The Question:</strong> A 4.50% coupon municipal bond has 15 years left to maturity and has a 5 year call. The bond price is 98.45%.</p>
+            <strong>Your Tasks:</strong>
+            <ul>
+                <li>Compute the bond's current yield and YTM.</li>
+                <li>Compute the taxable equivalent yield (36% tax bracket).</li>
+                <li>Compute the yield to call (YTC).</li>
+            </ul>
+        </div>
+
+        <div class="self-check-section">
+            <div class="self-check-header"><span style="font-size:1.5rem;">🧠</span><h2>Self-Check: Go Further</h2></div>
+            <p class="self-check-sub">Finished the class problems? Try these on your own — Ch. 7 concepts. Click any answer for instant feedback.</p>
+
+            <div class="quiz-card" id="bond-q1">
+                <div class="quiz-q">1. 📜 A bond has a 5% coupon rate and is priced above par (at a premium). Which statement about its YTM is true?</div>
+                <div class="quiz-opts">
+                    <div class="quiz-opt" onclick="answer('bond-q1',this,false,'When a bond trades at a premium, investors are paying MORE than par. This drives the effective yield DOWN, not up.')">A. YTM is greater than the coupon rate</div>
+                    <div class="quiz-opt" onclick="answer('bond-q1',this,false,'YTM equals the coupon rate only when the bond trades exactly at par. Any premium or discount changes this.')">B. YTM equals the coupon rate</div>
+                    <div class="quiz-opt" onclick="answer('bond-q1',this,true,'Correct! A bond at a premium has a YTM below its coupon rate. The investor pays extra upfront, reducing the effective yield. Price and yield always move in opposite directions.')">C. YTM is less than the coupon rate</div>
+                    <div class="quiz-opt" onclick="answer('bond-q1',this,false,'The premium/discount vs. YTM relationship is definitive. Premium always means YTM is below the coupon rate.')">D. The relationship cannot be determined</div>
+                </div>
+                <div class="quiz-feedback" id="bond-q1-fb"></div>
+            </div>
+
+            <div class="quiz-card" id="bond-q2">
+                <div class="quiz-q">2. 📉 A bond has a $1,000 par value, a 7% annual coupon, and 5 years to maturity. If market interest rates rise to 9%, what happens to the bond's price?</div>
+                <div class="quiz-opts">
+                    <div class="quiz-opt" onclick="answer('bond-q2',this,false,'Bond prices and interest rates move in OPPOSITE directions. When rates rise above the coupon rate, the bond becomes less attractive and its price falls.')">A. The price rises above $1,000</div>
+                    <div class="quiz-opt" onclick="answer('bond-q2',this,false,'The price stays at par only when market rate = coupon rate. Since the market rate (9%) exceeds the coupon (7%), this bond must sell at a discount.')">B. The price stays at $1,000</div>
+                    <div class="quiz-opt" onclick="answer('bond-q2',this,true,'Correct! When market rates exceed the coupon rate, the bond trades at a discount. Discounting the cash flows at 9% gives a price of about $922.21 — below the $1,000 par value.')">C. The price falls below $1,000 to about $922</div>
+                    <div class="quiz-opt" onclick="answer('bond-q2',this,false,'Bond price changes are perfectly predictable from the rate/coupon relationship. When rates rise, prices fall.')">D. The price change is unpredictable</div>
+                </div>
+                <div class="quiz-feedback" id="bond-q2-fb"></div>
+            </div>
+
+            <div class="quiz-card" id="bond-q3">
+                <div class="quiz-q">3. 🏛️ An investor in the 32% tax bracket is comparing a municipal bond yielding 4.2% to a corporate bond. What taxable equivalent yield (TEY) makes them equal?</div>
+                <div class="quiz-opts">
+                    <div class="quiz-opt" onclick="answer('bond-q3',this,false,'4.20% is the raw muni yield — you have not yet applied the tax benefit. Use: TEY = Muni yield / (1 - tax rate).')">A. 4.20%</div>
+                    <div class="quiz-opt" onclick="answer('bond-q3',this,false,'Check your denominator. (1 - 0.32) = 0.68. TEY = 4.2% / 0.68. Try recalculating.')">B. 5.54%</div>
+                    <div class="quiz-opt" onclick="answer('bond-q3',this,true,'Correct! TEY = 4.2% / (1 - 0.32) = 4.2% / 0.68 = 6.18%. A corporate bond must yield at least 6.18% before tax to beat this muni for a 32% bracket investor.')">C. 6.18%</div>
+                    <div class="quiz-opt" onclick="answer('bond-q3',this,false,'Too high. The denominator is (1 - 0.32) = 0.68. Recalculate: 4.2% / 0.68 = 6.18%.')">D. 7.50%</div>
+                </div>
+                <div class="quiz-feedback" id="bond-q3-fb"></div>
+            </div>
+
+            <div class="quiz-card" id="bond-q4">
+                <div class="quiz-q">4. ⚖️ A bond has a $1,000 par value, an 8% annual coupon, and is priced at $950. What is the current yield?</div>
+                <div class="quiz-opts">
+                    <div class="quiz-opt" onclick="answer('bond-q4',this,false,'8.00% is the coupon rate, not the current yield. Current yield uses the actual market price: Annual Coupon / Current Price.')">A. 8.00%</div>
+                    <div class="quiz-opt" onclick="answer('bond-q4',this,true,'Correct! Current Yield = $80 / $950 = 8.42%. Because the bond trades at a discount, the current yield exceeds the coupon rate.')">B. 8.42%</div>
+                    <div class="quiz-opt" onclick="answer('bond-q4',this,false,'Check the formula. Annual coupon = $1,000 × 8% = $80. Current yield = $80 / $950 = 8.42%.')">C. 9.50%</div>
+                    <div class="quiz-opt" onclick="answer('bond-q4',this,false,'7.60% would come from dividing by a price above par. The current price is $950, below par.')">D. 7.60%</div>
+                </div>
+                <div class="quiz-feedback" id="bond-q4-fb"></div>
+            </div>
+
+            <div class="quiz-card" id="bond-q5">
+                <div class="quiz-q">5. 🔑 What is the key difference between current yield and yield to maturity (YTM)?</div>
+                <div class="quiz-opts">
+                    <div class="quiz-opt" onclick="answer('bond-q5',this,false,'They are equal only when the bond trades at par. Premium or discount pricing causes them to diverge.')">A. They are always equal</div>
+                    <div class="quiz-opt" onclick="answer('bond-q5',this,false,'Current yield uses the actual market price (Annual Coupon / Price), not just the coupon rate.')">B. Current yield is based solely on the coupon rate</div>
+                    <div class="quiz-opt" onclick="answer('bond-q5',this,true,'Correct! Current yield = Annual Coupon / Price — it only measures current income. YTM accounts for all coupon payments, the return of principal at maturity, AND any capital gain or loss from buying at a premium or discount. YTM is the more complete measure.')">C. YTM accounts for all future cash flows including principal; current yield only measures annual income relative to price</div>
+                    <div class="quiz-opt" onclick="answer('bond-q5',this,false,'YTM is actually the more complex measure — it incorporates the time value of money and all cash flows to maturity.')">D. YTM is simpler and ignores the time value of money</div>
+                </div>
+                <div class="quiz-feedback" id="bond-q5-fb"></div>
+            </div>
+
+            <div class="quiz-card" id="bond-q6">
+                <div class="quiz-q">6. 🎯 A zero-coupon bond has a $1,000 par value, matures in 5 years, and has a YTM of 6% with semiannual compounding. What is its price today?</div>
+                <div class="quiz-opts">
+                    <div class="quiz-opt" onclick="answer('bond-q6',this,false,'$747.26 uses annual compounding: =PV(6%, 5, 0, -1000). For semiannual compounding, divide the rate by 2 and double the periods.')">A. $747.26</div>
+                    <div class="quiz-opt" onclick="answer('bond-q6',this,true,'Correct! Semiannual: =PV(6%/2, 5*2, 0, -1000) = $744.09. Rate = 3%/period, nper = 10 periods, pmt = 0 (no coupons), fv = -$1,000.')">B. $744.09</div>
+                    <div class="quiz-opt" onclick="answer('bond-q6',this,false,'$800 implies a lower rate. In Excel: =PV(6%/2, 5*2, 0, -1000) for semiannual compounding.')">C. $800.00</div>
+                    <div class="quiz-opt" onclick="answer('bond-q6',this,false,'Too low. The 6% YTM does not cut the price nearly in half over 5 years. Try: =PV(6%/2, 5*2, 0, -1000).')">D. $558.39</div>
+                </div>
+                <div class="quiz-feedback" id="bond-q6-fb"></div>
+            </div>
+
+            <div class="quiz-card" id="bond-q7">
+                <div class="quiz-q">7. 📆 A bond trades at a premium and can be called in 3 years at $1,050. Which yield measure is most important to an investor considering buying it?</div>
+                <div class="quiz-opts">
+                    <div class="quiz-opt" onclick="answer('bond-q7',this,false,'Current yield only captures annual income relative to price. It ignores the risk that the issuer calls the bond early and stops future coupon payments.')">A. Current yield, because it is the easiest to calculate</div>
+                    <div class="quiz-opt" onclick="answer('bond-q7',this,false,'YTM assumes the bond is held to maturity and never called. If the issuer calls early, you receive less than YTM predicts.')">B. YTM, because it accounts for all future cash flows</div>
+                    <div class="quiz-opt" onclick="answer('bond-q7',this,true,'Correct! Yield to call (YTC) is most relevant when a bond trades at a premium and early redemption is likely. Issuers call bonds when rates fall — right when reinvestment is hardest for you. Always compare YTM and YTC; whichever is lower is your worst-case yield.')">C. Yield to call (YTC), because the premium price signals early redemption is likely</div>
+                    <div class="quiz-opt" onclick="answer('bond-q7',this,false,'The coupon rate is fixed at issuance. It tells you nothing about current market attractiveness or call risk.')">D. Coupon rate, because it is fixed and predictable</div>
+                </div>
+                <div class="quiz-feedback" id="bond-q7-fb"></div>
+            </div>
+
+            <div class="quiz-card" id="bond-q8">
+                <div class="quiz-q">8. 📊 Two bonds have identical maturities and coupon rates but different credit ratings — one is AAA, the other is BB. Which has a higher YTM?</div>
+                <div class="quiz-opts">
+                    <div class="quiz-opt" onclick="answer('bond-q8',this,false,'AAA bonds have the highest credit quality and lowest default risk. Investors accept a lower yield in exchange for safety.')">A. The AAA bond, because higher quality means higher value</div>
+                    <div class="quiz-opt" onclick="answer('bond-q8',this,true,'Correct! The BB bond carries more default risk, so investors demand a higher yield (a credit spread) to compensate. This extra yield over safer bonds is the risk premium. Lower credit rating always means higher required yield.')">B. The BB bond, because investors demand a higher yield to compensate for default risk</div>
+                    <div class="quiz-opt" onclick="answer('bond-q8',this,false,'Credit ratings directly affect required yield. Identical coupon and maturity do not equalize YTMs when default risk differs.')">C. Both bonds have the same YTM since maturities and coupons are equal</div>
+                    <div class="quiz-opt" onclick="answer('bond-q8',this,false,'The credit quality / yield relationship is well established and consistent. Lower rating means higher required yield.')">D. It depends on prevailing interest rates</div>
+                </div>
+                <div class="quiz-feedback" id="bond-q8-fb"></div>
+            </div>
+
+            <div class="quiz-card" id="bond-q9">
+                <div class="quiz-q">9. 💱 You buy a 10-year, 5% annual coupon bond at par ($1,000). One year later market rates have fallen to 4% and you sell. Have you made a capital gain or a capital loss?</div>
+                <div class="quiz-opts">
+                    <div class="quiz-opt" onclick="answer('bond-q9',this,false,'When interest rates FALL, bond prices RISE. You bought at $1,000 and can now sell for more because your 5% coupon is now above the 4% market rate.')">A. A capital loss, because rates fell</div>
+                    <div class="quiz-opt" onclick="answer('bond-q9',this,true,'Correct! When market rates fall below the coupon rate, the bond trades at a premium. Your 5% coupon now looks better than the 4% market rate, so the price rises above $1,000. Selling higher than your purchase price is a capital gain.')">B. A capital gain, because the bond price rose as rates fell</div>
+                    <div class="quiz-opt" onclick="answer('bond-q9',this,false,'Market rates changed between when you bought and sold, so the price changed too. You did not sell at par.')">C. No gain or loss — you bought and sold at par</div>
+                    <div class="quiz-opt" onclick="answer('bond-q9',this,false,'The direction of the gain or loss is completely determined by which way rates moved. Rates fell, so prices rose, so you have a capital gain.')">D. Cannot be determined without knowing the exact selling price</div>
+                </div>
+                <div class="quiz-feedback" id="bond-q9-fb"></div>
+            </div>
+
+            <div class="quiz-card" id="bond-q10">
+                <div class="quiz-q">10. 📏 Why is a longer-maturity bond generally more price-sensitive to interest rate changes than a shorter-term bond?</div>
+                <div class="quiz-opts">
+                    <div class="quiz-opt" onclick="answer('bond-q10',this,false,'Longer-term bonds actually have HIGHER price sensitivity, not lower. More time to maturity means more exposure to rate changes.')">A. Longer-term bonds are less sensitive because more coupon payments cushion the effect</div>
+                    <div class="quiz-opt" onclick="answer('bond-q10',this,true,'Correct! With a longer maturity, more cash flows sit far in the future. Distant cash flows are discounted more heavily, so a change in the discount rate moves their present values by a larger percentage. This interest rate sensitivity is captured by the concept of duration.')">B. More distant cash flows are discounted more heavily, so a rate change moves their PV by a larger percentage</div>
+                    <div class="quiz-opt" onclick="answer('bond-q10',this,false,'Coupon size does affect sensitivity (lower coupon = higher duration), but it is not the primary reason maturity drives price sensitivity.')">C. Longer-term bonds have larger coupons that amplify rate sensitivity</div>
+                    <div class="quiz-opt" onclick="answer('bond-q10',this,false,'Price sensitivity is well understood and closely tied to maturity and duration. It is not random.')">D. Price sensitivity is random and unrelated to maturity</div>
+                </div>
+                <div class="quiz-feedback" id="bond-q10-fb"></div>
+            </div>
+
+            <div class="score-bar">
+                <span class="score-label">YOUR SCORE</span>
+                <span class="score-badge" id="bond-score">0 / 10</span>
+                <button class="reset-btn" onclick="resetSection('bond',10)">↺ Reset</button>
+            </div>
+        </div>
+        <section class="self-check-section application-practice" id="Bonds-application" aria-labelledby="Bonds-application-title">
+            <div class="self-check-header">
+                <h2 id="Bonds-application-title" tabindex="-1">Bonds Application Practice</h2>
+            </div>
+            <p class="self-check-sub">Choose one answer per question for immediate feedback. Reset the set to try again.</p>
+            <noscript><p>Enable JavaScript to answer the practice questions and see feedback.</p></noscript>
+        </section>
+    </div><!-- end Bonds -->
+
+    <!-- ═══════════════ EQUITIES (Ch. 8, 9, 10) ═══════════════ -->
+    <div id="Equities" class="tab-content">
+        <a class="application-jump" href="#Equities-application-title">Jump to Equity Application Practice ↓</a>
+        <div class="section-label">📋 In-Class Problems · Ch. 8, 9 &amp; 10</div>
+
+        <div class="problem-card">
+            <h3>Equity #1: Two-Stage Dividend Growth</h3>
+            <p><strong>The Question:</strong> A fast-growing firm recently paid a dividend of $0.50 per share. The dividend is expected to increase at 18.00% for the next 3 years. After that, growth will settle into a stable 10.00% rate indefinitely. If the required return is 12.00%, what is the stock's value today?</p>
+            <strong>Problem Data:</strong>
+            <ul>
+                <li>Recent Dividend (D0): $0.50</li>
+                <li>High Growth Rate (g1): 18.00% (for 3 years)</li>
+                <li>Stable Growth Rate (g2): 10.00% (forever after)</li>
+                <li>Discount Rate (r): 12.00%</li>
+            </ul>
+        </div>
+
+        <div class="problem-card">
+            <h3>Equity #2: Portfolio Beta &amp; CAPM</h3>
+            <p><strong>The Question:</strong> You have $30,000 to invest in Security A and Security B. You want your total portfolio to have a <strong>Beta of 1.60</strong>.</p>
+            <strong>Problem Data:</strong>
+            <ul>
+                <li><strong>Total Investment:</strong> $30,000</li>
+                <li><strong>Security A:</strong> Beta = 2.00, Price = $16.00</li>
+                <li><strong>Security B:</strong> Beta = 1.25, Price = $25.00</li>
+                <li><strong>Risk-Free Rate:</strong> 3.00% · <strong>Market Return:</strong> 12.00%</li>
+            </ul>
+        </div>
+
+        <div class="self-check-section">
+            <div class="self-check-header"><span style="font-size:1.5rem;">🧠</span><h2>Self-Check: Go Further</h2></div>
+            <p class="self-check-sub">Finished the class problems? Try these on your own — Ch. 8, 9 &amp; 10 concepts. Click any answer for instant feedback.</p>
+
+            <!-- Ch. 8 — Stock Valuation / DDM -->
+            <div class="quiz-card" id="eq-q1">
+                <div class="quiz-q">1. 🌱 (Ch. 8) A stock just paid a dividend of $2.00 (D0). Dividends grow at a constant 4% forever. The required return is 10%. What is the stock's price today using the Gordon Growth Model?</div>
+                <div class="quiz-opts">
+                    <div class="quiz-opt" onclick="answer('eq-q1',this,false,'$33.33 uses D0 instead of D1. The Gordon Growth Model always uses NEXT year\'s dividend: D1 = D0 × (1+g) = $2.00 × 1.04 = $2.08.')">A. $33.33</div>
+                    <div class="quiz-opt" onclick="answer('eq-q1',this,true,'Correct! D1 = $2.00 × 1.04 = $2.08. P0 = D1 / (r - g) = $2.08 / (0.10 - 0.04) = $2.08 / 0.06 = $34.67.')">B. $34.67</div>
+                    <div class="quiz-opt" onclick="answer('eq-q1',this,false,'Check your denominator. r - g = 10% - 4% = 6% = 0.06. Subtract the growth rate from the required return.')">C. $14.86</div>
+                    <div class="quiz-opt" onclick="answer('eq-q1',this,false,'Recalculate: D1 = $2.00 × 1.04 = $2.08. P0 = $2.08 / (0.10 - 0.04) = $2.08 / 0.06.')">D. $52.00</div>
+                </div>
+                <div class="quiz-feedback" id="eq-q1-fb"></div>
+            </div>
+
+            <div class="quiz-card" id="eq-q2">
+                <div class="quiz-q">2. 📊 (Ch. 8) In the Gordon Growth Model, what happens to the stock price if the growth rate (g) increases while the required return (r) stays constant?</div>
+                <div class="quiz-opts">
+                    <div class="quiz-opt" onclick="answer('eq-q2',this,false,'A higher g increases D1 AND shrinks the denominator (r - g). Both effects push the price UP, not down.')">A. The stock price decreases</div>
+                    <div class="quiz-opt" onclick="answer('eq-q2',this,true,'Correct! In P0 = D1 / (r - g), a higher g increases D1 and shrinks the denominator. Both effects raise the stock price. This explains why high-growth firms command high P/E ratios.')">B. The stock price increases</div>
+                    <div class="quiz-opt" onclick="answer('eq-q2',this,false,'Growth rate affects both the numerator and denominator. Any change in g has a meaningful and predictable effect on price.')">C. The stock price stays the same</div>
+                    <div class="quiz-opt" onclick="answer('eq-q2',this,false,'The DDM is a precise formula. A higher g unambiguously raises the stock price when r is held constant.')">D. The effect cannot be determined</div>
+                </div>
+                <div class="quiz-feedback" id="eq-q2-fb"></div>
+            </div>
+
+            <div class="quiz-card" id="eq-q3">
+                <div class="quiz-q">3. 🚫 (Ch. 8) The Gordon Growth Model breaks down when the growth rate (g) approaches or exceeds the required return (r). Why?</div>
+                <div class="quiz-opts">
+                    <div class="quiz-opt" onclick="answer('eq-q3',this,false,'Dividends can grow faster than inflation and the model still works — as long as g stays meaningfully below r. The issue is purely mathematical.')">A. Dividends can only grow as fast as inflation</div>
+                    <div class="quiz-opt" onclick="answer('eq-q3',this,false,'Timing of dividends is not the issue. The problem occurs in the denominator of the formula.')">B. The formula requires dividends to be paid immediately</div>
+                    <div class="quiz-opt" onclick="answer('eq-q3',this,true,'Correct! When g approaches r, the denominator (r - g) approaches zero, sending the calculated price toward infinity. No real stock is worth infinite money. The DDM only works when g is sustainably below r.')">C. The denominator (r - g) approaches zero, making the price explode toward infinity</div>
+                    <div class="quiz-opt" onclick="answer('eq-q3',this,false,'Requiring a constant g is a limitation, but the specific breakdown occurs when g is too close to r — not simply because growth is constant.')">D. The model requires a constant growth rate, which is unrealistic</div>
+                </div>
+                <div class="quiz-feedback" id="eq-q3-fb"></div>
+            </div>
+
+            <div class="quiz-card" id="eq-q4">
+                <div class="quiz-q">4. 💼 (Ch. 8) A company currently pays no dividend but is expected to start paying $3.00 per share at the end of year 4. After that, dividends grow at 5% forever. The required return is 12%. What is the stock worth today?</div>
+                <div class="quiz-opts">
+                    <div class="quiz-opt" onclick="answer('eq-q4',this,false,'$42.86 is the terminal value at year 3: P3 = D4/(r-g) = $3.00/0.07. You still need to discount it back 3 years to today.')">A. $42.86</div>
+                    <div class="quiz-opt" onclick="answer('eq-q4',this,false,'$27.24 incorrectly treats D4 as if it is at the END of a 4-year horizon, discounting back 4 years. Because $3.00 is the FIRST dividend (at year 4), the GGM terminal value is priced at year 3. Discount back 3 years.')">B. $27.24</div>
+                    <div class="quiz-opt" onclick="answer('eq-q4',this,true,'Correct! Step 1 — terminal value one period before the first dividend: P3 = D4/(r-g) = $3.00/0.07 = $42.857. Step 2 — discount back 3 years: P0 = $42.857/(1.12)^3 = $30.50. In Excel: =PV(12%, 3, 0, -(3/0.07)).')">C. $30.50</div>
+                    <div class="quiz-opt" onclick="answer('eq-q4',this,false,'$25.43 would require discounting back 4 periods instead of 3. The GGM prices the stream ONE period before the first dividend, which here is year 3, not year 4.')">D. $25.43</div>
+                </div>
+                <div class="quiz-feedback" id="eq-q4-fb"></div>
+            </div>
+
+            <!-- Ch. 9 — Beta, CAPM -->
+            <div class="quiz-card" id="eq-q5">
+                <div class="quiz-q">5. ⚡ (Ch. 9) A stock has a beta of 1.5. The risk-free rate is 3% and the expected market return is 11%. Using CAPM, what is the expected return?</div>
+                <div class="quiz-opts">
+                    <div class="quiz-opt" onclick="answer('eq-q5',this,false,'11% is just the market return. CAPM adjusts for the stock\'s beta: E(r) = Rf + Beta × (Rm - Rf).')">A. 11.00%</div>
+                    <div class="quiz-opt" onclick="answer('eq-q5',this,false,'Check your market risk premium. (Rm - Rf) = 11% - 3% = 8%. Multiply by beta and add the risk-free rate.')">B. 19.50%</div>
+                    <div class="quiz-opt" onclick="answer('eq-q5',this,true,'Correct! E(r) = 3% + 1.5 × (11% - 3%) = 3% + 12% = 15%. Beta > 1 means this stock is riskier than the market and demands a higher expected return.')">C. 15.00%</div>
+                    <div class="quiz-opt" onclick="answer('eq-q5',this,false,'16.5% = Beta × Rm = 1.5 × 11%. You must subtract the risk-free rate BEFORE multiplying by beta.')">D. 16.50%</div>
+                </div>
+                <div class="quiz-feedback" id="eq-q5-fb"></div>
+            </div>
+
+            <div class="quiz-card" id="eq-q6">
+                <div class="quiz-q">6. 🎯 (Ch. 9) A stock has a beta of 0.6. How would you describe it relative to the overall market?</div>
+                <div class="quiz-opts">
+                    <div class="quiz-opt" onclick="answer('eq-q6',this,false,'Beta greater than 1 means more volatile than the market. A beta of 0.6 is below 1.')">A. More volatile than the market</div>
+                    <div class="quiz-opt" onclick="answer('eq-q6',this,false,'Beta = 1 means the stock moves exactly with the market. A beta of 0.6 moves less than the market.')">B. Equally volatile as the market</div>
+                    <div class="quiz-opt" onclick="answer('eq-q6',this,true,'Correct! Beta of 0.6 means the stock moves about 60% as much as the market. If the market rises 10%, this stock is expected to rise about 6%. These are called defensive stocks — utilities and consumer staples are common examples.')">C. Less volatile than the market — a defensive stock</div>
+                    <div class="quiz-opt" onclick="answer('eq-q6',this,false,'A negative beta is extremely rare and means the stock moves opposite to the market. A beta of 0.6 is positive — just below-market volatility.')">D. Negatively correlated with the market</div>
+                </div>
+                <div class="quiz-feedback" id="eq-q6-fb"></div>
+            </div>
+
+            <div class="quiz-card" id="eq-q7">
+                <div class="quiz-q">7. 🏗️ (Ch. 9) You build a portfolio: 40% in Stock X (beta=2.0) and 60% in Stock Y (beta=0.5). What is the portfolio beta?</div>
+                <div class="quiz-opts">
+                    <div class="quiz-opt" onclick="answer('eq-q7',this,false,'1.25 averages the betas equally without using the portfolio weights. Portfolio beta is a WEIGHTED average: each beta is multiplied by its position\'s weight.')">A. 1.25</div>
+                    <div class="quiz-opt" onclick="answer('eq-q7',this,true,'Correct! Portfolio Beta = (0.40 × 2.0) + (0.60 × 0.5) = 0.80 + 0.30 = 1.10. Always weight each beta by its share of the total investment.')">B. 1.10</div>
+                    <div class="quiz-opt" onclick="answer('eq-q7',this,false,'2.50 sums the betas without weighting. Portfolio beta = (0.40 × 2.0) + (0.60 × 0.5).')">C. 2.50</div>
+                    <div class="quiz-opt" onclick="answer('eq-q7',this,false,'0.80 is only Stock X\'s contribution (0.40 × 2.0). You still need to add Stock Y\'s contribution: 0.60 × 0.5 = 0.30.')">D. 0.80</div>
+                </div>
+                <div class="quiz-feedback" id="eq-q7-fb"></div>
+            </div>
+
+            <!-- Ch. 10 — Diversification -->
+            <div class="quiz-card" id="eq-q8">
+                <div class="quiz-q">8. 🎲 (Ch. 10) Which type of risk can be eliminated through diversification?</div>
+                <div class="quiz-opts">
+                    <div class="quiz-opt" onclick="answer('eq-q8',this,false,'Systematic risk affects ALL assets simultaneously — recessions, rate changes, inflation. No amount of diversification removes market-wide forces.')">A. Systematic risk (market risk)</div>
+                    <div class="quiz-opt" onclick="answer('eq-q8',this,true,'Correct! Unsystematic (firm-specific) risk is unique to individual companies — a product recall, an executive scandal, a factory fire. When you hold many different stocks, good news for one offsets bad news for another, and these risks cancel out.')">B. Unsystematic risk (firm-specific risk)</div>
+                    <div class="quiz-opt" onclick="answer('eq-q8',this,false,'Interest rate risk is systematic — it affects all bonds and rate-sensitive assets at once. It cannot be diversified away.')">C. Interest rate risk</div>
+                    <div class="quiz-opt" onclick="answer('eq-q8',this,false,'Inflation risk is systematic — it broadly affects all assets. Holding more stocks does not protect you from rising prices.')">D. Inflation risk</div>
+                </div>
+                <div class="quiz-feedback" id="eq-q8-fb"></div>
+            </div>
+
+            <div class="quiz-card" id="eq-q9">
+                <div class="quiz-q">9. 📉 (Ch. 10) As you add more randomly selected stocks to a portfolio, what happens to total portfolio risk?</div>
+                <div class="quiz-opts">
+                    <div class="quiz-opt" onclick="answer('eq-q9',this,false,'Adding more stocks reduces risk initially as unsystematic risks cancel out. Total risk does not increase with diversification.')">A. Total risk increases because there are more positions to monitor</div>
+                    <div class="quiz-opt" onclick="answer('eq-q9',this,false,'Total risk does decline as you add stocks, but it cannot reach zero. Systematic (market) risk always remains no matter how many stocks you hold.')">B. Total risk decreases all the way to zero with enough stocks</div>
+                    <div class="quiz-opt" onclick="answer('eq-q9',this,true,'Correct! As you add stocks, unsystematic risk diversifies away and total risk falls. It levels off at the systematic risk floor — roughly once you hold 20-30 well-diversified stocks. Market risk tied to beta cannot be removed through diversification.')">C. Total risk decreases and levels off at the systematic risk floor — market risk cannot be diversified away</div>
+                    <div class="quiz-opt" onclick="answer('eq-q9',this,false,'The benefits of diversification are well established. Adding stocks reliably reduces unsystematic risk and lowers total portfolio volatility.')">D. Total risk stays constant because individual stock risks offset each other completely</div>
+                </div>
+                <div class="quiz-feedback" id="eq-q9-fb"></div>
+            </div>
+
+            <div class="quiz-card" id="eq-q10">
+                <div class="quiz-q">10. 🔗 (Ch. 10) Two assets have a correlation of -1.0. What does this mean for a portfolio holding both?</div>
+                <div class="quiz-opts">
+                    <div class="quiz-opt" onclick="answer('eq-q10',this,false,'Correlation of -1.0 means the assets move in perfectly OPPOSITE directions. Combining them REDUCES risk dramatically — it does not amplify it.')">A. The portfolio has maximum risk because the assets amplify each other</div>
+                    <div class="quiz-opt" onclick="answer('eq-q10',this,false,'Zero correlation means the assets are unrelated and provide partial diversification. A correlation of -1.0 is much stronger — perfect opposite movement.')">B. The assets are unrelated and provide no diversification benefit</div>
+                    <div class="quiz-opt" onclick="answer('eq-q10',this,true,'Correct! Perfect negative correlation (-1.0) is the ideal diversification scenario. At the right weights, the movements cancel out completely and portfolio risk can be reduced to zero. In practice, perfect -1.0 correlations are extremely rare in real markets.')">C. Portfolio risk can be reduced to zero at the right weights — perfect negative correlation is the best diversification scenario possible</div>
+                    <div class="quiz-opt" onclick="answer('eq-q10',this,false,'Assets with correlation of +1.0 always move together and provide no diversification benefit. Correlation of -1.0 is the opposite — they move in opposite directions.')">D. The assets always move together, offering no diversification benefit</div>
+                </div>
+                <div class="quiz-feedback" id="eq-q10-fb"></div>
+            </div>
+
+            <div class="score-bar">
+                <span class="score-label">YOUR SCORE</span>
+                <span class="score-badge" id="eq-score">0 / 10</span>
+                <button class="reset-btn" onclick="resetSection('eq',10)">↺ Reset</button>
+            </div>
+        </div>
+        <section class="self-check-section application-practice" id="Equities-application" aria-labelledby="Equities-application-title">
+            <div class="self-check-header">
+                <h2 id="Equities-application-title" tabindex="-1">Equity Application Practice</h2>
+            </div>
+            <p class="self-check-sub">Choose one answer per question for immediate feedback. Reset the set to try again.</p>
+            <noscript><p>Enable JavaScript to answer the practice questions and see feedback.</p></noscript>
+        </section>
+    </div><!-- end Equities -->
+
+    <!-- ═══════════════ WACC ═══════════════ -->
+    <div id="WACC" class="tab-content">
+        <a class="application-jump" href="#WACC-application-title">Jump to WACC Application Practice ↓</a>
+        <div class="section-label">📋 In-Class Problems · WACC</div>
+
+        <div class="problem-card">
+            <h3>WACC #1: Acquisition &amp; Perpetuity Valuation</h3>
+            <p><strong>The Question:</strong> Big Firm is considering buying Small Firm. The acquisition is expected to generate perpetual after-tax cash flows of $30,000 per year beginning next year. What is the Big Firm's WACC?  What is the most the firm can pay for the project today  and still earn its required return?</p>
+            <strong>Problem Data:</strong>
+            <ul>
+                <li>Annual Cash Flow (C): $30,000</li>
+                <li>Cost of Equity (Re): 15.00%</li>
+                <li>After-Tax Cost of Debt (Rd): 5.00%</li>
+                <li>Capital Structure: 30% Debt / 70% Equity</li>
+            </ul>
+        </div>
+
+        <div class="problem-card">
+            <h3>WACC #2: Cost of Equity (CAPM)</h3>
+            <p><strong>The Question:</strong> Based upon the information below, what is IBM Corp's cost of equity using retained earnings?</p>
+            <strong>Problem Data:</strong>
+            <ul>
+                <li>Market Price: $50.00</li>
+                <li>Beta: 1.15</li>
+                <li>Risk-Free Rate: 5.00%</li>
+                <li>Expected Market Return: 15.00%</li>
+            </ul>
+        </div>
+
+        <div class="problem-card">
+            <h3>WACC #3: Comprehensive Cost of Capital</h3>
+            <p><strong>The Question:</strong> A firm is analyzing its capital structure to determine its WACC. Calculate the cost of all capital types. Use the average of CAPM and CGM for the cost of common equity.</p>
+            <div class="sub-problem">
+                <strong>Part A: Cost of Debt</strong>
+                <p>20-year, 7.00% semiannual coupon bonds, par $1,000, currently sell for $1,050. Tax rate: 21.00%.</p>
+                <ul><li>Calculate the after-tax cost of debt.</li></ul>
+            </div>
+            <div class="sub-problem">
+                <strong>Part B: Cost of Preferred Stock</strong>
+                <p>Annual dividend $5.00, current price $52.00 per share.</p>
+                <ul><li>Calculate the cost of preferred stock (r<sub>p</sub>).</li></ul>
+            </div>
+            <div class="sub-problem">
+                <strong>Part C: Cost of Equity</strong>
+                <p>D1 = $3.00, price = $45.00, flotation costs = 7.00%, beta = 1.40, g = 5.00%, Rf = 4.00%, Rm = 10.00%.</p>
+                <ul><li>Calculate the cost of common stock with flotation costs. Average CAPM & CGM with flotation for final cost of equity. (r<sub>e</sub>).</li></ul>
+            </div>
+            <div class="sub-problem" style="border-left: 3px solid #e05757;">
+                <strong>Part D: The Final WACC</strong>
+                <p>Target capital structure: 25,000 Bonds, 250,000 Preferred Stock shares, 2,500,000 Common Equity shares outstanding (after issueing new shares).</p>
+                <ul><li><strong>Calculate the WACC.</strong></li></ul>
+            </div>
+        </div>
+        <section class="self-check-section application-practice" id="WACC-application" aria-labelledby="WACC-application-title">
+            <div class="self-check-header">
+                <h2 id="WACC-application-title" tabindex="-1">WACC Application Practice</h2>
+            </div>
+            <p class="self-check-sub">Choose one answer per question for immediate feedback. Reset the set to try again.</p>
+            <noscript><p>Enable JavaScript to answer the practice questions and see feedback.</p></noscript>
+        </section>
+    </div><!-- end WACC -->
+
+</div><!-- end page-wrap -->
+
+<script>
+// Fall 2026 BUS210 application practice. Each options entry is [label, misconception feedback];
+// the correct option has only a label. The answer is its zero-based index.
+// TVM: Chapters 4–5 Excel guides and Time Value of Money Equations FA26 classroom demo.
+// Bonds: Chapter 7 and Bond Valuation - Fall 2026 classroom demo.
+// Equity: Chapters 8–10 and Equity Valuation Calculations classroom demo.
+// WACC: Chapter 11, Capital Budgeting demo, WACC Explorer, and Bay State project lab.
+const applicationQuestions = {
+    TVM: [
+        {"prompt": "Harbor Studio can invest $6,000 at 5% compounded annually for three years. How much of the ending balance is interest?", "options": [["$900.00", "That is simple interest on the original deposit."], ["$945.75"], ["$300.00", "That is the first year’s interest only."], ["$6,945.75", "That is the full ending balance."]], "answer": 1, "explanation": "The ending balance is $6,000 × 1.05³ = $6,945.75. Subtract the $6,000 deposit."},
+        {"prompt": "A museum needs $18,000 in four years. Its reserve account earns 6% compounded annually. What deposit today will fund the expense?", "options": [["$16,981.13", "That discounts the expense for just one year."], ["$22,724.59", "That compounds the expense forward instead of discounting it."], ["$18,000.00", "That ignores the interest the reserve earns."], ["$14,257.69"]], "answer": 3, "explanation": "Discount the single future payment for four years. $18,000 ÷ 1.06⁴ = $14,257.69."},
+        {"prompt": "A shop can take a $12,000 rebate today or $13,500 exactly two years from now. At an 8% annual discount rate, which has the greater present value?", "options": [["$12,000 today"], ["$13,500 in two years, because its face amount is larger", "The cash flows occur on different dates."], ["They are equal, because the extra $1,500 covers 8% each year", "Two years of compounding at 8% require more than $1,500 on $12,000."], ["The timing is irrelevant because both are rebates", "Timing affects present value regardless of the cash flow label."]], "answer": 0, "explanation": "The delayed rebate is worth $13,500 ÷ 1.08² = $11,574.07 today, less than the immediate rebate."},
+        {"prompt": "A club has $4,000 today and adds $1,000 at the end of year 2. What is the balance at the end of year 3 if it earns 5% annually?", "options": [["$5,788.13", "That grows both deposits for three years."], ["$5,680.50"], ["$5,630.50", "That leaves the second deposit uninvested for its final year."], ["$5,512.50", "That grows the full $5,000 for two years."]], "answer": 1, "explanation": "The first amount grows for three years and the second for one. $4,000 × 1.05³ + $1,000 × 1.05 = $5,680.50."},
+        {"prompt": "A saver wants to turn $9,000 into $12,000 in four years with one deposit and annual compounding. Which Excel formula returns the required annual rate?", "options": [["=RATE(4,0,9000,12000)", "The initial outflow and later inflow need opposite signs."], ["=RATE(4,0,-9000,12000)"], ["=RATE(4,-9000,0,12000)", "That treats $9,000 as a recurring payment."], ["=RATE(12,0,-9000,12000)", "The four-year horizon gives four annual periods."]], "answer": 1, "explanation": "There are four periods, zero recurring payments, one cash outflow today and one cash inflow at the end."},
+        {"prompt": "At 8% compounded annually, how many years does Excel return for tripling one deposit with no additional contributions?", "options": [["About 9.00 years", "The rule of 72 estimates a doubling time."], ["About 37.50 years", "Dividing 3 by 8% does not solve an exponential growth equation."], ["About 14.27 years"], ["About 25.00 years", "This uses simple growth of 8% per year to gain 200%."]], "answer": 2, "explanation": "Solve 1.08ⁿ = 3, or use =NPER(8%,0,-1,3). The result is about 14.27 annual periods."},
+        {"prompt": "Two credit unions quote the same 12% APR. One compounds monthly and one annually. What is the effective annual rate at the monthly-compounding credit union?", "options": [["12.00%", "That is the stated APR."], ["12.68%"], ["1.00%", "That is the monthly periodic rate."], ["13.00%", "Adding 1% to the APR does not capture compounding."]], "answer": 1, "explanation": "Use (1 + 0.12 ÷ 12)¹² − 1 = 12.68%. Monthly interest earns interest within the year."},
+        {"prompt": "A CD advertises a 6.09% effective annual rate and compounds monthly. What monthly rate is closest for an Excel TVM calculation?", "options": [["0.508%", "That directly divides the effective rate by 12."], ["0.494%"], ["6.090%", "That is the effective rate for a full year."], ["0.061%", "That changes decimal places without converting the period."]], "answer": 1, "explanation": "(1.0609)^(1/12) − 1 is about 0.494%. It is the rate that compounds to 6.09% over 12 months."},
+        {"prompt": "A photographer deposits $2,000 at the end of each year for four years into an account earning 4%. What will the account hold right after the fourth deposit?", "options": [["$8,832.65", "That assumes deposits at the beginning of each year."], ["$8,000.00", "That ignores the interest on the first three deposits."], ["$7,259.79", "That is the present value of the deposits."], ["$8,492.93"]], "answer": 3, "explanation": "The deposits compound for three, two, one and zero years. =FV(4%,4,-2000) returns $8,492.93."},
+        {"prompt": "The same 36 monthly lease payments can start today or one month from today. Which schedule costs more in present-value terms at a positive monthly discount rate?", "options": [["The schedule that starts next month", "Waiting one month discounts every payment for one additional period."], ["Both cost the same because the total paid is equal", "Equal totals can have different present values when timing differs."], ["The schedule that starts today"], ["It depends on the amount of the payment", "Any positive payment moves in the same direction when shifted earlier."]], "answer": 2, "explanation": "Every payment in an annuity due arrives one period sooner. The ordinary-annuity PV multiplied by 1 + the monthly rate gives the annuity-due PV."},
+        {"prompt": "A scholarship will pay $3,500 at the beginning of each of the next five years, with the first payment today. Which formula calculates its value today at 6%?", "options": [["=PV(6%,5,-3500,0,0)", "Type 0 puts the first payment at the end of year 1."], ["=PV(6%,5,0,-3500,1)", "That discounts a single $3,500 amount."], ["=PV(6%,5,-3500,0,1)"], ["=FV(6%,5,-3500,0,1)", "That values the payments at the end, at the end of year 5."]], "answer": 2, "explanation": "The type argument of 1 puts the first annual payment today. The payment is negative so the calculated value is positive."},
+        {"prompt": "An equipment lease charges $2,400 at the end of each year for three years plus a $5,000 buyout at the end of year 3. What is the present cost at 7%?", "options": [["$10,379.85"], ["$6,298.36", "That leaves out the buyout."], ["$11,298.36", "That includes the buyout at its undiscounted value."], ["$12,200.00", "That adds the nominal payments without discounting."]], "answer": 0, "explanation": "Add the PV of the three $2,400 payments ($6,298.36) and the PV of the single $5,000 buyout ($4,081.49)."},
+        {"prompt": "A deal pays $1,500 at the end of years 4, 5 and 6. If you use the ordinary annuity formula to value the three payments as one amount, on what date is that value measured?", "options": [["End of year 3"], ["End of year 4", "That date contains the first payment."], ["End of year 6", "That is the last payment date."], ["Today", "The annuity formula by itself does not account for the three-year deferral."]], "answer": 0, "explanation": "An ordinary annuity’s PV is one period before its first payment. Discount the end-of-year-3 value for three more years to reach today."},
+        {"prompt": "A neighborhood arts fund needs $2,400 per year forever, beginning next year. If the fund earns 6% annually, what principal must it have today?", "options": [["$2,264", "That discounts only the first payment."], ["$144", "That multiplies the payment by the rate instead of dividing."], ["$42,400", "Adding the first payment on top counts it twice."], ["$40,000"]], "answer": 3, "explanation": "A level perpetuity starting next year has value $2,400 ÷ 0.06 = $40,000."},
+        {"prompt": "A garden endowment will pay $4,000 next year and grow its payment 2% each year forever. The discount rate is 7%. What is the endowment worth today?", "options": [["$57,143", "That values a level perpetuity and ignores growth."], ["$81,600", "That grows the first payment a second time."], ["$44,444", "That adds growth to the discount rate."], ["$80,000"]], "answer": 3, "explanation": "The growing perpetuity is worth $4,000 ÷ (0.07 − 0.02). The $4,000 is already next year’s payment."},
+        {"prompt": "A café borrows $24,000 at a 6% APR for four years with end-of-month payments and no balloon balance. Which Excel formula returns a positive monthly payment amount?", "options": [["=PMT(6%,4*12,-24000)", "That uses 6% as a monthly rate."], ["=PMT(6%/12,4,-24000)", "That pays the loan over four months."], ["=PMT(6%/12,4*12,-24000,0,1)", "That puts the first payment at the time the loan is issued."], ["=PMT(6%/12,4*12,-24000)"]], "answer": 3, "explanation": "The rate is per month and there are 48 payments. A negative PV yields a positive payment quote."},
+        {"prompt": "A $20,000 loan carries a 9% APR with monthly payments. The first payment is $500. How much of it reduces principal?", "options": [["$150", "That is the interest portion."], ["$500", "Part of the payment first covers interest."], ["$19,650", "That is the ending balance, after a $350 principal reduction."], ["$350"]], "answer": 3, "explanation": "The first month’s interest is $20,000 × (0.09 ÷ 12) = $150. The remaining $350 reduces principal."},
+        {"prompt": "On a fixed-rate, fully amortizing loan with level monthly payments, what normally happens to the principal portion as payments continue?", "options": [["It rises as the balance falls"], ["It stays constant because the payment stays constant", "The same payment can contain different amounts of principal and interest."], ["It falls because interest rises over time", "The loan balance declines, so the periodic interest charge declines."], ["It remains zero until the last payment", "A fully amortizing loan pays down principal over its term."]], "answer": 0, "explanation": "Interest is the periodic rate times the outstanding balance. As interest falls, more of each fixed payment goes toward principal."},
+        {"prompt": "A bank lends $8,000. The borrower enters the borrowing as +$8,000 in Excel PMT and gets a negative monthly payment. What does that sign tell the borrower?", "options": [["The payments are cash outflows"], ["The borrower earns a negative interest rate", "The sign represents direction of cash flow."], ["The loan balance is below zero", "The balance and the cash-flow direction are different quantities."], ["The formula needs an annuity-due setting", "The type argument controls timing, not the sign convention."]], "answer": 0, "explanation": "The borrower receives the loan and pays it back. Excel represents those cash flows with opposite signs."},
+        {"prompt": "Two fully amortizing loans have the same balance and fixed positive monthly rate. Compared with repaying over 36 months, what does choosing 60 months do?", "options": [["Lowers the monthly payment and raises total interest"], ["Raises both the payment and total interest", "Spreading the balance across more months lowers the required payment."], ["Lowers both the payment and total interest", "Smaller payments do not imply a lower total cost over more months."], ["Changes the payment and leaves total interest equal", "The term changes how long the balance accrues interest."]], "answer": 0, "explanation": "More payments spread the principal over longer, but the balance stays outstanding longer and accumulates more interest."},
+        {"prompt": "A student deposits $500 at each year-end for six years, earning 5% annually. After the sixth deposit, the student leaves the balance untouched for four more years. How should the student find the year-10 balance?", "options": [["Use a 10-payment annuity", "There are only six deposits."], ["Discount the year-6 balance four years", "The requested valuation date is later, so move the balance forward."], ["Find the annuity FV at year 6, then compound it four years"], ["Compound the $500 deposit four years and add $3,000", "That fails to grow each of the first six deposits for its own time in the account."]], "answer": 2, "explanation": "The year-6 account balance becomes one lump sum that earns interest for years 7 through 10."},
+        {"prompt": "An owner can pay $1,000 at the end of each year for four years or pay $3,500 today. At a 7% annual discount rate, which option has the lower present cost?", "options": [["$3,500 today because the other option totals $4,000", "The $4,000 total ignores the dates of those payments."], ["Four yearly payments"], ["Either option because the interest rate is the same", "A common discount rate can produce different present costs."], ["$3,500 today because the annual payments are an annuity due", "The payments occur at year-end."]], "answer": 1, "explanation": "The PV of an ordinary annuity of $1,000 for four years at 7% is $3,387.21, below $3,500."},
+        {"prompt": "A nonprofit must have $8,000 at the end of year 4. It has already deposited $1,000 today. At 5% annually, how much more must it deposit at the end of year 4?", "options": [["$7,000.00", "That gives the deposit no credit for four years of growth."], ["$8,000.00", "That ignores the existing deposit."], ["$6,784.49"], ["$6,800.00", "That uses simple interest instead of annual compounding."]], "answer": 2, "explanation": "The first deposit grows to $1,215.51 by year 4. Subtract that ending balance from the $8,000 target."},
+        {"prompt": "A retirement account will fund $18,000 of withdrawals at the end of each of the next eight years and should still have $30,000 after the last withdrawal. What values must be added to determine the balance needed today?", "options": [["The PV of an eight-payment annuity and the PV of $30,000 at year 8"], ["The FV of the withdrawals and the undiscounted $30,000", "Those amounts are measured at year 8."], ["The PV of nine withdrawals of $18,000", "The ending balance is $30,000 and is measured at year 8."], ["Only the PV of the withdrawals", "That leaves no money in the account after the last withdrawal."]], "answer": 0, "explanation": "The account has to fund both the withdrawals and the separate ending balance. Discount both cash-flow streams to the same date."},
+        {"prompt": "A coach can accept $50,000 today or $60,000 in three years. An advisor finds that the offers are equal at about 6.27%. The coach can earn 7% annually on money received today. Which offer has the greater value at that rate?", "options": [["Wait and take $60,000 because the deferred offer pays more dollars", "The offers must be compared on the same date."], ["Either offer, because 6.27% is the break-even rate", "The coach’s actual comparison uses 7%, above the break-even rate."], ["Take $50,000 today"], ["Wait and take $60,000 because a higher rate increases its present value", "A higher discount rate lowers the present value of a fixed future payment."]], "answer": 2, "explanation": "The immediate offer can grow to $50,000 × 1.07³ = $61,252.15, above the $60,000 deferred offer. A rate above the break-even rate favors the earlier payment."},
+    ],
+    Bonds: [
+        {"prompt": "An analyst is laying out the cash flows on a four-year, $1,000 par bond with a 6% annual coupon paid semiannually. What goes in the final period?", "options": [["$1,060 in period 8", "$60 is a full year’s coupon."], ["$1,030 in period 8"], ["$1,030 in period 4", "Four years contain eight payment dates."], ["$30 in period 8", "The issuer also repays principal at maturity."]], "answer": 1, "explanation": "Eight semiannual periods fit in four years. The final payment includes $30 of interest and $1,000 of principal."},
+        {"prompt": "A five-year bond has a $1,000 face value, a 4% annual coupon paid semiannually and a 6% nominal annual YTM with semiannual compounding. Which Excel formula prices it today on a coupon date just after payment?", "options": [["=PV(6%,5*2,-20,-1000)", "This applies a full year’s quoted yield each half-year."], ["=PV(6%/2,5,-20,-1000)", "Five years give ten semiannual periods."], ["=PV(6%/2,5*2,-20,-1000)"], ["=PV(6%/2,5*2,-40,-1000)", "$40 is the full year’s coupon."]], "answer": 2, "explanation": "Discount ten $20 coupons and $1,000 principal at a 3% semiannual yield."},
+        {"prompt": "A two-year $1,000 bond pays a 4% annual coupon once per year. The annual YTM is 6%. What is the bond’s price just after a coupon payment?", "options": [["$1,036.28", "A price above par would require coupons above the market yield for this bond."], ["$925.60", "That discounts only the $1,040 final cash flow."], ["$963.33"], ["$1,000.00", "Par pricing would require the coupon rate to equal the YTM."]], "answer": 2, "explanation": "Discount $40 due in year 1 and $1,040 due in year 2. $40 ÷ 1.06 + $1,040 ÷ 1.06² = $963.33."},
+        {"prompt": "A three-year, $1,000 face value zero-coupon bond is priced to yield 5% compounded annually. Which cash flow does the pricing model discount?", "options": [["One $1,150 payment in year 3", "The yield comes from buying at a discount to par, with no separate $150 payment."], ["$50 each year and $1,000 at maturity", "5% is the yield, while the coupon rate is zero."], ["One $1,000 payment today", "The purchase price is paid today and principal arrives at maturity."], ["One $1,000 payment in year 3"]], "answer": 3, "explanation": "A zero pays no interim coupons. Its price is $1,000 ÷ 1.05³, or $863.84."},
+        {"prompt": "A company’s 6% annual-coupon bond trades at par just after a coupon payment. Its credit spread widens while Treasury yields are flat. What happens immediately to this bond’s price and promised coupon?", "options": [["Both price and coupon rise", "The coupon is fixed, and a higher yield lowers price."], ["Price falls below par and coupon stays fixed"], ["Price stays at par and coupon rises", "The market reprices the existing fixed-rate cash flows."], ["Price rises above par and coupon stays fixed", "A higher required yield reduces the present value of the existing cash flows."]], "answer": 1, "explanation": "A wider spread raises the required yield above 6%. The bond’s contract still promises the same coupon dollars."},
+        {"prompt": "A five-year bond has an 8% annual coupon and a 5% annual YTM. At which price should it trade relative to its face value, immediately after a coupon?", "options": [["Below face value", "A discount generally occurs when the coupon rate is below YTM."], ["At face value", "Coupon rate and YTM would have to be equal."], ["At face value plus the dollar amount of all coupons", "Both coupons and principal must be discounted."], ["Above face value"]], "answer": 3, "explanation": "Its coupons exceed what new money needs to earn at the 5% yield, so investors pay a premium."},
+        {"prompt": "An investor pays $1,125 for a $1,000 par bond with a 9% annual coupon. What current yield should the investor report?", "options": [["9.00%", "That divides coupon dollars by face value and gives the coupon rate."], ["12.50%", "That is the price premium as a percent of face value."], ["8.00%"], ["0.75%", "This uses monthly coupon dollars and face value instead of annual coupon dollars and market price."]], "answer": 2, "explanation": "Annual coupon dollars are $90. Divide by the $1,125 purchase price to get 8.00%."},
+        {"prompt": "A bond with a positive fixed coupon trades below its $1,000 face value just after a payment. What typically accounts for YTM being higher than current yield?", "options": [["The issuer is required to raise the coupon before maturity", "A fixed coupon remains fixed."], ["Current yield divides coupons by face value", "It uses today’s price."], ["YTM uses the current year’s coupon only", "YTM uses all remaining promised cash flows."], ["The price can rise to face value by maturity if the issuer pays as promised"]], "answer": 3, "explanation": "Current yield counts coupon income relative to price. YTM also reflects the gain from buying below face value and receiving face value at maturity."},
+        {"prompt": "A $1,000 face value bond sells for $920 just after a coupon. It has three years remaining and pays a $30 coupon every six months. Which Excel expression estimates its quoted nominal annual YTM?", "options": [["=RATE(6,30,-920,1000)", "This leaves the result as a half-year yield."], ["=2*RATE(3,30,-920,1000)", "Three years contain six coupon periods."], ["=2*RATE(6,30,-920,1000)"], ["=2*RATE(6,60,-920,1000)", "$60 is the coupon for a full year."]], "answer": 2, "explanation": "RATE returns the semiannual yield using six cash-flow periods. Multiply by two for the nominal annual quote."},
+        {"prompt": "A bond has a semiannual yield of 3%. What are its nominal annual YTM and effective annual yield, respectively?", "options": [["6.00% and 6.09%"], ["6.09% and 6.00%", "The compounded rate is the effective one."], ["3.00% and 6.00%", "3% is the half-year rate, and 6% is the nominal quote."], ["6.00% and 6.00%", "This misses the second half-year’s interest on reinvested first-half interest."]], "answer": 0, "explanation": "Double 3% for the nominal quote. Compound it twice for the effective yield: 1.03² − 1 = 6.09%."},
+        {"prompt": "An investor pays $980 for a bond, collects one $55 coupon and sells it for $1,010 exactly one year later. What was the one-year holding-period return?", "options": [["5.61%", "This includes only the coupon income."], ["3.06%", "This includes only the price gain."], ["8.42%", "This divides by the selling price instead of the purchase price."], ["8.67%"]], "answer": 3, "explanation": "Add the $55 coupon to the $30 price gain and divide the $85 by the $980 initial cost."},
+        {"prompt": "An investor pays $1,040 for a bond. Over the next year the investor receives $65 in coupons, then sells for $990. What was the holding-period return?", "options": [["1.44%"], ["−4.81%", "This includes the loss and leaves out coupon income."], ["6.25%", "This counts coupon income only."], ["11.06%", "This treats the $50 capital loss as a gain."]], "answer": 0, "explanation": "The $65 income offsets the $50 price loss, leaving $15. $15 ÷ $1,040 = 1.44%."},
+        {"prompt": "Two bonds from the same issuer have equal coupons and the same initial YTM. One has 2 years remaining and the other has 12. Which generally has the larger percentage price decline when yields increase by the same amount?", "options": [["The 2-year bond", "Its earlier principal repayment limits rate sensitivity."], ["They fall by the same percentage", "Their cash flows arrive at different times."], ["The 12-year bond"], ["Neither declines as long as the coupon is fixed", "Existing fixed-rate bonds are repriced at the new market yield."]], "answer": 2, "explanation": "More of its value comes from distant cash flows, which are more sensitive to changes in the discount rate."},
+        {"prompt": "Two eight-year bonds have the same face value, payment frequency and YTM, but one pays a smaller coupon. Which is typically more price-sensitive to a change in yield?", "options": [["The higher-coupon bond", "Its larger early payments reduce rate sensitivity."], ["They are equally sensitive because maturity is equal", "The size and timing of interim payments also affect sensitivity."], ["The lower-coupon bond"], ["The higher-priced bond is always more sensitive in percentage terms", "Price level alone does not determine percentage sensitivity."]], "answer": 2, "explanation": "A lower coupon shifts more of the bond’s value toward the principal payment at maturity."},
+        {"prompt": "A corporate bond’s Treasury benchmark rises from 4.0% to 4.4% and its credit spread narrows from 2.0% to 1.3%. What is its new required yield and likely price direction, holding cash flows and timing fixed?", "options": [["5.7% and a lower price", "The new yield is lower, so discounting increases price."], ["5.7% and a higher price"], ["6.4% and a lower price", "This keeps the original 2.0% spread."], ["4.4% and a higher price", "This leaves out the remaining 1.3% spread."]], "answer": 1, "explanation": "The new yield is 4.4% + 1.3% = 5.7%, compared with 6.0% before. A lower yield raises the price."},
+        {"prompt": "An earnings warning causes a corporate issuer’s spread to widen while its Treasury benchmark drops by exactly the same amount. What does the simple benchmark-plus-spread pricing model predict, holding cash flows and timing fixed?", "options": [["The price falls because spread widens", "That considers the spread in isolation."], ["The required yield and price stay the same"], ["The price rises because the Treasury yield falls", "That leaves out the offsetting spread change."], ["The contractual coupon falls with the Treasury yield", "Market rates do not change the coupon on an existing fixed-rate bond."]], "answer": 1, "explanation": "The two changes cancel in the required yield. With identical cash flows and discount rates, model price is unchanged."},
+        {"prompt": "A taxable corporate bond yields 5.8% and a municipal bond exempt from the investor’s income tax yields 4.5%. At a 25% marginal rate, and assuming comparable risk and maturity, which offers the higher after-tax yield?", "options": [["The municipal bond"], ["The corporate bond because 5.8% exceeds 4.5%", "Compare both yields after tax."], ["The corporate bond because its after-tax yield is 5.55%", "The tax rate applies to the coupon income, so multiply by 0.75."], ["They tie because both yields are below 6%", "The actual comparable after-tax yields are 4.35% and 4.50%."]], "answer": 0, "explanation": "The corporate after-tax yield is 5.8% × 0.75 = 4.35%, below the muni’s 4.50%."},
+        {"prompt": "A municipal bond offers a tax-exempt yield of 4.2%. Its taxable alternative yields 6.0%. What marginal tax rate makes their after-tax yields equal?", "options": [["70%", "That is the share the investor keeps after the tax."], ["30%"], ["1.8%", "That is the yield difference. Divide it by the taxable yield to get the marginal tax rate."], ["42%", "The muni yield cannot directly be read as a marginal tax rate."]], "answer": 1, "explanation": "Solve 6.0% × (1 − tax rate) = 4.2%. The investor keeps 70% of taxable interest."},
+        {"prompt": "A callable bond pays $35 every six months. It can first be called in four years at $1,040 and has eight years to maturity at par of $1,000. If it is called on that first date, what cash flows should a yield-to-call calculation use?", "options": [["Sixteen $35 coupons and $1,000 at maturity", "Those are the maturity cash flows."], ["Eight $35 coupons and $1,000 at the call date", "The contractual call price is $1,040."], ["Four $35 coupons and $1,040 at the call date", "Coupons are paid twice per year."], ["Eight $35 coupons and $1,040 at the call date"]], "answer": 3, "explanation": "Four years contain eight coupon periods. The redemption amount is the call price."},
+        {"prompt": "A firm issued callable debt paying a 7% fixed coupon. Comparable new debt now costs 4%. Why might the firm exercise the call if it is economical after costs?", "options": [["To refinance at a lower borrowing cost"], ["To lock in higher borrowing costs", "The new market rate is lower."], ["To give investors more years of 7% coupons", "Calling ends the remaining coupons."], ["To automatically convert the bond into common stock", "A call is issuer redemption under the bond terms."]], "answer": 0, "explanation": "Calling the old bond lets the firm replace high-coupon debt with cheaper financing, subject to the call terms and costs."},
+        {"prompt": "A callable bond shows a 6.5% yield to maturity and a 4.9% yield to its only call date. If the investor wants the lower of these two modeled yields as a conservative comparison, what number should they use?", "options": [["4.9%"], ["6.5%", "The maturity scenario assumes the bond remains outstanding until maturity."], ["5.7%", "Averaging the figures does not identify the lower outcome."], ["1.6%", "This is the yield difference rather than either scenario’s yield."]], "answer": 0, "explanation": "Yield to call is the lower of the two scenarios. A premium bond can have attractive coupons but less return if redeemed early."},
+        {"prompt": "A Treasury Inflation-Protected Security has a $1,000 principal and a 2% annual coupon rate with semiannual payments. If its inflation-adjusted principal at the next payment is $1,040, how large is that coupon payment?", "options": [["$10.40"], ["$10.00", "This uses the original principal."], ["$20.80", "This uses the full annual rate for one semiannual coupon."], ["$40.00", "This is the principal adjustment, separate from the coupon."]], "answer": 0, "explanation": "Multiply the adjusted principal by the semiannual coupon rate of 1%."},
+        {"prompt": "A fund requires an 8% annual return on a two-year corporate bond. The bond costs $960, pays $50 at the end of each year and returns $1,000 principal in year 2. Should the fund buy at the quoted price, assuming the issuer pays as promised?", "options": [["Buy. The $960 price is below the $1,000 face value.", "A discount to par does not guarantee the YTM reaches the fund’s particular hurdle."], ["Buy. The $100 of coupons plus $40 gain yields over 8% per year.", "The $140 is a dollar return over two years. Discount the dated cash flows to test an annual hurdle."], ["Pass. The bond has a 5% coupon, so its YTM is exactly 5%.", "A discount bond’s YTM is above its coupon rate. The valuation shows whether it is high enough."], ["Pass. At 8%, the bond is worth about $946.50."]], "answer": 3, "explanation": "Discount $50 in year 1 and $1,050 in year 2 at the fund’s 8% hurdle. The price exceeds the resulting value, so the promised YTM is below 8%."},
+        {"prompt": "Two otherwise comparable $1,000 par bonds mature on the same date. One pays no coupons and the other pays a positive fixed coupon. At the same positive YTM and just after a coupon date, which has the lower price?", "options": [["The coupon bond", "Its coupons add value to the same maturity payment."], ["The zero-coupon bond"], ["They have the same price because their YTMs are equal", "Equal discount rates do not make the cash flows equal."], ["The coupon bond, because its cash flows arrive sooner", "The additional early payments increase its present value."]], "answer": 1, "explanation": "Both prices include the same discounted principal. The coupon bond also includes the positive PV of its interest payments."},
+        {"prompt": "A company’s four-year bond has a $1,000 face value and a 4.5% coupon paid annually. Just after a coupon payment, with four years remaining, the market demands exactly 4.5%. What price should the next buyer expect under the standard valuation model?", "options": [["$955", "That subtracts one coupon from par and ignores the valuation of remaining cash flows."], ["$1,000"], ["$1,045", "The buyer does not receive the coupon that just paid."], ["$180", "That sums coupons while leaving out principal and discounting."]], "answer": 1, "explanation": "The coupon rate equals the yield, so discounting the promised coupons and principal gives face value."},
+    ],
+    Equities: [
+        {"prompt": "An investor buys a stock for $48, collects a $2 dividend and sells at $51 one year later. What is the total percentage return?", "options": [["6.25%", "This counts only the $3 price gain."], ["4.17%", "This counts only the $2 dividend."], ["9.80%", "This divides by the ending price."], ["10.42%"]], "answer": 3, "explanation": "Add the $2 dividend and $3 capital gain. Divide the $5 total dollar return by the $48 initial price."},
+        {"prompt": "An investor buys shares for $40, receives a $1.50 dividend and sells them a year later for $36. What is the dollar return per share?", "options": [["−$2.50"], ["−$4.00", "That leaves out the dividend."], ["$1.50", "That leaves out the capital loss."], ["−$5.50", "The dividend is an inflow, so it offsets part of the loss."]], "answer": 0, "explanation": "The $4 capital loss is partly offset by the $1.50 dividend."},
+        {"prompt": "A stock has a 30% chance of returning −10%, a 50% chance of returning 12%, and a 20% chance of returning 25%. What is its expected return?", "options": [["9.0%", "A simple average assumes that all outcomes are equally likely."], ["14.0%", "This treats the −10% outcome as a positive return."], ["8.0%"], ["11.0%", "This omits the loss scenario and its negative contribution."]], "answer": 2, "explanation": "Multiply each return by its probability and add: −3% + 6% + 5% = 8%."},
+        {"prompt": "An investment rises 20% in the first year and falls 20% in the second. Which conclusion follows about its two-year performance?", "options": [["The investment loses 4% overall"], ["It breaks even because the returns average to 0%", "The arithmetic mean ignores compounding."], ["It loses 20% overall", "This counts the second year by itself."], ["It gains 4% overall", "After both years the growth factor is 0.96, below 1."]], "answer": 0, "explanation": "Growth multiplies: 1.20 × 0.80 = 0.96. The loss applies to the larger balance after year 1."},
+        {"prompt": "A stock earns 21% in year 1 and 0% in year 2. What constant annual return produces the same two-year growth?", "options": [["10.0%"], ["10.5%", "This is the arithmetic mean of the two reported returns."], ["21.0%", "This is cumulative growth over both years."], ["0.0%", "This is the second year’s return only."]], "answer": 0, "explanation": "Use the geometric mean. The square root of 1.21 × 1.00 is 1.10, so the annualized rate is 10%."},
+        {"prompt": "Two stocks have the same expected return. In the class spreadsheet, Stock A has a higher standard deviation of returns than Stock B. What can the analyst conclude from that alone?", "options": [["A has a higher beta", "A stock can be volatile for company-specific reasons."], ["A has a higher expected return", "Both expected returns are given as equal."], ["A loses money more often in every possible sample", "Standard deviation alone does not determine how often returns are negative."], ["A has more total return volatility"]], "answer": 3, "explanation": "Standard deviation measures spread around the mean. Beta would be needed to compare their market sensitivity."},
+        {"prompt": "An investor puts $3,000 into a stock expected to return 6% and $7,000 into another expected to return 11%. What is the expected portfolio return?", "options": [["8.5%", "This assumes equal investments."], ["9.5%"], ["7.5%", "This reverses the two portfolio weights."], ["17.0%", "This adds the returns without weighting them."]], "answer": 1, "explanation": "Weight the returns by capital invested: 30% × 6% + 70% × 11% = 9.5%."},
+        {"prompt": "A portfolio manager can add one of two stocks whose expected returns and individual volatilities are alike. What makes one better for diversification, all else equal?", "options": [["A higher correlation with the existing portfolio", "More similar movements offer less offsetting behavior."], ["A lower correlation with the existing portfolio"], ["A higher share price", "Share price does not measure co-movement."], ["A higher dividend this quarter", "The dividend alone does not establish correlation."]], "answer": 1, "explanation": "A lower correlation means the new returns are less likely to move in lockstep with the existing portfolio."},
+        {"prompt": "The only factory of a manufacturer closes unexpectedly. A broad index barely moves. Which risk is most directly illustrated for a shareholder?", "options": [["Systematic risk", "A broad market factor would affect many firms together."], ["Interest-rate risk across the market", "The event is a company operating disruption."], ["Company-specific risk"], ["No shareholder risk because the index barely moved", "One company can suffer even while a broad index is stable."]], "answer": 2, "explanation": "The disruption is particular to one firm. Holding a diversified portfolio reduces exposure to such events."},
+        {"prompt": "An investor shifts 20% of portfolio value from Stock M with beta 0.7 to Stock N with beta 1.5. How does portfolio beta change, all else equal?", "options": [["It increases by 0.80", "That is the full difference between the two stock betas."], ["It decreases by 0.16", "The weight moves toward the higher-beta stock."], ["It stays constant because total weights still equal 100%", "Changing which stocks receive those weights changes portfolio beta."], ["It increases by 0.16"]], "answer": 3, "explanation": "The new holding has 0.8 more beta. Moving 0.20 of portfolio weight increases weighted beta by 0.20 × 0.8 = 0.16."},
+        {"prompt": "CAPM inputs are a 4% risk-free rate and a 6% market risk premium. For a portfolio with beta 0.8, what required return does CAPM give?", "options": [["5.6%", "This subtracts the risk-free rate again from the premium."], ["10.0%", "This assumes a beta of 1."], ["8.8%"], ["4.8%", "This computes the portfolio risk premium and omits the risk-free return."]], "answer": 2, "explanation": "Use 4% + 0.8 × 6%. The 6% input is already the premium above the risk-free rate."},
+        {"prompt": "A manager estimates an 11% expected return for a stock with beta 1.4. The risk-free rate is 3% and the expected market return is 10%. How does the forecast compare with CAPM’s required return?", "options": [["The forecast is above the required return", "Comparing 11% to the market’s 10% ignores the stock’s higher beta."], ["The forecast is below the required return"], ["The forecast equals the required return", "The CAPM input values give 12.8%."], ["CAPM cannot be applied without the dividend yield", "CAPM uses the risk-free rate, beta and market risk premium."]], "answer": 1, "explanation": "The market risk premium is 7%. CAPM gives 3% + 1.4 × 7% = 12.8%, above 11%."},
+        {"prompt": "CAPM assigns an 8% required return to one stock and a 12% required return to another. What difference can explain the higher required return when both use the same risk-free rate and a positive market risk premium?", "options": [["A higher expected dividend", "Dividends do not enter the CAPM calculation."], ["Higher company-specific volatility alone", "CAPM prices market risk through beta."], ["A higher number of shares outstanding", "The number of shares does not determine CAPM’s required return."], ["A higher beta"]], "answer": 3, "explanation": "With common inputs, the higher beta earns a larger risk premium under CAPM."},
+        {"prompt": "A share of perpetual preferred stock pays $3.60 each year, with the next payment one year away. What is a fair value at an 8% required return?", "options": [["$3.33", "This values just the next payment."], ["$28.80", "Multiplying by the rate does not price the perpetuity."], ["$45.00"], ["$48.60", "Adding the first dividend separately would count it twice."]], "answer": 2, "explanation": "Value the fixed dividend as a level perpetuity: $3.60 ÷ 0.08."},
+        {"prompt": "An investor expects a $1.20 dividend and a $30 sale price at the end of year 1. What is the maximum price today to earn a 12% required return on those forecasts?", "options": [["$26.79", "This discounts the sale price and omits the dividend."], ["$31.20", "This is the future total before discounting."], ["$27.99", "This discounts the sale price and treats the dividend as a payment today."], ["$27.86"]], "answer": 3, "explanation": "The year-1 cash inflows total $31.20. Discount both at 12% for one year."},
+        {"prompt": "A stock will pay $2 in year 1 and $2.50 in year 2. At the end of year 2, just after receiving that dividend, you expect to sell for $55. How should today’s price be estimated at 10%?", "options": [["$2 ÷ 1.10 + ($2.50 + $55) ÷ 1.10²"], ["($2 + $2.50 + $55) ÷ 1.10²", "This delays the first dividend by one year."], ["$2 ÷ 1.10 + $55 ÷ 1.10²", "This leaves out the year-2 dividend."], ["($2 + $2.50) ÷ 1.10 + $55 ÷ 1.10²", "This moves the second dividend forward one year."]], "answer": 0, "explanation": "The first dividend arrives in one year. The second dividend and the sale are both year-2 cash flows."},
+        {"prompt": "A stock’s forecast dividend next year is $3.15, with dividends expected to grow at 5% forever. The required return is 12%. What is the Gordon Growth value today?", "options": [["$47.25", "This grows the already forward-looking dividend again."], ["$26.25", "This assumes the $3.15 repeats forever with no growth."], ["$45.00"], ["$18.53", "This adds growth to the required return."]], "answer": 2, "explanation": "Use the stated next-year dividend: $3.15 ÷ (0.12 − 0.05)."},
+        {"prompt": "A share trades at $50 and just paid $2.00 in dividends. Dividends are expected to grow 5% per year. What return is implied by the constant-growth model?", "options": [["9.0%", "This uses last year’s dividend in the yield."], ["9.2%"], ["4.2%", "This includes only the dividend yield."], ["5.0%", "This includes only the expected growth contribution."]], "answer": 1, "explanation": "Next year’s dividend is $2.10. Add its 4.2% forward dividend yield to 5% growth."},
+        {"prompt": "At a quoted price of $34, a dividend-paying share is forecast to pay $2.10 next year and grow its dividend 3% annually thereafter. An investor requires 9%. What should the investor conclude from the Gordon model?", "options": [["The share falls short because its forward dividend yield is only 6.18%", "Total return under the model includes the 3% expected growth."], ["The price is $1 below the model value and meets the investor’s hurdle under these forecasts"], ["The share is fairly priced because the dividend yield is close to the required return", "The dividend yield is only one part of the required return. The $34 quote is $1 below modeled value."], ["The share is overpriced because its model value is $23.33", "This divides by 9% without allowing for growth."]], "answer": 1, "explanation": "The model value is $2.10 ÷ (0.09 − 0.03) = $35. Paying $34 implies a return of about 9.18%, above the required 9%."},
+        {"prompt": "A firm’s dividend grows quickly through year 3. Year 3’s dividend will be $2.50. From year 4 onward, dividends grow 4% forever. At an 11% required return, what is the terminal value at the end of year 3?", "options": [["$37.14"], ["$35.71", "This uses the dividend at year 3 instead of the dividend at year 4."], ["$27.16", "This is approximately the PV today of the terminal value."], ["$39.64", "This adds year 3’s dividend to the terminal value itself. On a timeline it is a separate year-3 cash flow."]], "answer": 0, "explanation": "The first dividend after year 3 is $2.60. Divide it by 11% − 4% to get the end-of-year-3 value of years 4 and later."},
+        {"prompt": "A company forecasts 14% dividend growth for two years and 4% thereafter. Its required return is 10%. Which valuation approach fits those assumptions?", "options": [["Plug 14% into a perpetual Gordon Growth formula", "The 14% rate is temporary and is above the required return."], ["Forecast the two early dividends explicitly, then use 4% growth for terminal value"], ["Use 4% growth for every dividend including the first two", "This ignores the distinct early forecast."], ["Set required return equal to 4% once stable growth begins", "A growth rate does not automatically become the required return."]], "answer": 1, "explanation": "The short high-growth stage can exceed the required return. The perpetual stage requires a sustainable growth rate below the required return."},
+        {"prompt": "Comparable firms trade at 16× forward earnings. A target is forecast to earn $3.25 per share next year. What price does this multiple imply?", "options": [["$19.25", "The price-to-earnings multiple scales earnings by multiplication."], ["$4.92", "This divides the multiple by EPS."], ["$52.00"], ["$0.20", "This divides EPS by the multiple."]], "answer": 2, "explanation": "Multiply the comparable forward P/E of 16 by the target’s forward EPS of $3.25."},
+        {"prompt": "A stock is $42, with trailing EPS of $2 and next-year forecast EPS of $3. What forward P/E should an analyst compare with peers’ forward P/Es?", "options": [["21×", "This uses trailing earnings."], ["17×", "Blending trailing and forecast EPS does not give forward P/E."], ["7.14×", "This confuses the forward earnings yield of 7.14% with a price multiple."], ["14×"]], "answer": 3, "explanation": "Use the price divided by the next-year forecast EPS: $42 ÷ $3."},
+        {"prompt": "Two comparable firms have similar risk. One trades at a higher forward P/E and has stronger expected earnings growth. Which interpretation is reasonable?", "options": [["The higher multiple proves the shares are overpriced", "The multiple alone cannot establish overvaluation."], ["The higher multiple guarantees higher future returns", "Investors may already have priced in that growth."], ["Investors may be willing to pay more per dollar of forecast earnings for stronger growth"], ["The higher multiple means the shares cost less per dollar of earnings", "A higher P/E is a higher price per dollar of earnings."]], "answer": 2, "explanation": "A multiple reflects expectations and can be higher when investors expect more growth, all else equal."},
+        {"prompt": "A stock’s next dividend is expected to be $2.40, with 4% perpetual growth. Beta is 1.2, the risk-free rate is 3%, and the market risk premium is 5%. What price results when the analyst uses CAPM in the Gordon Growth model?", "options": [["$48.00"], ["$26.67", "This uses 9% without allowing for growth."], ["$49.92", "This grows the stated next dividend a second time."], ["$40.00", "This uses a 10% discount rate instead of the 9% CAPM result."]], "answer": 0, "explanation": "CAPM gives 3% + 1.2 × 5% = 9%. The stock value is $2.40 ÷ (0.09 − 0.04) = $48.00."},
+    ],
+    WACC: [
+        {"prompt": "A company has $20 million in market-value debt, $5 million in preferred stock and $75 million in common equity. What financing weight belongs to preferred stock?", "options": [["6.25%", "That divides preferred by preferred plus common and leaves out debt."], ["20%", "That is the debt weight."], ["25%", "That combines debt and preferred."], ["5%"]], "answer": 3, "explanation": "The total market value is $100 million. Preferred represents $5 million of that total."},
+        {"prompt": "A firm has 10,000 bonds priced at $950, 100,000 preferred shares priced at $40, and 500,000 common shares priced at $30. What is the common-equity weight for WACC?", "options": [["81.97%", "This counts securities instead of using their market values."], ["52.63%"], ["78.95%", "This leaves out debt and divides only by total equity."], ["51.72%", "This uses the bonds’ an assumed $1,000 face value instead of their $950 market price."]], "answer": 1, "explanation": "Market values are $9.5 million, $4 million and $15 million. Divide $15 million by the $28.5 million total."},
+        {"prompt": "A company’s book values are $40 million of debt and $60 million of equity. At market prices, debt is worth $36 million and equity $84 million. What debt weight should the analyst use to estimate current WACC?", "options": [["40%", "This uses the book-value weights."], ["30%"], ["36%", "This divides market debt by total book capital."], ["70%", "This is the market-value common equity weight."]], "answer": 1, "explanation": "Use current market values. $36 million ÷ ($36 million + $84 million) = 30%."},
+        {"prompt": "The yield on a firm’s outstanding bonds is 7.5%, while their coupon rate is 5%. At a 24% marginal tax rate, what is the after-tax cost of debt for estimating WACC?", "options": [["5.70%"], ["3.80%", "This taxes the historical coupon rate instead of the current yield."], ["7.50%", "This leaves out the tax benefit of deductible interest."], ["1.80%", "This is the tax benefit per dollar of debt, rather than the borrowing cost after tax."]], "answer": 0, "explanation": "Use current YTM for the pre-tax borrowing cost. 7.5% × (1 − 0.24) = 5.70%."},
+        {"prompt": "A firm’s WACC is 8.00% when its pre-tax debt yield rises from 6% to 8%. Debt stays at 40% of financing, the tax rate is 25%, and all other inputs stay fixed. What is the updated WACC, and should the firm accept a conventional, same-risk project with an 8.50% IRR?", "options": [["8.00% WACC. Accept the project.", "Market borrowing costs rose even though the debt weight stayed fixed."], ["8.80% WACC. Reject the project.", "The decision is right, but this uses the pre-tax yield change in WACC."], ["8.60% WACC. Reject the project."], ["9.50% WACC. Reject the project.", "The decision is right, but this adds the full after-tax debt cost increase without applying the 40% weight."]], "answer": 2, "explanation": "The after-tax debt cost rises from 4.50% to 6.00%. At a 40% debt weight, the increase moves WACC to 8.60%, above the 8.50% IRR."},
+        {"prompt": "Debt yield is 8% and the marginal tax rate drops from 30% to 20%. If weights and other financing costs are fixed, what happens to the after-tax debt cost and WACC?", "options": [["Both fall", "A lower tax rate reduces the benefit of deductible interest."], ["The debt cost rises and WACC stays fixed", "The change enters WACC through the positive debt weight."], ["The debt cost stays fixed and WACC falls", "The quoted yield is fixed, but after-tax debt cost changes."], ["Both rise"]], "answer": 3, "explanation": "The after-tax cost increases from 5.6% to 6.4% because the interest tax shield is smaller. With a positive debt weight, WACC rises."},
+        {"prompt": "Preferred stock pays $4.80 annually and trades at $60. What preferred cost goes into WACC if the firm estimates its current capital cost without issuance fees?", "options": [["6.00%", "Applying a 25% tax adjustment here would be inappropriate for preferred dividends."], ["4.80%", "$4.80 is the dollar dividend, not a return rate."], ["12.50%", "Inverting the dividend-yield relationship does not give the cost of preferred."], ["8.00%"]], "answer": 3, "explanation": "Divide the annual preferred dividend by the current preferred share price: $4.80 ÷ $60."},
+        {"prompt": "New preferred stock will pay $6 per share annually. Investors pay $80 per share, but the issuer pays a $4 per-share flotation cost. What is its cost of new preferred under the net-proceeds approach?", "options": [["7.50%", "This divides by the full offering price and ignores flotation."], ["7.14%", "This adds the flotation fee to the price instead of subtracting it from proceeds."], ["7.89%"], ["5.00%", "The $4 ÷ $80 ratio measures the fee, not the annual financing cost."]], "answer": 2, "explanation": "The issuer receives $76 net. The $6 dividend is 7.89% of those proceeds."},
+        {"prompt": "A manager enters an expected market return of 11% into a spreadsheet cell labeled Market Risk Premium. The risk-free rate is 4%, and beta is 1.3. What cost of common equity should CAPM give after correcting the input?", "options": [["13.1%"], ["18.3%", "This treats the 11% total market return as the excess return."], ["9.1%", "This calculates only the beta-adjusted premium."], ["14.3%", "This multiplies the entire market return by beta."]], "answer": 0, "explanation": "The market risk premium is 11% − 4% = 7%. Then 4% + 1.3 × 7% = 13.1%."},
+        {"prompt": "An issuer’s shares trade for $40. Its expected dividend next year is $2.40 and its dividend growth estimate is 3%. What is the DDM cost of retained earnings?", "options": [["6.00%", "That is the forward dividend yield only."], ["9.18%", "This increases the already forecast next-year dividend again."], ["9.00%"], ["3.00%", "This leaves out the dividend yield."]], "answer": 2, "explanation": "The implied cost equals the forward dividend yield plus growth: $2.40 ÷ $40 + 3%."},
+        {"prompt": "A firm expects to pay $2.50 next year. Its shares trade at $50, expected dividend growth is 4%, and issuing new shares costs 5% of the selling price. Under the net-proceeds DDM approach, how does new equity cost compare with internal equity?", "options": [["New equity costs 9.26%, versus 9.00% for internal equity"], ["Both cost 9.00%", "This treats gross and net proceeds as equal."], ["New equity costs 8.76%, versus 9.00% internally", "Issuance costs reduce net proceeds and raise the calculated financing cost."], ["New equity costs 14.00%, versus 9.00% internally", "Flotation is a reduction in proceeds, not a rate to add directly to the cost of equity."]], "answer": 0, "explanation": "New equity yields $47.50 to the firm, so $2.50 ÷ $47.50 + 4% = 9.26%. Internal equity uses $50 in the denominator."},
+        {"prompt": "A firm will use the class demo’s simple average of CAPM and DDM estimates. CAPM gives 11.2% and DDM gives 9.6%. Common equity makes up 60% of capital. How much does common equity contribute to WACC?", "options": [["10.40%", "That is the blended equity cost before applying its weight."], ["12.48%", "That weights the sum of the estimates without averaging them."], ["6.24%"], ["6.72%", "This weights the CAPM estimate by itself."]], "answer": 2, "explanation": "Average the estimates to get 10.4%, then multiply by the 60% financing weight."},
+        {"prompt": "A firm is financed with 35% debt, 10% preferred and 55% common equity. The pre-tax debt cost is 6%, preferred costs 8%, common costs 12% and the tax rate is 25%. Its analyst reports a WACC of 9.50%. What is the corrected answer?", "options": [["9.50%", "This uses the pre-tax debt cost in the weighted sum."], ["8.98%"], ["7.13%", "This applies the tax adjustment to the entire pre-tax weighted sum."], ["8.78%", "This applies the debt tax adjustment to preferred dividends too."]], "answer": 1, "explanation": "Apply the tax adjustment only to debt and add the contributions: 35% × 4.5% + 10% × 8% + 55% × 12% = 8.975%."},
+        {"prompt": "A firm has 25% debt and 75% common equity with no preferred outstanding. Its after-tax debt cost is 4% and equity cost is 10%. A same-risk project has an expected IRR of 8%. It has a conventional initial outlay followed by inflows. What decision follows under the IRR rule?", "options": [["Accept, because 8% is greater than the debt cost", "Compare the project with WACC, not with one financing component."], ["Accept, because WACC is the simple average of 4% and 10%", "Financing costs must be weighted by their proportions."], ["Reject, because every project must earn more than the 10% common-equity cost", "The applicable hurdle reflects all financing sources."], ["Reject, because 8% falls short of the 8.5% WACC"]], "answer": 3, "explanation": "The contributions are 25% × 4% = 1% and 75% × 10% = 7.5%. The project earns less than the blended financing cost."},
+        {"prompt": "The firm has no debt or preferred stock. Its analysts estimate an 11% cost of common equity. A proposed project with comparable risk has a conventional cash-flow pattern and a 10.5% IRR. What conclusion follows?", "options": [["Accept. WACC is 0% because the firm owes no interest.", "Equity investors still require a return."], ["Accept. WACC is half the common-equity cost.", "Common equity has a 100% weight."], ["The project breaks even because it needs no debt.", "Value creation still depends on earning the required return."], ["Reject. Its 10.5% IRR is below the 11% WACC."]], "answer": 3, "explanation": "When common equity supplies 100% of financing, its cost equals WACC."},
+        {"prompt": "A packaging upgrade for the existing business has a 9% IRR. The project has conventional cash flows and the same risk as the existing business. It faced a WACC of 8.4% before a financing shock and 9.3% after. How does the decision change under the IRR rule?", "options": [["It switches from reject to accept", "The increase in the hurdle makes a fixed project return less attractive."], ["It switches from accept to reject"], ["It remains acceptable because the IRR stayed at 9%", "The hurdle changed even though project cash flows did not."], ["It remains acceptable because WACC is irrelevant once IRR is known", "IRR needs a risk-appropriate required return for comparison."]], "answer": 1, "explanation": "At 8.4%, the project cleared the hurdle. At 9.3%, its unchanged 9% IRR falls short."},
+        {"prompt": "A low-risk utility with a 7% firm-wide WACC is considering a riskier line of business. A suitable project hurdle is 11% and the conventional project’s IRR is 9%. What is the right call under the IRR rule?", "options": [["Reject it using the 11% project hurdle"], ["Accept it using the utility’s 7% firm-wide WACC", "That applies a lower-risk discount rate to a higher-risk investment."], ["Treat it as a break-even project at 9%", "The 9% is the project’s IRR, not its risk-adjusted financing hurdle."], ["Use 9% as the hurdle by averaging 7% and 11%", "The given 11% already reflects the project’s risk."]], "answer": 0, "explanation": "The new business has different risk. The 9% IRR falls short of the required return for this project."},
+        {"prompt": "A firm raises its debt weight from 30% to 50%, replacing common equity. Assume after-tax debt cost stays at 4% and equity cost stays at 10%. What happens to WACC under those assumptions?", "options": [["It rises from 8.2% to 9.4%", "The shift is toward the cheaper source under the stated assumptions."], ["It stays at 8.2% because the component costs stayed fixed", "The financing weights changed."], ["It falls from 8.2% to 7.0%"], ["It falls to 4.0%", "The firm still finances half of its capital with equity."]], "answer": 2, "explanation": "The shift replaces 20% of capital costing 10% with 20% costing 4%. The weighted cost falls by 1.2%."},
+        {"prompt": "At 40% debt and 60% equity, a firm pays 4% after tax on debt and 10% on equity. At 60% debt and 40% equity, creditors require 7% after tax and shareholders require 14%. What does the shift do to WACC?", "options": [["It rises from 7.6% to 9.8%"], ["It falls because debt still costs less than equity", "The component costs rose along with leverage."], ["It stays at 7.6% because the weights still total 100%", "Weights totaling 100% is necessary, but the weighted rates changed."], ["It rises to 14%", "The equity rate is only one of the two financing costs."]], "answer": 0, "explanation": "The new mix is 60% × 7% + 40% × 14% = 9.8%. The higher component costs outweigh the larger weight on debt."},
+        {"prompt": "A firm is financed with $30 million in debt and $70 million in equity by market value. Equity value rises to $90 million while debt stays fixed. Holding after-tax debt cost at 4% and equity cost at 12%, what is the updated WACC?", "options": [["9.60%", "This retains the original 30% debt and 70% equity weights."], ["10.00%"], ["8.00%", "This gives both sources equal weights."], ["12.00%", "Debt still makes up a quarter of the company’s capital."]], "answer": 1, "explanation": "Equity now weighs $90 million ÷ $120 million = 75%, so WACC is 25% × 4% + 75% × 12%."},
+        {"prompt": "A team compares two WACC models for the same firm. Model A uses current bond YTM and current market capital weights. Model B uses original bond coupon rates and book weights. Which is the better estimate of the cost of financing a comparable new investment today?", "options": [["Model B because coupon payments are contractually fixed", "Coupon payments are fixed, but the return investors demand today can differ."], ["Model B because book values contain no market fluctuations", "Book values do not measure the current economic value of financing sources."], ["Average the models because the historical inputs reflect today’s opportunity cost", "What it costs to raise funds today depends on market conditions."], ["Model A"]], "answer": 3, "explanation": "New investment should reflect today’s opportunity costs and the market value of each financing source."},
+        {"prompt": "A same-risk acquisition costs $1.9 million today and is expected to generate $180,000 of annual cash flows to all capital providers forever starting in one year. WACC is 10%. What should the analyst report?", "options": [["A value of $1.8 million and an NPV of +$100,000", "The purchase cost is higher than the present value."], ["A value of $1.8 million and an NPV of −$100,000"], ["A value of $1.98 million and a positive NPV", "The first cash flow is already inside the perpetuity value."], ["A value of $180,000 and an NPV of −$1.72 million", "The forecast contains an ongoing stream, not a single annual cash flow."]], "answer": 1, "explanation": "Discount the level perpetuity: $180,000 ÷ 0.10 = $1.8 million. Subtract the $1.9 million purchase cost."},
+        {"prompt": "A division forecasts fixed positive future project cash inflows after a $500,000 upfront investment. The appropriate WACC increases, but the project cash flows stay the same. What happens to NPV and IRR?", "options": [["Both fall", "The change in the hurdle does not change the cash flows used to solve for IRR."], ["NPV rises, and IRR stays the same", "A higher rate reduces the present value of fixed future inflows."], ["NPV stays the same, and IRR rises", "NPV depends on WACC, while IRR stays fixed when cash flows are fixed."], ["NPV falls, and IRR stays the same"]], "answer": 3, "explanation": "The higher required return reduces the PV of the inflows. IRR is determined by the project cash flows alone."},
+        {"prompt": "At its 10% WACC, a firm is evaluating a same-risk system that costs $100,000 today and is expected to return $60,000 at each of the next two year-ends. Which Excel expression gives its NPV?", "options": [["=NPV(10%,-100000,60000,60000)", "This shifts every cash flow one period forward, including the time-zero investment."], ["=NPV(10%,60000,60000)+100000", "The initial investment is an outflow."], ["=NPV(10%,60000,60000)-100000"], ["=NPV(10%,60000,60000)", "This values the inflows alone."]], "answer": 2, "explanation": "Excel NPV discounts its first listed amount one period. Subtract the time-zero cost separately to get approximately $4,132.23."},
+        {"prompt": "Two conventional, independent projects have the same risk and an 8% hurdle. Project A has a 9% IRR and Project B has a 7% IRR. Capital is available to fund both if both qualify. Which should the firm take under the IRR rule?", "options": [["Project A only"], ["Both projects", "A positive IRR is insufficient if it falls below the hurdle."], ["Project B only", "B does not earn the required 8%."], ["Neither project", "Project A clears the hurdle."]], "answer": 0, "explanation": "A earns above its required return. B earns below it, even though B’s IRR is positive."},
+    ],
+};
+
+</script>
+<script>
+    function openGroup(evt, groupName) {
+        document.querySelectorAll('.tab-content').forEach(el => el.style.display = 'none');
+        document.querySelectorAll('.tab-link').forEach(el => el.classList.remove('active'));
+        document.getElementById(groupName).style.display = 'block';
+        evt.currentTarget.classList.add('active');
+    }
+
+    function answer(cardId, clicked, isCorrect, explanation) {
+        const card = document.getElementById(cardId);
+        if (card.dataset.answered) return;
+        card.querySelectorAll('.quiz-opt').forEach(o => o.classList.add('locked'));
+        clicked.classList.add(isCorrect ? 'correct' : 'incorrect');
+        const fb = document.getElementById(cardId + '-fb');
+        fb.textContent = (isCorrect ? '✅ ' : '❌ ') + explanation;
+        fb.className = 'quiz-feedback show ' + (isCorrect ? 'correct-fb' : 'incorrect-fb');
+        card.dataset.answered = isCorrect ? 'correct' : 'incorrect';
+        updateScore(cardId.replace(/-q\d+$/, ''));
+    }
+
+    function updateScore(prefix) {
+        const map = { tvm: 'TVM', bond: 'Bonds', eq: 'Equities' };
+        const tab = document.getElementById(map[prefix]);
+        if (!tab) return;
+        const cards = tab.querySelectorAll('.quiz-card[id^="' + prefix + '"]');
+        let correct = 0;
+        cards.forEach(c => { if (c.dataset.answered === 'correct') correct++; });
+        const badge = document.getElementById(prefix + '-score');
+        if (badge) badge.textContent = correct + ' / ' + cards.length;
+    }
+
+    function resetSection(prefix, count) {
+        for (let i = 1; i <= count; i++) {
+            const card = document.getElementById(prefix + '-q' + i);
+            if (!card) continue;
+            delete card.dataset.answered;
+            card.querySelectorAll('.quiz-opt').forEach(o => o.className = 'quiz-opt');
+            const fb = document.getElementById(prefix + '-q' + i + '-fb');
+            if (fb) { fb.className = 'quiz-feedback'; fb.textContent = ''; }
+        }
+        const badge = document.getElementById(prefix + '-score');
+        if (badge) badge.textContent = '0 / ' + count;
+    }
+
+    function renderApplicationPractice(tab, questions) {
+        const section = document.getElementById(tab + '-application');
+        const heading = section.querySelector('h2');
+        const controls = document.createElement('div');
+        controls.className = 'score-bar';
+
+        const score = document.createElement('p');
+        score.className = 'score-badge';
+        const reset = document.createElement('button');
+        reset.type = 'button';
+        reset.className = 'reset-btn';
+        reset.textContent = 'Reset application practice';
+        controls.append(score, reset);
+        section.append(controls);
+
+        const attempts = new Map();
+        function showScore() {
+            const correct = [...attempts.values()].filter(Boolean).length;
+            score.textContent = correct + ' correct · ' + attempts.size + ' of ' + questions.length + ' answered';
+        }
+
+        const cards = questions.map(({ prompt, options, answer, explanation }, index) => {
+            const card = document.createElement('div');
+            card.className = 'quiz-card';
+            card.setAttribute('role', 'group');
+
+            const question = document.createElement('h3');
+            question.className = 'quiz-q';
+            question.id = section.id + '-q' + (index + 1);
+            question.textContent = (index + 1) + '. ' + prompt;
+            card.setAttribute('aria-labelledby', question.id);
+
+            const choices = document.createElement('div');
+            choices.className = 'quiz-opts';
+
+            const feedback = document.createElement('p');
+            feedback.className = 'quiz-feedback';
+            feedback.setAttribute('role', 'status');
+
+            const buttons = options.map(([label, misconception], choice) => {
+                const button = document.createElement('button');
+                button.type = 'button';
+                button.className = 'quiz-opt';
+                button.textContent = String.fromCharCode(65 + choice) + '. ' + label;
+                button.addEventListener('click', () => {
+                    if (attempts.has(index)) return;
+
+                    const correct = choice === answer;
+                    attempts.set(index, correct);
+                    buttons.forEach(option => {
+                        option.classList.add('locked');
+                        option.setAttribute('aria-disabled', 'true');
+                    });
+                    buttons[answer].classList.add('correct');
+                    if (!correct) button.classList.add('incorrect');
+                    feedback.classList.add(correct ? 'correct-fb' : 'incorrect-fb');
+                    const correctLabel = buttons[answer].textContent;
+                    feedback.textContent = correct
+                        ? 'Correct. ' + explanation
+                        : 'Incorrect. ' + misconception + '\nCorrect answer · ' + correctLabel + '\n' + explanation;
+                    showScore();
+                });
+                return button;
+            });
+
+            choices.append(...buttons);
+            card.append(question, choices, feedback);
+            section.append(card);
+            return { buttons, feedback };
+        });
+
+        reset.addEventListener('click', () => {
+            attempts.clear();
+            cards.forEach(({ buttons, feedback }) => {
+                buttons.forEach(button => {
+                    button.className = 'quiz-opt';
+                    button.removeAttribute('aria-disabled');
+                });
+                feedback.className = 'quiz-feedback';
+                feedback.textContent = '';
+            });
+            showScore();
+            heading.focus();
+        });
+        showScore();
+    }
+
+    Object.entries(applicationQuestions).forEach(([tab, questions]) => renderApplicationPractice(tab, questions));
+
+    function openMockupTopic() {
+        const headingId = location.hash.slice(1);
+        const topic = Object.keys(applicationQuestions).find(key => headingId === key + '-application-title');
+        if (!topic) return;
+        const tab = [...document.querySelectorAll('.tab-link')].find(button => button.dataset.topic === topic);
+        const heading = document.getElementById(headingId);
+        if (!tab || !heading) return;
+        openGroup({ currentTarget: tab }, topic);
+        requestAnimationFrame(() => {
+            heading.focus({ preventScroll: true });
+            heading.scrollIntoView({ block: 'start' });
+        });
+    }
+    addEventListener('hashchange', openMockupTopic);
+    openMockupTopic();
+
+</script>
+</body>
+</html>
