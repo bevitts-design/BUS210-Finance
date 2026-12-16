@@ -45,7 +45,7 @@
       "title": "Introduction to BUS 210 Finance",
       "topic": "Why a dollar today is worth more than a dollar tomorrow — the core logic of all of finance",
       "status": "live",
-      "visible": true,
+      "visible": false,
       "displayOrder": 10,
       "links": [
         {
@@ -62,7 +62,7 @@
       "title": "Present & Future Value",
       "topic": "Lump sum PV and FV — manual calculation and Excel =PV() / =FV() functions",
       "status": "live",
-      "visible": true,
+      "visible": false,
       "displayOrder": 20,
       "links": [
         {
@@ -89,7 +89,7 @@
       "title": "Annuities & Perpetuities",
       "topic": "Ordinary annuity, annuity due, growing perpetuity — Excel =PMT(), =NPER(), =RATE()",
       "status": "live",
-      "visible": true,
+      "visible": false,
       "displayOrder": 30,
       "links": [
         {
@@ -139,7 +139,7 @@
       "title": "Basic Valuation - Chapter 8",
       "topic": "Expected return, standard deviation, diversification, and the risk-return tradeoff",
       "status": "live",
-      "visible": true,
+      "visible": false,
       "displayOrder": 60,
       "links": [
         {
@@ -156,7 +156,7 @@
       "title": "Risk & Return - Chapter 9",
       "topic": "Risk and return concepts, including systematic and unsystematic risk",
       "status": "live",
-      "visible": true,
+      "visible": false,
       "displayOrder": 70,
       "links": [
         {
@@ -173,7 +173,7 @@
       "title": "Equity Analysis - Chapter 10",
       "topic": "Equity pricing, dividend discount model, P/E multiples — reading what markets are saying",
       "status": "live",
-      "visible": true,
+      "visible": false,
       "displayOrder": 80,
       "links": [
         {
@@ -190,7 +190,7 @@
       "title": "WACC - Chapter 11",
       "topic": "Cost of debt, preferred stock, and common equity, plus how changes in financing affect WACC and project decisions",
       "status": "live",
-      "visible": true,
+      "visible": false,
       "displayOrder": 90,
       "links": [
         {
